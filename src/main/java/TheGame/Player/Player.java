@@ -1,8 +1,8 @@
-package sneakthrough.Player;
+package TheGame.Player;
 
 import javafx.scene.chart.PieChart;
-import sneakthrough.Pieces.Pawn;
-import sneakthrough.SNBoard.Square;
+import TheGame.Pieces.Pawn;
+import TheGame.SNBoard.Square;
 
 import java.util.Hashtable;
 

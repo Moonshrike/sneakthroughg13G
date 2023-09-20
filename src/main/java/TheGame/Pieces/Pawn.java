@@ -1,6 +1,6 @@
-package sneakthrough.Pieces;
+package TheGame.Pieces;
 
-import sneakthrough.SNBoard.Square;
+import TheGame.SNBoard.Square;
 
 public class Pawn {
     final private int value = 1;

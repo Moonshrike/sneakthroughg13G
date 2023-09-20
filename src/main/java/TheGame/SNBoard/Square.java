@@ -1,6 +1,6 @@
-package sneakthrough.SNBoard;
+package TheGame.SNBoard;
 
-import sneakthrough.Pieces.Pawn;
+import TheGame.Pieces.Pawn;
 
 public class Square {
     final private String squareName;

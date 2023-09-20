@@ -1,7 +1,7 @@
-package sneakthrough.SNBoard;
+package TheGame.SNBoard;
 
-import sneakthrough.Pieces.Pawn;
-import sneakthrough.Player.Player;
+import TheGame.Pieces.Pawn;
+import TheGame.Player.Player;
 
 public class ChessBoard {
     final public Player player1;

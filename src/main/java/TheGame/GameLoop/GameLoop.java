@@ -1,6 +1,6 @@
-package sneakthrough.GameLoop;
+package TheGame.GameLoop;
 
-import sneakthrough.SNBoard.ChessBoard;
+import TheGame.SNBoard.ChessBoard;
 
 import java.util.Scanner;
 
