@@ -1,3 +1,5 @@
+package TheGame.GUI;
+
 // **************************************************************************
 // CORRECT BOARD + MOUSE CHOOSE
 import javax.swing.*;
