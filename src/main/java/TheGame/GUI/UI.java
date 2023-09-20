@@ -1,5 +1,6 @@
 package TheGame.GUI;
 
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
@@ -176,4 +177,3 @@ public class UI extends JPanel {
         ui.setState(board);
     }
 }
-
