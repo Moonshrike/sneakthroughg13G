@@ -28,6 +28,7 @@ public class MovementPawns extends JPanel {
     private ImageIcon draggedPawnImage = null;
     private Point currentMousePosition = new Point();
     private int draggedPawnValue = 0;
+    private int initialPos = 0;
 
     public MovementPawns(int x, int y, int _size) {
         size = _size;
@@ -66,6 +67,8 @@ public class MovementPawns extends JPanel {
                     draggedPawnY = row;
                     isDragging = true;
                     draggedPawnValue = board[draggedPawnY][draggedPawnX];
+                    initialPos = draggedPawnValue;
+
                     board[draggedPawnY][draggedPawnX] = 0; // Remove pawn from original position
                     if (draggedPawnValue == -1) {
                         draggedPawnImage = blackPawnIcon;
@@ -87,14 +90,36 @@ public class MovementPawns extends JPanel {
                     // Black pawns
                     if (draggedPawnValue == -1) {
                         if (isValidMoveBlack(draggedPawnX, draggedPawnY, col, row)) {
-                            board[row][col] = draggedPawnValue;
+                            // Checking if the new position if empty or not
+                            if (board[row][col] == 0) {
+                                board[row][col] = draggedPawnValue;
+                            } else {
+                                // If downward place the pawn back in its original position
+                                if (col - draggedPawnX == 0) {
+                                    board[draggedPawnY][draggedPawnX] = draggedPawnValue;
+                                } else { // Else remove opponents pawn and place black pawn on that position
+                                    board[row][col] = draggedPawnValue;
+                                }
+                            }
                         } else {
                             // If the move is not valid, place the pawn back in its original position
                             board[draggedPawnY][draggedPawnX] = draggedPawnValue;
                         }
                     } else if (draggedPawnValue == 1) { // White pawns
                         if (isValidMoveWhite(draggedPawnX, draggedPawnY, col, row)) {
-                            board[row][col] = draggedPawnValue;
+                            // Checking if the new position if empty or not
+                            if (board[row][col] == 0) {
+                                board[row][col] = draggedPawnValue;
+                            }
+                            // If not empty, check if it's a diagonal move or upwards move
+                            else {
+                                // If upward place the pawn back in its original position
+                                if (col - draggedPawnX == 0) {
+                                    board[draggedPawnY][draggedPawnX] = draggedPawnValue;
+                                } else { // Else remove opponents pawn and place white pawn on that position
+                                    board[row][col] = draggedPawnValue;
+                                }
+                            }
                         } else {
                             // If the move is not valid, place the pawn back in its original position
                             board[draggedPawnY][draggedPawnX] = draggedPawnValue;
