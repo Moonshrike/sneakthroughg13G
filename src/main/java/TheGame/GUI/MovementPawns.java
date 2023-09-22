@@ -84,11 +84,20 @@ public class MovementPawns extends JPanel {
                     int row = (e.getY() - (getHeight() - 560) / 2) / 70;
 
                     // Check if the move is valid based on restrictions
-                    if (isValidMove(draggedPawnX, draggedPawnY, col, row)) {
-                        board[row][col] = draggedPawnValue;
-                    } else {
-                        // If the move is not valid, place the pawn back in its original position
-                        board[draggedPawnY][draggedPawnX] = draggedPawnValue;
+                    if (draggedPawnValue == -1) {
+                        if (isValidMoveBlack(draggedPawnX, draggedPawnY, col, row)) {
+                            board[row][col] = draggedPawnValue;
+                        } else {
+                            // If the move is not valid, place the pawn back in its original position
+                            board[draggedPawnY][draggedPawnX] = draggedPawnValue;
+                        }
+                    } else if (draggedPawnValue == 1) {
+                        if (isValidMoveWhite(draggedPawnX, draggedPawnY, col, row)) {
+                            board[row][col] = draggedPawnValue;
+                        } else {
+                            // If the move is not valid, place the pawn back in its original position
+                            board[draggedPawnY][draggedPawnX] = draggedPawnValue;
+                        }
                     }
 
                     // Reset dragging variables
@@ -99,7 +108,7 @@ public class MovementPawns extends JPanel {
                 }
             }
 
-            private boolean isValidMove(int startX, int startY, int endX, int endY) {
+            private boolean isValidMoveBlack(int startX, int startY, int endX, int endY) {
                 // Check if the move is within the board bounds
                 if (endX < 0 || endX >= 8 || endY < 0 || endY >= 8) {
                     return false;
@@ -107,24 +116,41 @@ public class MovementPawns extends JPanel {
 
                 // Check if the move is diagonal up left, diagonal up right, or up (for white
                 // pawns) or down (for black pawns)
-                int deltaX = Math.abs(endX - startX);
+                // int deltaX = Math.abs(endX - startX);
                 int deltaY = endY - startY;
+                int deltaX = endX - startX;
 
-                if (deltaX == 1 && deltaY == -1) {
+                if (deltaX == -1 && deltaY == 1) {
                     // Diagonal up left
                     return true;
-                } else if (deltaX == 1 && deltaY == 1) {
+                } else if (deltaX == 0 && deltaY == 1) {
                     // Diagonal up right
                     return true;
-                } else if (deltaX == 0 && deltaY == -1) {
+                } else if (deltaX == 1 && deltaY == 1) {
                     // Up (for white pawns)
                     return true;
-                } else if (deltaX == 0 && deltaY == 1) {
+                    // } else if (deltaX == 0 && deltaY == 1) {
                     // Down (for black pawns)
+                    // return true;
+                }
+
+                return false;
+            }
+
+            private boolean isValidMoveWhite(int startX, int startY, int endX, int endY) {
+                int deltaY = endY - startY;
+                int deltaX = endX - startX;
+
+                if (deltaX == -1 && deltaY == -1) {
+                    return true;
+                } else if (deltaX == 0 && deltaY == -1) {
+                    return true;
+                } else if (deltaX == 1 && deltaY == -1) {
                     return true;
                 }
 
                 return false;
+
             }
 
         });
@@ -163,7 +189,7 @@ public class MovementPawns extends JPanel {
 
         // draw the pawns on the board
         String currentPlayer = GameLoop.currentPlayer;
-        if (currentPlayer == "Player 1") {
+        if (currentPlayer == "Player 2") {
             for (int i = 0; i < board.length; i++) {
                 for (int j = 0; j < board[i].length; j++) {
                     addPawnWhite(i, j, localGraphics2D, xOffset, yOffset);
