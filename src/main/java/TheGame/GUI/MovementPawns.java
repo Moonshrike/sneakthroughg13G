@@ -84,6 +84,7 @@ public class MovementPawns extends JPanel {
                     int row = (e.getY() - (getHeight() - 560) / 2) / 70;
 
                     // Check if the move is valid based on restrictions
+                    // Black pawns
                     if (draggedPawnValue == -1) {
                         if (isValidMoveBlack(draggedPawnX, draggedPawnY, col, row)) {
                             board[row][col] = draggedPawnValue;
@@ -91,7 +92,7 @@ public class MovementPawns extends JPanel {
                             // If the move is not valid, place the pawn back in its original position
                             board[draggedPawnY][draggedPawnX] = draggedPawnValue;
                         }
-                    } else if (draggedPawnValue == 1) {
+                    } else if (draggedPawnValue == 1) { // White pawns
                         if (isValidMoveWhite(draggedPawnX, draggedPawnY, col, row)) {
                             board[row][col] = draggedPawnValue;
                         } else {
@@ -108,44 +109,48 @@ public class MovementPawns extends JPanel {
                 }
             }
 
+            // checking if it's valid for the black pawns
             private boolean isValidMoveBlack(int startX, int startY, int endX, int endY) {
                 // Check if the move is within the board bounds
                 if (endX < 0 || endX >= 8 || endY < 0 || endY >= 8) {
                     return false;
                 }
 
-                // Check if the move is diagonal up left, diagonal up right, or up (for white
-                // pawns) or down (for black pawns)
-                // int deltaX = Math.abs(endX - startX);
                 int deltaY = endY - startY;
                 int deltaX = endX - startX;
 
                 if (deltaX == -1 && deltaY == 1) {
-                    // Diagonal up left
+                    // Diagonal down left
                     return true;
                 } else if (deltaX == 0 && deltaY == 1) {
-                    // Diagonal up right
+                    // Down (Black)
                     return true;
                 } else if (deltaX == 1 && deltaY == 1) {
-                    // Up (for white pawns)
+                    // Diagonal down right
                     return true;
-                    // } else if (deltaX == 0 && deltaY == 1) {
-                    // Down (for black pawns)
-                    // return true;
                 }
 
                 return false;
             }
 
+            // checking if it's valid for the white pawns
             private boolean isValidMoveWhite(int startX, int startY, int endX, int endY) {
+                // Check if the move is within the board bounds
+                if (endX < 0 || endX >= 8 || endY < 0 || endY >= 8) {
+                    return false;
+                }
+
                 int deltaY = endY - startY;
                 int deltaX = endX - startX;
 
                 if (deltaX == -1 && deltaY == -1) {
+                    // Diagonal up left
                     return true;
                 } else if (deltaX == 0 && deltaY == -1) {
+                    // Up
                     return true;
                 } else if (deltaX == 1 && deltaY == -1) {
+                    // Diagonal up right
                     return true;
                 }
 
@@ -189,7 +194,7 @@ public class MovementPawns extends JPanel {
 
         // draw the pawns on the board
         String currentPlayer = GameLoop.currentPlayer;
-        if (currentPlayer == "Player 2") {
+        if (currentPlayer == "Player 1") {
             for (int i = 0; i < board.length; i++) {
                 for (int j = 0; j < board[i].length; j++) {
                     addPawnWhite(i, j, localGraphics2D, xOffset, yOffset);
