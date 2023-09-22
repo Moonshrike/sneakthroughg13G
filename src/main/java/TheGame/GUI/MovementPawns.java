@@ -1,6 +1,9 @@
 package TheGame.GUI;
 
 import javax.swing.*;
+
+import TheGame.GameLoop.GameLoop;
+
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -101,11 +104,12 @@ public class MovementPawns extends JPanel {
                 if (endX < 0 || endX >= 8 || endY < 0 || endY >= 8) {
                     return false;
                 }
-            
-                // Check if the move is diagonal up left, diagonal up right, or up (for white pawns) or down (for black pawns)
+
+                // Check if the move is diagonal up left, diagonal up right, or up (for white
+                // pawns) or down (for black pawns)
                 int deltaX = Math.abs(endX - startX);
                 int deltaY = endY - startY;
-            
+
                 if (deltaX == 1 && deltaY == -1) {
                     // Diagonal up left
                     return true;
@@ -119,10 +123,9 @@ public class MovementPawns extends JPanel {
                     // Down (for black pawns)
                     return true;
                 }
-            
+
                 return false;
             }
-
 
         });
 
@@ -158,10 +161,19 @@ public class MovementPawns extends JPanel {
             }
         }
 
-        // Draw the pawns on the board
-        for (int i = 0; i < board.length; i++) {
-            for (int j = 0; j < board[i].length; j++) {
-                addPawn(i, j, localGraphics2D, xOffset, yOffset);
+        // draw the pawns on the board
+        String currentPlayer = GameLoop.currentPlayer;
+        if (currentPlayer == "Player 1") {
+            for (int i = 0; i < board.length; i++) {
+                for (int j = 0; j < board[i].length; j++) {
+                    addPawnWhite(i, j, localGraphics2D, xOffset, yOffset);
+                }
+            }
+        } else {
+            for (int i = 0; i < board.length; i++) {
+                for (int j = 0; j < board[i].length; j++) {
+                    addPawnBlack(i, j, localGraphics2D, xOffset, yOffset);
+                }
             }
         }
 
@@ -180,24 +192,31 @@ public class MovementPawns extends JPanel {
     }
 
     // Helper method to draw a pawn on the board
-    public void addPawn(int x, int y, Graphics2D localGraphics2D, int xOffset, int yOffset) {
+    public void addPawnBlack(int x, int y, Graphics2D localGraphics2D, int xOffset, int yOffset) {
         if (board[x][y] == -1) {
-            blackPawnIcon.paintIcon(this, localGraphics2D, xOffset + y * 70 + xOffsetPawn, yOffset + x * 70 + yOffsetPawn);
-        } else if (board[x][y] == 1) {
-            whitePawnIcon.paintIcon(this, localGraphics2D, xOffset + y * 70 + xOffsetPawn, yOffset + x * 70 + yOffsetPawn);
+            blackPawnIcon.paintIcon(this, localGraphics2D, xOffset + y * 70 + xOffsetPawn,
+                    yOffset + x * 70 + yOffsetPawn);
+        }
+    }
+
+    public void addPawnWhite(int x, int y, Graphics2D localGraphics2D, int xOffset, int yOffset) {
+        if (board[x][y] == 1) {
+            whitePawnIcon.paintIcon(this, localGraphics2D, xOffset + y * 70 +
+                    xOffsetPawn,
+                    yOffset + x * 70 + yOffsetPawn);
         }
     }
 
     public static void main(String[] args) {
         int[][] board = {
-            {-1, -1, -1, -1, -1, -1, -1, -1},
-            {-1, -1, -1, -1, -1, -1, -1, -1},
-            {0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0},
-            {1, 1, 1, 1, 1, 1, 1, 1},
-            {1, 1, 1, 1, 1, 1, 1, 1}
+                { -1, -1, -1, -1, -1, -1, -1, -1 },
+                { -1, -1, -1, -1, -1, -1, -1, -1 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 1, 1, 1, 1, 1, 1, 1, 1 },
+                { 1, 1, 1, 1, 1, 1, 1, 1 }
         };
 
         MovementPawns ui = new MovementPawns(30, 30, 30);
