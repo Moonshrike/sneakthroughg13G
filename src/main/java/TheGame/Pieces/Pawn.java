@@ -19,14 +19,7 @@ public class Pawn {
     public String getName() {
         return name;
     }
-
-    public void move(Square position){
-        this.position = position;
-    }
-
-    public Square locate(){
-        return this.position;
-    }
+    
 
     @Override
     public Object clone() throws CloneNotSupportedException {
