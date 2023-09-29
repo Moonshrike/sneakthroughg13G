@@ -1,5 +1,6 @@
 package TheGame.Pieces;
 
+import TheGame.Player.Player;
 import TheGame.SNBoard.Square;
 
 public class Pawn {
@@ -7,6 +8,7 @@ public class Pawn {
     final private String name = "p";
     private String id;
     public Square position;
+    private Player belongsToPlayer;
 
     public Pawn(String id){
         this.id = id;
@@ -16,8 +18,19 @@ public class Pawn {
         this.id = id;
     }
 
+    public String getId() {
+        return id;
+    }
+
     public String getName() {
         return name;
+    }
+
+    public boolean belongsTo(Player player){
+        if (player.getPiece(this.getId()) != null){
+            return true;
+        }
+        return false;
     }
     
 

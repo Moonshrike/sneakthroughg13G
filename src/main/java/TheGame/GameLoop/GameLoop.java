@@ -14,10 +14,10 @@ public class GameLoop {
         String pawnToMove = "";
         String whereToMove = "";
 
-        int iter = 1;
+        int iter = 0;
 
         while (true){
-            cb.showBoard();
+            cb.showBoard(iter%2);
 
             if (iter % 2 == 0){
                 System.out.println("Player no 1 goes");

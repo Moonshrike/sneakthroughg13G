@@ -3,15 +3,27 @@ package TheGame.SNBoard;
 import TheGame.Pieces.Pawn;
 import TheGame.Player.Player;
 
+import java.util.Arrays;
+import java.util.Hashtable;
+
 public class ChessBoard {
     final public Player player1;
     final public Player player2;
     final private int dim = 8;
     final static public String[] cols = new String[] {"a", "b", "c", "d", "e", "f", "g", "h"};
     final private Square[][] board = new Square[dim][dim];
+
+    public Hashtable<Integer, Player> playerSet = new Hashtable<>();
+
+    public static void main(String[] args) {
+        ChessBoard cb = new ChessBoard();
+        System.out.println((cb.player1.getPiecePool()[0].getId()));
+    }
     public ChessBoard(){
         this.player1 = new Player("1");
         this.player2 = new Player("2");
+        this.playerSet.put(0, this.player1);
+        this.playerSet.put(1, this.player2);
         for (int i = 0; i < this.dim; i++) {
             for (int j = 0; j < this.dim; j++) {
                 this.board[j][i] = new Square(cols[i] + (j+1));
@@ -68,13 +80,13 @@ public class ChessBoard {
         }
     }
 
-    public void showBoard(){
+    public void showBoard(int move){
         System.out.println("   a   b   c   d   e   f   g   h");
         for (int i = 0; i < this.dim; i++) {
 //            System.out.println("+  +  +  +  +  +  +  +  +");
             System.out.print((i + 1) + "|");
             for (int j = 0; j < this.dim; j++) {
-                System.out.print( this.board[i][j].showPiece() + "|");
+                System.out.print( this.board[i][j].showPiece(playerSet.get(move)) + "|");
             }
             System.out.println();
         }

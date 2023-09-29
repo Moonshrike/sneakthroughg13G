@@ -27,6 +27,7 @@ public class Player {
     }
 
     public void assignPawnID(String id, Pawn pawn){
+        pawn.setId(id);
         pieceID.put(id, pawn);
     }
 

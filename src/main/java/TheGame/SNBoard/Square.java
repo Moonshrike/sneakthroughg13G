@@ -1,6 +1,7 @@
 package TheGame.SNBoard;
 
 import TheGame.Pieces.Pawn;
+import TheGame.Player.Player;
 
 public class Square {
     final private String squareName;
@@ -14,6 +15,8 @@ public class Square {
     public void setPiece(Pawn piece) {
         this.piece = piece;
     }
+
+
     public void removePiece(){
         this.piece = null;
     }
@@ -25,8 +28,8 @@ public class Square {
     public String getSquareName(){
         return this.squareName;
     }
-    public String showPiece(){
-        if (this.piece == null){
+    public String showPiece(Player player){
+        if (this.piece == null || !this.getPiece().belongsTo(player)){
             return " * ";
         }
         return " " + piece.getName() + " ";
