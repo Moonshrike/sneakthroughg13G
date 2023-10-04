@@ -32,8 +32,8 @@ public class GUI extends JPanel {
     public GUI(int x, int y, int _size) {
         size = _size;
         setPreferredSize(new Dimension(x * size, y * size));
-        blackPawnIcon = new ImageIcon("src\\main\\java\\TheGame\\GUI\\black_pawn.png");
-        whitePawnIcon = new ImageIcon("src\\main\\java\\TheGame\\GUI\\white_pawn.png");
+        blackPawnIcon = new ImageIcon("src/main/java/TheGame/GUI/black_pawn.png");
+        whitePawnIcon = new ImageIcon("src/main/java/TheGame/GUI/white_pawn.png");
         pawnWidth = blackPawnIcon.getIconWidth();
         pawnHeight = blackPawnIcon.getIconHeight();
         xOffsetPawn = (70 - pawnWidth) / 2;
