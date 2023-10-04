@@ -27,6 +27,8 @@ public class GUI extends JPanel {
     private Point currentMousePosition = new Point();
     private int draggedPawnValue = 0;
     private int initialPos = 0;
+
+    public boolean stoppingCondition = false;
     private PawnMovement pawnMovement;
 
     public GUI(int x, int y, int _size) {
@@ -45,6 +47,12 @@ public class GUI extends JPanel {
         window.pack();
         window.setVisible(true);
 
+        this.movements();
+
+        pawnMovement = new PawnMovement();
+    }
+
+    public void movements(){
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
@@ -75,6 +83,7 @@ public class GUI extends JPanel {
 
                     if (draggedPawnValue == -1) {
                         if (pawnMovement.isValidMoveBlack(board, draggedPawnX, draggedPawnY, col, row)) {
+                            stoppingCondition = true;
                             if (board[row][col] == 0) {
                                 board[row][col] = draggedPawnValue;
                             } else {
@@ -91,6 +100,7 @@ public class GUI extends JPanel {
                         }
                     } else if (draggedPawnValue == 1) {
                         if (pawnMovement.isValidMoveWhite(board, draggedPawnX, draggedPawnY, col, row)) {
+                            stoppingCondition = true;
                             if (board[row][col] == 0) {
                                 board[row][col] = draggedPawnValue;
                             } else {
@@ -122,8 +132,6 @@ public class GUI extends JPanel {
                 repaint();
             }
         });
-
-        pawnMovement = new PawnMovement();
     }
 
     @Override
@@ -166,6 +174,10 @@ public class GUI extends JPanel {
     public void setState(int[][] board) {
         this.board = board;
         repaint();
+    }
+
+    public int[][] getBoard() {
+        return board;
     }
 
     // public void addPawnBlack(int x, int y, Graphics2D localGraphics2D, int

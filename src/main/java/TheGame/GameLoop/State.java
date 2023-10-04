@@ -36,6 +36,10 @@ public class State {
 
     }
 
+    public boolean isStateChanged(){
+        return false;
+    }
+
     public int[][] getP1Board() {
         return p1Board;
     }
