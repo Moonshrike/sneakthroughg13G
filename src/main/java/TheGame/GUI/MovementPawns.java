@@ -115,10 +115,10 @@ public class MovementPawns extends JPanel {
                 } else if (deltaX == 0 && deltaY == -1) {
                     // Up (for white pawns)
                     return true;
-                } else if (deltaX == 0 && deltaY == 1) {
+                 } else if (deltaX == 0 && deltaY == 1) {
                     // Down (for black pawns)
-                    return true;
-                }
+                     return true;
+                 }
             
                 return false;
             }
