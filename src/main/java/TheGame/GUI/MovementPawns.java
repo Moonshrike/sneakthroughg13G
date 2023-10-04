@@ -147,6 +147,7 @@ public class MovementPawns extends JPanel {
                 if (deltaX == -1 && deltaY == 1) {
                     // Diagonal down left
                     return true;
+// <<<<<<< HEAD
                 } else if (deltaX == 0 && deltaY == 1) {
                     // Down (Black)
                     return true;
@@ -155,6 +156,13 @@ public class MovementPawns extends JPanel {
                     return true;
                 }
 
+// =======
+//                  } else if (deltaX == 0 && deltaY == 1) {
+//                     // Down (for black pawns)
+//                      return true;
+//                  }
+//
+// >>>>>>> Movement-Draft-Panos
                 return false;
             }
 
