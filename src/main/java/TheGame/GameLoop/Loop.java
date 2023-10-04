@@ -3,6 +3,7 @@ package TheGame.GameLoop;
 import TheGame.GUI.GUI;
 import TheGame.SNBoard.ChessBoard;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class Loop {
@@ -14,15 +15,20 @@ public class Loop {
     }
 
     public static void player1Turn(State state, GUI ui){
+//        System.out.println(Arrays.deepToString(state.getP1Board()));
+
         while (true){
             ui.setState(state.getP1Board());
+
             if (ui.stoppingCondition){
-                ui.stoppingCondition =false;
+                ui.stoppingCondition = false;
                 break;
             }
         }
     }
     public static void player2Turn(State state, GUI ui){
+//        System.out.println(Arrays.deepToString(state.getP2Board()));
+
         while (true){
             ui.setState(state.getP2Board());
             if (ui.stoppingCondition){
@@ -40,28 +46,10 @@ public class Loop {
             player1Turn(state, ui);
 
             player2Turn(state, ui);
+
+            ui.showTUIBoard();
         }
 
-//        GUI ui = new GUI(30, 30, 30);
-//
-//        int iter = 0;
-//
-//        while (true){
-//            if (iter%2 == 0) {
-//                ui.setState(state.getP1Board());
-//                while(!state.isStateChanged()){
-//
-//                }
-//                state.setP1Board(ui.getBoard());
-//
-//            } else {
-//                ui.setState(state.getP2Board());
-//                while(!state.isStateChanged()){
-//
-//                }
-//                state.setP2Board(ui.getBoard());
-//            }
-//            iter++;
-//        }
+
     }
 }

@@ -3,6 +3,7 @@ package TheGame.GUI;
 import javax.swing.*;
 
 import TheGame.GameLoop.GameLoop;
+import TheGame.GameLoop.State;
 
 public class PawnMovement {
     public boolean isValidMoveBlack(int[][] board, int startX, int startY, int endX, int endY) {
@@ -14,13 +15,13 @@ public class PawnMovement {
         int deltaY = endY - startY;
         int deltaX = endX - startX;
     
-        if (deltaX == -1 && deltaY == 1 && board[endY][endX] == 0) {
+        if (deltaX == -1 && deltaY == 1 && State.totalBoard[endY][endX] == 0) {
             // Diagonal down left, and destination is empty
             return true;
-        } else if (deltaX == 0 && deltaY == 1 && board[endY][endX] == 0) {
+        } else if (deltaX == 0 && deltaY == 1 && State.totalBoard[endY][endX] == 0) {
             // Down (Black), and destination is empty
             return true;
-        } else if (deltaX == 1 && deltaY == 1 && board[endY][endX] == 0) {
+        } else if (deltaX == 1 && deltaY == 1 && State.totalBoard[endY][endX] == 0) {
             // Diagonal down right, and destination is empty
             return true;
         }
@@ -37,13 +38,13 @@ public class PawnMovement {
         int deltaY = endY - startY;
         int deltaX = endX - startX;
     
-        if (deltaX == -1 && deltaY == -1 && board[endY][endX] == 0) {
+        if (deltaX == -1 && deltaY == -1 && State.totalBoard[endY][endX] == 0) {
             // Diagonal up left, and destination is empty
             return true;
-        } else if (deltaX == 0 && deltaY == -1 && board[endY][endX] == 0) {
+        } else if (deltaX == 0 && deltaY == -1 && State.totalBoard[endY][endX] == 0) {
             // Up, and destination is empty
             return true;
-        } else if (deltaX == 1 && deltaY == -1 && board[endY][endX] == 0) {
+        } else if (deltaX == 1 && deltaY == -1 && State.totalBoard[endY][endX] == 0) {
             // Diagonal up right, and destination is empty
             return true;
         }

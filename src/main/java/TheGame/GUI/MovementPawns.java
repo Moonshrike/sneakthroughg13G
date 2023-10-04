@@ -35,8 +35,8 @@ public class MovementPawns extends JPanel {
         setPreferredSize(new Dimension(x * size, y * size));
 
         // Initialize pawn images
-        blackPawnIcon = new ImageIcon("src\\main\\java\\TheGame\\GUI\\black_pawn.png");
-        whitePawnIcon = new ImageIcon("src\\main\\java\\TheGame\\GUI\\white_pawn.png");
+        blackPawnIcon = new ImageIcon("src/main/java/TheGame/GUI/black_pawn.png");
+        whitePawnIcon = new ImageIcon("src/main/java/TheGame/GUI/white_pawn.png");
 
         // Calculate pawn dimensions and offsets
         pawnWidth = blackPawnIcon.getIconWidth();

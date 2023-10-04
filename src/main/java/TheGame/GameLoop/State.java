@@ -1,7 +1,7 @@
 package TheGame.GameLoop;
 
 public class State {
-    private int[][] totalBoard = {
+    public static int[][] totalBoard = {
             {-1,-1,-1,-1,-1,-1,-1,-1},
             {-1,-1,-1,-1,-1,-1,-1,-1},
             {0,0,0,0,0,0,0,0},
@@ -11,7 +11,7 @@ public class State {
             {1,1,1,1,1,1,1,1},
             {1,1,1,1,1,1,1,1}
     };
-    private int[][] p1Board = {
+    public int[][] p1Board = {
             {0,0,0,0,0,0,0,0},
             {0,0,0,0,0,0,0,0},
             {0,0,0,0,0,0,0,0},
@@ -21,7 +21,7 @@ public class State {
             {1,1,1,1,1,1,1,1},
             {1,1,1,1,1,1,1,1}
     };
-    private int[][] p2Board = {
+    public int[][] p2Board = {
             {-1,-1,-1,-1,-1,-1,-1,-1},
             {-1,-1,-1,-1,-1,-1,-1,-1},
             {0,0,0,0,0,0,0,0},
@@ -36,9 +36,6 @@ public class State {
 
     }
 
-    public boolean isStateChanged(){
-        return false;
-    }
 
     public int[][] getP1Board() {
         return p1Board;
