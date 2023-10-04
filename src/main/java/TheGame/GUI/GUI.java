@@ -4,7 +4,6 @@ import javax.swing.*;
 
 import TheGame.GameLoop.GameLoop;
 
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
@@ -45,6 +44,7 @@ public class GUI extends JPanel {
         window.add(this);
         window.pack();
         window.setVisible(true);
+
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
@@ -80,6 +80,11 @@ public class GUI extends JPanel {
                             } else {
                                 // Handle capturing opponent's pawn here
                                 // Set the new position to black pawn
+                                if (col - draggedPawnX == 0) {
+                                    board[draggedPawnY][draggedPawnX] = draggedPawnValue;
+                                } else { // Else remove opponents pawn and place black pawn on that position
+                                    board[row][col] = draggedPawnValue;
+                                }
                             }
                         } else {
                             board[draggedPawnY][draggedPawnX] = initialPos;
@@ -91,6 +96,11 @@ public class GUI extends JPanel {
                             } else {
                                 // Handle capturing opponent's pawn here
                                 // Set the new position to white pawn
+                                if (col - draggedPawnX == 0) {
+                                    board[draggedPawnY][draggedPawnX] = draggedPawnValue;
+                                } else { // Else remove opponents pawn and place white pawn on that position
+                                    board[row][col] = draggedPawnValue;
+                                }
                             }
                         } else {
                             board[draggedPawnY][draggedPawnX] = initialPos;
@@ -150,7 +160,7 @@ public class GUI extends JPanel {
             int x = currentMousePosition.x - pawnWidth / 2;
             int y = currentMousePosition.y - pawnHeight / 2;
             draggedPawnImage.paintIcon(this, g, x, y);
-    }
+        }
     }
 
     public void setState(int[][] board) {
@@ -158,32 +168,35 @@ public class GUI extends JPanel {
         repaint();
     }
 
-    // public void addPawnBlack(int x, int y, Graphics2D localGraphics2D, int xOffset, int yOffset) {
-    //     if (board[x][y] == -1) {
-    //         blackPawnIcon.paintIcon(this, localGraphics2D, xOffset + y * 70 + xOffsetPawn,
-    //                 yOffset + x * 70 + yOffsetPawn);
-    //     }
+    // public void addPawnBlack(int x, int y, Graphics2D localGraphics2D, int
+    // xOffset, int yOffset) {
+    // if (board[x][y] == -1) {
+    // blackPawnIcon.paintIcon(this, localGraphics2D, xOffset + y * 70 +
+    // xOffsetPawn,
+    // yOffset + x * 70 + yOffsetPawn);
+    // }
     // }
 
-    // public void addPawnWhite(int x, int y, Graphics2D localGraphics2D, int xOffset, int yOffset) {
-    //     if (board[x][y] == 1) {
-    //         whitePawnIcon.paintIcon(this, localGraphics2D, xOffset + y * 70 +
-    //                 xOffsetPawn,
-    //                 yOffset + x * 70 + yOffsetPawn);
-    //     }
+    // public void addPawnWhite(int x, int y, Graphics2D localGraphics2D, int
+    // xOffset, int yOffset) {
+    // if (board[x][y] == 1) {
+    // whitePawnIcon.paintIcon(this, localGraphics2D, xOffset + y * 70 +
+    // xOffsetPawn,
+    // yOffset + x * 70 + yOffsetPawn);
+    // }
     // }
 
-
-        // Helper method to draw a pawn on the board
-        public void addPawn(int x, int y, Graphics2D localGraphics2D, int xOffset, int yOffset) {
-            if (board[x][y] == -1) {
-                blackPawnIcon.paintIcon(this, localGraphics2D, xOffset + y * 70 + xOffsetPawn, yOffset + x * 70 + yOffsetPawn);
-            } else if (board[x][y] == 1) {
-                whitePawnIcon.paintIcon(this, localGraphics2D, xOffset + y * 70 + xOffsetPawn, yOffset + x * 70 + yOffsetPawn);
-            }
+    // Helper method to draw a pawn on the board
+    public void addPawn(int x, int y, Graphics2D localGraphics2D, int xOffset, int yOffset) {
+        if (board[x][y] == -1) {
+            blackPawnIcon.paintIcon(this, localGraphics2D, xOffset + y * 70 + xOffsetPawn,
+                    yOffset + x * 70 + yOffsetPawn);
+        } else if (board[x][y] == 1) {
+            whitePawnIcon.paintIcon(this, localGraphics2D, xOffset + y * 70 + xOffsetPawn,
+                    yOffset + x * 70 + yOffsetPawn);
         }
+    }
 
-        
     public static void main(String[] args) {
         int[][] board = {
                 { -1, -1, -1, -1, -1, -1, -1, -1 },
