@@ -10,44 +10,45 @@ public class PawnMovement {
         if (endX < 0 || endX >= 8 || endY < 0 || endY >= 8) {
             return false;
         }
-
+    
         int deltaY = endY - startY;
         int deltaX = endX - startX;
-
-        if (deltaX == -1 && deltaY == 1) {
-            // Diagonal down left
+    
+        if (deltaX == -1 && deltaY == 1 && board[endY][endX] == 0) {
+            // Diagonal down left, and destination is empty
             return true;
-        } else if (deltaX == 0 && deltaY == 1) {
-            // Down (Black)
+        } else if (deltaX == 0 && deltaY == 1 && board[endY][endX] == 0) {
+            // Down (Black), and destination is empty
             return true;
-        } else if (deltaX == 1 && deltaY == 1) {
-            // Diagonal down right
+        } else if (deltaX == 1 && deltaY == 1 && board[endY][endX] == 0) {
+            // Diagonal down right, and destination is empty
             return true;
         }
-
+    
         return false;
     }
-
+    
     public boolean isValidMoveWhite(int[][] board, int startX, int startY, int endX, int endY) {
         // Check if the move is within the board bounds
         if (endX < 0 || endX >= 8 || endY < 0 || endY >= 8) {
             return false;
         }
-
+    
         int deltaY = endY - startY;
         int deltaX = endX - startX;
-
-        if (deltaX == -1 && deltaY == -1) {
-            // Diagonal up left
+    
+        if (deltaX == -1 && deltaY == -1 && board[endY][endX] == 0) {
+            // Diagonal up left, and destination is empty
             return true;
-        } else if (deltaX == 0 && deltaY == -1) {
-            // Up
+        } else if (deltaX == 0 && deltaY == -1 && board[endY][endX] == 0) {
+            // Up, and destination is empty
             return true;
-        } else if (deltaX == 1 && deltaY == -1) {
-            // Diagonal up right
+        } else if (deltaX == 1 && deltaY == -1 && board[endY][endX] == 0) {
+            // Diagonal up right, and destination is empty
             return true;
         }
-
+    
         return false;
     }
+    
 }
