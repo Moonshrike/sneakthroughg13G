@@ -5,10 +5,14 @@ import TheGame.SNBoard.ChessBoard;
 import java.util.Scanner;
 
 public class GameLoop {
+
+    public static String currentPlayer;
+
     public static void main(String[] args) throws CloneNotSupportedException {
         ChessBoard cb = new ChessBoard();
         gameLoop(cb);
     }
+
     public static void gameLoop(ChessBoard cb) throws CloneNotSupportedException {
         Scanner gamer = new Scanner(System.in);
         String pawnToMove = "";
@@ -19,7 +23,7 @@ public class GameLoop {
         while (true){
             cb.showBoard(iter%2);
 
-            if (iter % 2 == 0){
+            if (iter % 2 == 0) {
                 System.out.println("Player no 1 goes");
                 System.out.print("Pick a pawn location to move it: ");
                 pawnToMove = gamer.nextLine();
