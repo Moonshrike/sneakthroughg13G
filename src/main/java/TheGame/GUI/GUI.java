@@ -54,14 +54,15 @@ public class GUI extends JPanel {
         pawnMovement = new PawnMovement();
     }
 
-    public void movements(){
+    public void movements() {
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
                 currentMousePosition = e.getPoint();
                 int col = (e.getX() - (getWidth() - 560) / 2) / 70;
                 int row = (e.getY() - (getHeight() - 560) / 2) / 70;
-                if (col >= 0 && col < 8 && row >= 0 && row < 8 && board[row][col] != 0 && State.totalBoard[row][col] != 0) {
+                if (col >= 0 && col < 8 && row >= 0 && row < 8 && board[row][col] != 0
+                        && State.totalBoard[row][col] != 0) {
                     draggedPawnX = col;
                     draggedPawnY = row;
                     isDragging = true;
@@ -96,11 +97,12 @@ public class GUI extends JPanel {
                                 // Set the new position to black pawn
                                 if (col - draggedPawnX == 0) {
                                     board[draggedPawnY][draggedPawnX] = draggedPawnValue;
-                                    State.totalBoard[row][col] = draggedPawnValue;
+                                    State.totalBoard[draggedPawnY][draggedPawnX] = draggedPawnValue;
 
                                 } else { // Else remove opponents pawn and place black pawn on that position
-                                    board[row][col] = draggedPawnValue;
-                                    State.totalBoard[row][col] = draggedPawnValue;
+                                    State.totalBoard[row][col] = -1;
+                                    State.p1Board[row][col] = 0;
+                                    State.p2Board[row][col] = -1;
                                 }
                             }
                         } else {
@@ -120,11 +122,13 @@ public class GUI extends JPanel {
                                 // Set the new position to white pawn
                                 if (col - draggedPawnX == 0) {
                                     board[draggedPawnY][draggedPawnX] = draggedPawnValue;
-                                    State.totalBoard[row][col] = draggedPawnValue;
+                                    State.totalBoard[draggedPawnY][draggedPawnX] = draggedPawnValue;
 
                                 } else { // Else remove opponents pawn and place white pawn on that position
-                                    board[row][col] = draggedPawnValue;
-                                    State.totalBoard[row][col] = draggedPawnValue;
+
+                                    State.totalBoard[row][col] = 1;
+                                    State.p1Board[row][col] = 1;
+                                    State.p2Board[row][col] = 0;
 
                                 }
                             }
@@ -198,7 +202,7 @@ public class GUI extends JPanel {
         return board;
     }
 
-    public void showTUIBoard(){
+    public void showTUIBoard() {
         for (int[] row : State.totalBoard) {
             System.out.println(Arrays.toString(row));
         }
