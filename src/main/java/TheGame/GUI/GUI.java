@@ -114,7 +114,7 @@ public class GUI extends JPanel {
                                         State.p2Board[row][col] = -1;
                                     } else {
                                         State.totalBoard[row][col] = -1;
-                                        State.p1Board[row][col] = 0;
+                                        State.p1Board[row][col] = -1;
                                         State.p2Board[row][col] = -1;
                                     }
                                 }
@@ -156,7 +156,7 @@ public class GUI extends JPanel {
                                     } else {
                                         State.totalBoard[row][col] = 1;
                                         State.p1Board[row][col] = 1;
-                                        State.p2Board[row][col] = 0;
+                                        State.p2Board[row][col] = 1;
                                     }
 
                                 }
