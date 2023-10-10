@@ -15,15 +15,15 @@ public class PawnMovement {
         int deltaY = endY - startY;
         int deltaX = endX - startX;
 
-        if (deltaX == -1 && deltaY == 1 && State.totalBoard[endY][endX] == 0 || State.totalBoard[endY][endX] == 1) {
+        if (deltaX == -1 && deltaY == 1 && (State.totalBoard[endY][endX] == 0 || State.totalBoard[endY][endX] == 1)) {
             // Diagonal down left, and destination is empty
             return true;
-        } else if (deltaX == 0 && deltaY == 1 && State.totalBoard[endY][endX] == 0
-                || State.totalBoard[endY][endX] == 1) {
+        } else if (deltaX == 0 && deltaY == 1 && (State.totalBoard[endY][endX] == 0
+                || State.totalBoard[endY][endX] == 1)) {
             // Down (Black), and destination is empty
             return true;
-        } else if (deltaX == 1 && deltaY == 1 && State.totalBoard[endY][endX] == 0
-                || State.totalBoard[endY][endX] == 1) {
+        } else if (deltaX == 1 && deltaY == 1 && (State.totalBoard[endY][endX] == 0
+                || State.totalBoard[endY][endX] == 1)) {
             // Diagonal down right, and destination is empty
             return true;
         }
@@ -40,15 +40,15 @@ public class PawnMovement {
         int deltaY = endY - startY;
         int deltaX = endX - startX;
 
-        if (deltaX == -1 && deltaY == -1 && State.totalBoard[endY][endX] == 0 || State.totalBoard[endY][endX] == -1) {
+        if (deltaX == -1 && deltaY == -1 && (State.totalBoard[endY][endX] == 0 || State.totalBoard[endY][endX] == -1)) {
             // Diagonal up left, and destination is empty
             return true;
-        } else if (deltaX == 0 && deltaY == -1 && State.totalBoard[endY][endX] == 0
-                || State.totalBoard[endY][endX] == -1) {
+        } else if (deltaX == 0 && deltaY == -1 && (State.totalBoard[endY][endX] == 0
+                || State.totalBoard[endY][endX] == -1)) {
             // Up, and destination is empty
             return true;
-        } else if (deltaX == 1 && deltaY == -1 && State.totalBoard[endY][endX] == 0
-                || State.totalBoard[endY][endX] == -1) {
+        } else if (deltaX == 1 && deltaY == -1 && (State.totalBoard[endY][endX] == 0
+                || State.totalBoard[endY][endX] == -1)) {
             // Diagonal up right, and destination is empty
             return true;
         }
