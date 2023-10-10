@@ -7,7 +7,7 @@ import java.util.Arrays;
 import java.util.Scanner;
 
 public class Loop {
-
+    public static int iter = 1;
 
     public static void main(String[] args) {
         State state = new State();
@@ -41,13 +41,13 @@ public class Loop {
 
     public static void gameLoop(State state) {
         GUI ui = new GUI(30, 30, 30);
-
         while (true){
             player1Turn(state, ui);
-
+            iter++;
             player2Turn(state, ui);
+            iter++;
 
-            ui.showTUIBoard();
+//            ui.showTUIBoard();
         }
 
 
