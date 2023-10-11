@@ -185,6 +185,21 @@ public class GUI extends JPanel {
                 repaint();
             }
         });
+
+
+
+    // Add a game loop to continuously check for game termination
+    new Thread(() -> {
+        while (true) {
+            if (checkGameTermination()) {
+                // Terminate the game and close the window
+                window.dispose();
+                break; // Exit the loop
+            }
+        }
+    }).start();
+
+
     }
 
     @Override
@@ -267,6 +282,15 @@ public class GUI extends JPanel {
                     yOffset + x * 70 + yOffsetPawn);
         }
     }
+
+    public boolean checkGameTermination() {
+        if (pawnMovement.GameTerminate(State.totalBoard)) {
+            return true;
+        }
+        return false;
+    }
+
+
 
     public static void main(String[] args) {
         int[][] board = {
