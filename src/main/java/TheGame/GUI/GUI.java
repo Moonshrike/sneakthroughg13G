@@ -5,6 +5,7 @@ import javax.swing.*;
 import TheGame.GameLoop.GameLoop;
 import TheGame.GameLoop.Loop;
 import TheGame.GameLoop.State;
+import TheGame.GameLoop.menu;
 
 import javax.swing.*;
 import java.awt.*;
@@ -288,7 +289,8 @@ public class GUI extends JPanel {
 
     public boolean checkGameTermination() {
         if (pawnMovement.GameTerminate(State.totalBoard)==1) {
-            JOptionPane.showMessageDialog(this, "Game Over! White Wins!", "Game Over", JOptionPane.INFORMATION_MESSAGE);
+            
+            JOptionPane.showMessageDialog(this, "Game Over! White Wins! ", "Game Over", JOptionPane.INFORMATION_MESSAGE);
             window.dispose();
             return true;
         }
