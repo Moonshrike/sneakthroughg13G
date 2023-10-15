@@ -2,14 +2,22 @@ package TheGame.GameLoop;
 
 import TheGame.GUI.GUI;
 
+/**
+ * The loop class controls the flow of the game.
+ */
 public class Loop {
-    public static int iter = 1;
+    public static int iter = 1; // determines whose turn it is
 
-    public static void main(String[] args) {
-        State state = new State();
-        gameLoop(state);
-    }
+//    public static void main(String[] args) {
+//        State state = new State();
+//        gameLoop(state);
+//    }
 
+    /**
+     * allows the 1st player to make a move
+     * @param state state of three boards
+     * @param ui shows the board
+     */
     public static void player1Turn(State state, GUI ui){
 //        System.out.println(Arrays.deepToString(state.getP1Board()));
 
@@ -22,6 +30,11 @@ public class Loop {
             }
         }
     }
+    /**
+     * allows the 1st player to make a move
+     * @param state state of three boards
+     * @param ui shows the board
+     */
     public static void player2Turn(State state, GUI ui){
 //        System.out.println(Arrays.deepToString(state.getP2Board()));
 
@@ -34,7 +47,10 @@ public class Loop {
         }
     }
 
-
+    /**
+     * Controls the flow of the game
+     * @param state provides state of three boards to players
+     */
     public static void gameLoop(State state) {
         GUI ui = new GUI(30, 30, 30);
         while (true){
