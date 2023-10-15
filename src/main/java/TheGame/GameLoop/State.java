@@ -51,19 +51,4 @@ public class State {
         return p2Board;
     }
 
-    public int[][] getTotalBoard() {
-        return totalBoard;
-    }
-
-    public void setP1Board(int[][] p1Board) {
-        this.p1Board = p1Board;
-    }
-
-    public void setP2Board(int[][] p2Board) {
-        this.p2Board = p2Board;
-    }
-
-    public void setTotalBoard(int[][] totalBoard) {
-        this.totalBoard = totalBoard;
-    }
 }
