@@ -35,6 +35,9 @@ public class GUI extends JPanel {
     private PawnMovement pawnMovement;
 
     public GUI(int x, int y, int _size) {
+
+        pawnMovement = new PawnMovement();
+
         size = _size;
         setPreferredSize(new Dimension(x * size, y * size));
         blackPawnIcon = new ImageIcon("src/main/java/TheGame/GUI/black_pawn.png");
@@ -52,7 +55,6 @@ public class GUI extends JPanel {
 
         this.movements();
 
-        pawnMovement = new PawnMovement();
     }
 
     public void movements() {
