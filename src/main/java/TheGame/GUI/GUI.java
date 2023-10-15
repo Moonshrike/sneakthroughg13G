@@ -12,6 +12,7 @@ import java.awt.event.MouseMotionAdapter;
 import java.util.Arrays;
 
 public class GUI extends JPanel {
+    // Declaring class variables
     private JFrame window;
     private int size;
     private ImageIcon blackPawnIcon;
@@ -52,7 +53,7 @@ public class GUI extends JPanel {
 
         pawnMovement = new PawnMovement();
     }
-
+    // Method to handle mouse events for moving pawns
     public void movements() {
         addMouseListener(new MouseAdapter() {
             @Override
@@ -221,39 +222,21 @@ public class GUI extends JPanel {
             draggedPawnImage.paintIcon(this, g, x, y);
         }
     }
-
+    // Method to set the state of the board
     public void setState(int[][] board) {
         this.board = board;
         repaint();
     }
-
+    // Method to get the current state of the board
     public int[][] getBoard() {
         return board;
     }
-
+    // Method to display the board in the console
     public void showTUIBoard() {
         for (int[] row : State.totalBoard) {
             System.out.println(Arrays.toString(row));
         }
     }
-
-    // public void addPawnBlack(int x, int y, Graphics2D localGraphics2D, int
-    // xOffset, int yOffset) {
-    // if (board[x][y] == -1) {
-    // blackPawnIcon.paintIcon(this, localGraphics2D, xOffset + y * 70 +
-    // xOffsetPawn,
-    // yOffset + x * 70 + yOffsetPawn);
-    // }
-    // }
-
-    // public void addPawnWhite(int x, int y, Graphics2D localGraphics2D, int
-    // xOffset, int yOffset) {
-    // if (board[x][y] == 1) {
-    // whitePawnIcon.paintIcon(this, localGraphics2D, xOffset + y * 70 +
-    // xOffsetPawn,
-    // yOffset + x * 70 + yOffsetPawn);
-    // }
-    // }
 
     // Helper method to draw a pawn on the board
     public void addPawn(int x, int y, Graphics2D localGraphics2D, int xOffset, int yOffset) {
@@ -265,7 +248,7 @@ public class GUI extends JPanel {
                     yOffset + x * 70 + yOffsetPawn);
         }
     }
-
+    // Main method for testing the GUI application
     public static void main(String[] args) {
         int[][] board = {
                 { -1, -1, -1, -1, -1, -1, -1, -1 },
