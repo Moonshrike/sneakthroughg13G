@@ -8,10 +8,10 @@ import TheGame.GUI.GUI;
 public class Loop {
     public static int iter = 1; // determines whose turn it is
 
-//    public static void main(String[] args) {
-//        State state = new State();
-//        gameLoop(state);
-//    }
+    public static void main(String[] args) {
+        State state = new State();
+        gameLoop(state);
+    }
 
     /**
      * allows the 1st player to make a move
