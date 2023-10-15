@@ -1,5 +1,12 @@
 package TheGame.GameLoop;
 
+/**
+ * The State class has been made to track the state of the board.
+ * 3 boards have been made to parse the information to the computer effectively in latter phases:
+ * totalBoard tracks the state of all pawns on the board
+ * p1Board and p2Board are tracking the perspectives of both players
+ * Manipulation of those is done via GUI class for simplicity of accessing other boards.
+ */
 public class State {
     public static int[][] totalBoard = {
             { -1, -1, -1, -1, -1, -1, -1, -1 },
