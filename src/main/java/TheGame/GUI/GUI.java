@@ -2,11 +2,9 @@ package TheGame.GUI;
 
 import javax.swing.*;
 
-import TheGame.GameLoop.GameLoop;
 import TheGame.GameLoop.Loop;
 import TheGame.GameLoop.State;
 
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -104,7 +102,7 @@ public class GUI extends JPanel {
                                 if (col - draggedPawnX == 0) {
                                     board[draggedPawnY][draggedPawnX] = draggedPawnValue;
                                     State.totalBoard[draggedPawnY][draggedPawnX] = draggedPawnValue;
-                                    State.p1Board[draggedPawnY][draggedPawnX] = draggedPawnValue;
+                                    board[row][col] = 1;
 
                                 } else { // Else remove opponents pawn and place black pawn on that position
                                     if (State.p1Board[draggedPawnY][draggedPawnX] == -1){
@@ -144,7 +142,7 @@ public class GUI extends JPanel {
                                 if (col - draggedPawnX == 0) {
                                     board[draggedPawnY][draggedPawnX] = draggedPawnValue;
                                     State.totalBoard[draggedPawnY][draggedPawnX] = draggedPawnValue;
-                                    State.p2Board[draggedPawnY][draggedPawnX] = draggedPawnValue;
+                                    board[row][col] = -1;
 
 
                                 } else { // Else remove opponents pawn and place white pawn on that position

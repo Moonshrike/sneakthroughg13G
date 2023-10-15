@@ -2,7 +2,7 @@ package TheGame.GUI;
 
 import javax.swing.*;
 
-import TheGame.GameLoop.GameLoop;
+import TheGame.AlphaVersion.GameLoop;
 
 import java.awt.*;
 import java.awt.event.MouseAdapter;

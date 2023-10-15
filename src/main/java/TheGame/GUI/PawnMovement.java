@@ -1,8 +1,5 @@
 package TheGame.GUI;
 
-import javax.swing.*;
-
-import TheGame.GameLoop.GameLoop;
 import TheGame.GameLoop.State;
 
 public class PawnMovement {

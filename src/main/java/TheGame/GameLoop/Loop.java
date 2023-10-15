@@ -1,10 +1,6 @@
 package TheGame.GameLoop;
 
 import TheGame.GUI.GUI;
-import TheGame.SNBoard.ChessBoard;
-
-import java.util.Arrays;
-import java.util.Scanner;
 
 public class Loop {
     public static int iter = 1;

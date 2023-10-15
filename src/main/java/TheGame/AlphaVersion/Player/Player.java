@@ -1,8 +1,7 @@
-package TheGame.Player;
+package TheGame.AlphaVersion.Player;
 
-import javafx.scene.chart.PieChart;
-import TheGame.Pieces.Pawn;
-import TheGame.SNBoard.Square;
+import TheGame.AlphaVersion.Pieces.Pawn;
+import TheGame.AlphaVersion.SNBoard.Square;
 
 import java.util.Hashtable;
 

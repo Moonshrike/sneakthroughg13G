@@ -1,7 +1,7 @@
-package TheGame.Pieces;
+package TheGame.AlphaVersion.Pieces;
 
-import TheGame.Player.Player;
-import TheGame.SNBoard.Square;
+import TheGame.AlphaVersion.Player.Player;
+import TheGame.AlphaVersion.SNBoard.Square;
 
 public class Pawn {
     final private int value = 1;

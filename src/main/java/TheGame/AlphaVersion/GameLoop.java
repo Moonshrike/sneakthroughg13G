@@ -1,6 +1,6 @@
-package TheGame.GameLoop;
+package TheGame.AlphaVersion;
 
-import TheGame.SNBoard.ChessBoard;
+import TheGame.AlphaVersion.SNBoard.ChessBoard;
 
 import java.util.Scanner;
 

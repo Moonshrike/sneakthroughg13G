@@ -1,9 +1,8 @@
-package TheGame.SNBoard;
+package TheGame.AlphaVersion.SNBoard;
 
-import TheGame.Pieces.Pawn;
-import TheGame.Player.Player;
+import TheGame.AlphaVersion.Pieces.Pawn;
+import TheGame.AlphaVersion.Player.Player;
 
-import java.util.Arrays;
 import java.util.Hashtable;
 
 public class ChessBoard {
