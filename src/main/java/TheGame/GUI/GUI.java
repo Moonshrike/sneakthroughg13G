@@ -4,6 +4,7 @@ import javax.swing.*;
 
 import TheGame.GameLoop.Loop;
 import TheGame.GameLoop.State;
+import TheGame.GameLoop.menu;
 
 import java.awt.*;
 import java.awt.event.MouseAdapter;
@@ -195,6 +196,7 @@ public class GUI extends JPanel {
             if (checkGameTermination()) {
                 // Terminate the game and close the window
                 window.dispose();
+
                 break; // Exit the loop
             }
         }
@@ -268,7 +270,15 @@ public class GUI extends JPanel {
 
 
     public boolean checkGameTermination() {
-        if (pawnMovement.GameTerminate(State.totalBoard)) {
+        if (pawnMovement.GameTerminate(State.totalBoard)==1) {
+            
+            JOptionPane.showMessageDialog(this, "Game Over! White Wins! ", "Game Over", JOptionPane.INFORMATION_MESSAGE);
+            window.dispose();
+            return true;
+        }
+        else if (pawnMovement.GameTerminate(State.totalBoard)==2) {
+            JOptionPane.showMessageDialog(this, "Game Over! Black Wins!", "Game Over", JOptionPane.INFORMATION_MESSAGE);
+            window.dispose();
             return true;
         }
         return false;

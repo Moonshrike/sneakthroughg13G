@@ -12,13 +12,18 @@ import java.awt.*;
 public class menu extends JFrame {
     private JButton playerVsPlayerButton;
     private JButton playerVsAIButton;
+
+    String player1;
+    String player2;
     
     
     public menu() {
         setTitle("sneakthrough - Game Main Menu");
         setSize(400, 400);
         setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); 
+
 
         JLabel gameTitle = new JLabel("sneakthrough");
         Font titleFont = new Font("Comic Sans MS", Font.BOLD, 40); 
@@ -32,7 +37,11 @@ public class menu extends JFrame {
         playerVsPlayerButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+// <<<<<<< HEAD
                 openPlayerVsPlayerScreen();
+// =======
+                // openGameScreen("player 1", "super robot");
+// >>>>>>> origin/EndGameScreen
             }
         });
 
@@ -62,6 +71,7 @@ public class menu extends JFrame {
     }
     
 
+// <<<<<<< HEAD
     private void openPlayerVsPlayerScreen() {
         JFrame playerVsPlayerFrame = new JFrame("Player vs Player");
         playerVsPlayerFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -111,8 +121,17 @@ public class menu extends JFrame {
     
     
 
+//     private void openGameScreen(String player1Name, String player2Name) {
+//
+// =======
+    
+   
+
     private void openGameScreen(String player1Name, String player2Name) {
 
+        player1 = player1Name; // Store player names
+        player2 = player2Name;
+// >>>>>>> origin/EndGameScreen
           State state = new State();
     
 
@@ -123,6 +142,11 @@ public class menu extends JFrame {
 
     
         }
+// <<<<<<< HEAD
+// =======
+//
+//
+// >>>>>>> origin/EndGameScreen
     
     
     
