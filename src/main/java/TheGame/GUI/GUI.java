@@ -34,6 +34,9 @@ public class GUI extends JPanel {
     private PawnMovement pawnMovement;
 
     public GUI(int x, int y, int _size) {
+
+        pawnMovement = new PawnMovement();
+
         size = _size;
         setPreferredSize(new Dimension(x * size, y * size));
         blackPawnIcon = new ImageIcon("src/main/java/TheGame/GUI/black_pawn.png");
@@ -51,7 +54,6 @@ public class GUI extends JPanel {
 
         this.movements();
 
-        pawnMovement = new PawnMovement();
     }
     // Method to handle mouse events for moving pawns
     public void movements() {
@@ -184,6 +186,21 @@ public class GUI extends JPanel {
                 repaint();
             }
         });
+
+
+
+    // Add a game loop to continuously check for game termination
+    new Thread(() -> {
+        while (true) {
+            if (checkGameTermination()) {
+                // Terminate the game and close the window
+                window.dispose();
+                break; // Exit the loop
+            }
+        }
+    }).start();
+
+
     }
 
     @Override
@@ -248,7 +265,17 @@ public class GUI extends JPanel {
                     yOffset + x * 70 + yOffsetPawn);
         }
     }
-    // Main method for testing the GUI application
+
+
+    public boolean checkGameTermination() {
+        if (pawnMovement.GameTerminate(State.totalBoard)) {
+            return true;
+        }
+        return false;
+    }
+
+
+
     public static void main(String[] args) {
         int[][] board = {
                 { -1, -1, -1, -1, -1, -1, -1, -1 },
