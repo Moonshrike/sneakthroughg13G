@@ -70,6 +70,12 @@ public class Node {
     }
 
     public Node getChildWithMaxScore() {
+
+        if (this.childArray.isEmpty()) {
+            // Handle the case when there are no child nodes
+            return null; // or return a default node or handle it as needed
+        }
+
         return Collections.max(this.childArray, Comparator.comparing(c -> {
             return c.getState().getVisitCount();
         }));
