@@ -3,7 +3,6 @@ package TheGame.AIPlayer;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class State {
     private Board board;
     private int playerNo;
@@ -89,7 +88,11 @@ public class State {
         this.board.performMove(this.playerNo, availablePositions.get(selectRandom));
     }
 
+
     void togglePlayer() {
         this.playerNo = 3 - this.playerNo;
     }
+
+
+    
 }

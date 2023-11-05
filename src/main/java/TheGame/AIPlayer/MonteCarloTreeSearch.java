@@ -54,22 +54,9 @@ public class MonteCarloTreeSearch {
         }
 
         Node winnerNode = rootNode.getChildWithMaxScore();
-
-        if (winnerNode != null) {
-
         tree.setRoot(winnerNode);
         return winnerNode.getState().getBoard();
     }
-
-    else {
-        // Handle the case when there are no winner nodes
-        return board; // or return a default board or handle it as needed
-    }
-}
-
-
-
-
 
     private Node selectPromisingNode(Node rootNode) {
         Node node = rootNode;
