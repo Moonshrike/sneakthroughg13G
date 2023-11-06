@@ -1,6 +1,7 @@
 package TheGame.AIPlayer;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class State {
@@ -60,6 +61,8 @@ public class State {
         this.winScore = winScore;
     }
 
+
+
     public List<State> getAllPossibleStates() {
         List<State> possibleStates = new ArrayList<>();
         List<Position> availablePositions = this.board.getEmptyPositions();
@@ -71,6 +74,7 @@ public class State {
         });
         return possibleStates;
     }
+
 
     void incrementVisit() {
         this.visitCount++;

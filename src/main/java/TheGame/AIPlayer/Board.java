@@ -1,10 +1,11 @@
 package TheGame.AIPlayer;
 
 
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+
+import TheGame.GUI.PawnMovement;
 
 public class Board {
     int[][] boardValues;
@@ -12,8 +13,7 @@ public class Board {
 
     public static final int DEFAULT_BOARD_SIZE = 8;
 
-    public static final int IN_PROGRESS = -1;
-    public static final int DRAW = 0;
+    public static final int IN_PROGRESS = 0;
     public static final int P1 = 1;
     public static final int P2 = 2;
 
@@ -31,7 +31,7 @@ public class Board {
 
     public Board(int[][] boardValues) {
         this.boardValues = boardValues;
-        this.totalMoves = 0;
+        //this.totalMoves = 0;
 
     }
 
@@ -54,8 +54,61 @@ public class Board {
     }
 
 
-    public boolean performMove(int player, Position startPosition) {
-    //TODO
+    public void performMove(int player, Position p) {
+        int startX = p.getX();
+        int startY = p.getY();
+    
+        int endX=startX;
+        int endY=startY;
+    
+    
+        if (player == P1) {
+            // P1's valid moves
+            if (endX == startX - 1 && endY == startY) {
+                // Valid forward move for P1
+                // Check if the destination position is empty
+            } else if (endX == startX - 1 && endY == startY - 1) {
+                // Valid diagonal move up left for P1
+                // Check if the destination position allows the move
+            } else if (endX == startX - 1 && endY == startY + 1) {
+                // Valid diagonal move up right for P1
+                // Check if the destination position allows the move
+            } else {
+                // Handle invalid move for P1
+            }
+        } else if (player == P2) {
+            // P2's valid moves
+            if (endX == startX + 1 && endY == startY) {
+                // Valid forward move for P2
+                // Check if the destination position is empty
+            } else if (endX == startX + 1 && endY == startY - 1) {
+                // Valid diagonal move up left for P2
+                // Check if the destination position allows the move
+            } else if (endX == startX + 1 && endY == startY + 1) {
+                // Valid diagonal move up right for P2
+                // Check if the destination position allows the move
+            } else {
+                // Handle invalid move for P2
+            }
+        }
+    
+        // Check if the destination position is within the board's bounds
+        if (isValidPosition(endX, endY)) {
+            // Check if the destination position is empty
+            if (boardValues[endX][endY] == 0) {
+                // Perform the move
+                boardValues[startX][startY] = 0; // Clear the starting position
+                boardValues[endX][endY] = player;  // Update the destination position
+                this.totalMoves++;
+            }
+        }
+    }
+
+
+    
+    // Helper function to check if a position is within the board's bounds
+    private boolean isValidPosition(int x, int y) {
+        return x >= 0 && x < boardValues.length && y >= 0 && y < boardValues[0].length;
     }
     
 
@@ -121,9 +174,6 @@ public class Board {
             break;
         case P2:
             System.out.println("Player 2 wins");
-            break;
-        case DRAW:
-            System.out.println("Game Draw");
             break;
         case IN_PROGRESS:
             System.out.println("Game In Progress");
