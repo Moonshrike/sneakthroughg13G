@@ -23,12 +23,15 @@ public class Tester {
                     board = mcts.findNextMove(board, currentPlayer);
                 }
                 currentPlayer = 3 - currentPlayer; // Switch players
+
+                System.out.println("Updated board:");
+                board.printBoard();
             } else {
                 board.printStatus();
                 break;
             }
         }
     }
-
-
 }
+
+

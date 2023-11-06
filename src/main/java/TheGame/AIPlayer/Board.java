@@ -10,7 +10,7 @@ public class Board {
     int[][] boardValues;
     int totalMoves;
 
-    public static final int DEFAULT_BOARD_SIZE = 4;
+    public static final int DEFAULT_BOARD_SIZE = 8;
 
     public static final int IN_PROGRESS = -1;
     public static final int DRAW = 0;
@@ -19,7 +19,9 @@ public class Board {
 
     public Board() {
         boardValues = new int[DEFAULT_BOARD_SIZE][DEFAULT_BOARD_SIZE];
-        initializeCustomBoard();
+
+         boardValues[0][0] = P1;
+         boardValues[7][7] = P2;
 
     }
 
@@ -29,6 +31,8 @@ public class Board {
 
     public Board(int[][] boardValues) {
         this.boardValues = boardValues;
+        this.totalMoves = 0;
+
     }
 
     public Board(int[][] boardValues, int totalMoves) {
@@ -50,16 +54,11 @@ public class Board {
     }
 
 
-    public void initializeCustomBoard() {
-        boardValues[0][0] = P1;
-        boardValues[3][3] = P2;
+    public boolean performMove(int player, Position startPosition) {
+    //TODO
     }
+    
 
-
-    // public void performMove(int player, Position p) {
-    //     this.totalMoves++;
-    //     boardValues[p.getX()][p.getY()] = player;
-    // }
 
     public int[][] getBoardValues() {
         return boardValues;
@@ -70,154 +69,28 @@ public class Board {
     }
 
 
+        public int checkStatus() {
+            // Check if Player 1 or Player 2 has reached their respective winning rows
+            int NumRows = boardValues.length;
+            int NumCol = boardValues[0].length;
 
-    public void performMove(int player, Position p) {
-        this.totalMoves++;
-        int[] playerPosition = findPlayerPosition(player);
-    
-        int x = playerPosition[0];
-        int y = playerPosition[1];
-    
-        int newX = p.getX();
-        int newY = p.getY();
-    
-        if (isValidMove(x, y, newX, newY)) {
-            boardValues[x][y] = 0;
-            boardValues[newX][newY] = player;
-        }
-    }
-
-    private boolean isValidMove(int currentX, int currentY, int newX, int newY) {
-        int boardSize = boardValues.length;
-    
-        // Check if the new position is within the board boundaries
-        if (newX >= 0 && newX < boardSize && newY >= 0 && newY < boardSize) {
-            // Check if the new position is adjacent to the current position
-            int deltaX = Math.abs(newX - currentX);
-            int deltaY = Math.abs(newY - currentY);
-            return (deltaX == 1 && deltaY == 0) || (deltaX == 0 && deltaY == 1);
-        }
-    
-        return false;
-    }
-    // public void performMove(int player, int direction) {
-    //     this.totalMoves++;
-    //     int[] playerPosition = findPlayerPosition(player);
-
-    //     int x = playerPosition[0];
-    //     int y = playerPosition[1];
-
-    //     switch (direction) {
-    //         case 0: // Up
-    //             if (x > 0) {
-    //                 boardValues[x][y] = 0;
-    //                 x--;
-    //                 boardValues[x][y] = player;
-    //             }
-    //             break;
-    //         case 1: // Left
-    //             if (y > 0) {
-    //                 boardValues[x][y] = 0;
-    //                 y--;
-    //                 boardValues[x][y] = player;
-    //             }
-    //             break;
-    //         case 2: // Right
-    //             if (y < boardValues[0].length - 1) {
-    //                 boardValues[x][y] = 0;
-    //                 y++;
-    //                 boardValues[x][y] = player;
-    //             }
-    //             break;
-    //     }
-    // }
-
-    // public int checkStatus() {
-    //     int boardSize = boardValues.length;
-    //     int maxIndex = boardSize - 1;
-    //     int[] diag1 = new int[boardSize];
-    //     int[] diag2 = new int[boardSize];
-        
-    //     for (int i = 0; i < boardSize; i++) {
-    //         int[] row = boardValues[i];
-    //         int[] col = new int[boardSize];
-    //         for (int j = 0; j < boardSize; j++) {
-    //             col[j] = boardValues[j][i];
-    //         }
-            
-    //         int checkRowForWin = checkForWin(row);
-    //         if(checkRowForWin!=0)
-    //             return checkRowForWin;
-            
-    //         int checkColForWin = checkForWin(col);
-    //         if(checkColForWin!=0)
-    //             return checkColForWin;
-            
-    //         diag1[i] = boardValues[i][i];
-    //         diag2[i] = boardValues[maxIndex - i][i];
-    //     }
-
-    //     int checkDia1gForWin = checkForWin(diag1);
-    //     if(checkDia1gForWin!=0)
-    //         return checkDia1gForWin;
-        
-    //     int checkDiag2ForWin = checkForWin(diag2);
-    //     if(checkDiag2ForWin!=0)
-    //         return checkDiag2ForWin;
-        
-    //     if (getEmptyPositions().size() > 0)
-    //         return IN_PROGRESS;
-    //     else
-    //         return DRAW;
-    // }
-
-
-    private int[] findPlayerPosition(int player) {
-        int[] position = new int[2];
-        for (int i = 0; i < boardValues.length; i++) {
-            for (int j = 0; j < boardValues[0].length; j++) {
-                if (boardValues[i][j] == player) {
-                    position[0] = i;
-                    position[1] = j;
-                    return position;
+            for (int col = 0; col < NumCol; col++) {
+                if (boardValues[0][col] == P2) {
+                    return P2;  // Player 2 wins if they reach the first row
                 }
             }
-        }
-        return position;
-    }
-
-    public int checkStatus() {
-        int[] p1Position = findPlayerPosition(P1);
-        int[] p2Position = findPlayerPosition(P2);
-
-        if (p1Position[0] == 0) {
-            return P1; // Player 1 reached the first row and wins
-        } else if (p2Position[0] == boardValues.length - 1) {
-            return P2; // Player 2 reached the last row and wins
-        } else if (totalMoves >= DEFAULT_BOARD_SIZE * DEFAULT_BOARD_SIZE) {
-            return IN_PROGRESS; // The game is a draw
-        } else {
-            return IN_PROGRESS; // The game is still in progress
-        }
-    }
-
-
-    private int checkForWin(int[] row) {
-        boolean isEqual = true;
-        int size = row.length;
-        int previous = row[0];
-        for (int i = 0; i < size; i++) {
-            if (previous != row[i]) {
-                isEqual = false;
-                break;
+            
+            for (int col = 0; col < NumCol; col++) {
+                if (boardValues[NumRows - 1][col] == P1) {
+                    return P1;  // Player 2 wins if they reach the first row
+               
+                }
             }
-            previous = row[i];
+
+                return IN_PROGRESS;
         }
-        if(isEqual)
-            return previous;
-        else
-            return 0;
-    }
+    
+
 
     public void printBoard() {
         int size = this.boardValues.length;

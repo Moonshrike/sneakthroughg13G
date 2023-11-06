@@ -39,6 +39,7 @@ public class MonteCarloTreeSearch {
         while (System.currentTimeMillis() < end) {
             // Phase 1 - Selection
             Node promisingNode = selectPromisingNode(rootNode);
+
             // Phase 2 - Expansion
             if (promisingNode.getState().getBoard().checkStatus() == Board.IN_PROGRESS)
                 expandNode(promisingNode);
@@ -55,6 +56,8 @@ public class MonteCarloTreeSearch {
 
         Node winnerNode = rootNode.getChildWithMaxScore();
         tree.setRoot(winnerNode);
+        winnerNode.getState().getBoard().printBoard();
+
         return winnerNode.getState().getBoard();
     }
 
