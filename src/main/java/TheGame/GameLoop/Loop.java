@@ -15,33 +15,36 @@ public class Loop {
 
     /**
      * allows the 1st player to make a move
+     * 
      * @param state state of three boards
-     * @param ui shows the board
+     * @param ui    shows the board
      */
-    public static void player1Turn(State state, GUI ui){
-//        System.out.println(Arrays.deepToString(state.getP1Board()));
+    public static void player1Turn(State state, GUI ui) {
+        // System.out.println(Arrays.deepToString(state.getP1Board()));
 
-        while (true){
-            ui.setState(state.getP1Board());
+        while (true) {
+            ui.setState(state.getBoard());
 
-            if (ui.stoppingCondition){
+            if (ui.stoppingCondition) {
                 ui.stoppingCondition = false;
                 break;
             }
         }
     }
+
     /**
      * allows the 1st player to make a move
+     * 
      * @param state state of three boards
-     * @param ui shows the board
+     * @param ui    shows the board
      */
-    public static void player2Turn(State state, GUI ui){
-//        System.out.println(Arrays.deepToString(state.getP2Board()));
+    public static void player2Turn(State state, GUI ui) {
+        // System.out.println(Arrays.deepToString(state.getP2Board()));
 
-        while (true){
-            ui.setState(state.getP2Board());
-            if (ui.stoppingCondition){
-                ui.stoppingCondition =false;
+        while (true) {
+            ui.setState(state.getBoard());
+            if (ui.stoppingCondition) {
+                ui.stoppingCondition = false;
                 break;
             }
         }
@@ -49,19 +52,19 @@ public class Loop {
 
     /**
      * Controls the flow of the game
+     * 
      * @param state provides state of three boards to players
      */
     public static void gameLoop(State state) {
         GUI ui = new GUI(30, 30, 30);
-        while (true){
+        while (true) {
             player1Turn(state, ui);
             iter++;
             player2Turn(state, ui);
             iter++;
 
-//            ui.showTUIBoard();
+            // ui.showTUIBoard();
         }
-
 
     }
 }

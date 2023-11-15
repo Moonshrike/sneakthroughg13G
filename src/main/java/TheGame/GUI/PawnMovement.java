@@ -4,6 +4,7 @@ import TheGame.GameLoop.State;
 
 public class PawnMovement {
     String winner = "white";
+
     public boolean isValidMoveBlack(int[][] board, int startX, int startY, int endX, int endY) {
         // Check if the move is within the board bounds
         if (endX < 0 || endX >= 8 || endY < 0 || endY >= 8) {
@@ -13,15 +14,13 @@ public class PawnMovement {
         int verticalDistance = endY - startY;
         int horizontalDistance = endX - startX;
 
-        if (horizontalDistance == -1 && verticalDistance == 1 && (State.totalBoard[endY][endX] == 0 || State.totalBoard[endY][endX] == 1)) {
+        if (horizontalDistance == -1 && verticalDistance == 1 && (State.totalBoard[endY][endX] == 0)) {
             // Diagonal down left, and destination is empty
             return true;
-        } else if (horizontalDistance == 0 && verticalDistance == 1 && (State.totalBoard[endY][endX] == 0
-                || State.totalBoard[endY][endX] == 1)) {
+        } else if (horizontalDistance == 0 && verticalDistance == 1 && State.totalBoard[endY][endX] == 0) {
             // Down (Black), and destination is empty
             return true;
-        } else if (horizontalDistance == 1 && verticalDistance == 1 && (State.totalBoard[endY][endX] == 0
-                || State.totalBoard[endY][endX] == 1)) {
+        } else if (horizontalDistance == 1 && verticalDistance == 1 && (State.totalBoard[endY][endX] == 0)) {
             // Diagonal down right, and destination is empty
             return true;
         }
@@ -38,15 +37,13 @@ public class PawnMovement {
         int verticalDistance = endY - startY;
         int horizontalDistance = endX - startX;
 
-        if (horizontalDistance == -1 && verticalDistance == -1 && (State.totalBoard[endY][endX] == 0 || State.totalBoard[endY][endX] == -1)) {
+        if (horizontalDistance == -1 && verticalDistance == -1 && State.totalBoard[endY][endX] == 0) {
             // Diagonal up left, and destination is empty
             return true;
-        } else if (horizontalDistance == 0 && verticalDistance == -1 && (State.totalBoard[endY][endX] == 0
-                || State.totalBoard[endY][endX] == -1)) {
+        } else if (horizontalDistance == 0 && verticalDistance == -1 && State.totalBoard[endY][endX] == 0) {
             // Up, and destination is empty
             return true;
-        } else if (horizontalDistance == 1 && verticalDistance == -1 && (State.totalBoard[endY][endX] == 0
-                || State.totalBoard[endY][endX] == -1)) {
+        } else if (horizontalDistance == 1 && verticalDistance == -1 && State.totalBoard[endY][endX] == 0) {
             // Diagonal up right, and destination is empty
             return true;
         }
@@ -62,7 +59,7 @@ public class PawnMovement {
         for (int col = 0; col < numCols; col++) {
             if (board[0][col] == 1) {
                 return 1;
-                
+
             }
         }
 
