@@ -89,12 +89,25 @@ public class State {
             this.winScore += score;
     }
 
+    // void randomPlay() {
+    //     List<Position> availablePositions = this.board.getEmptyPositions();
+    //     int totalPossibilities = availablePositions.size();
+    //     int selectRandom = (int) (Math.random() * totalPossibilities);
+    //     this.board.performMove(this.playerNo, availablePositions.get(selectRandom));
+    // }
+
     void randomPlay() {
         List<Position> availablePositions = this.board.getEmptyPositions();
-        int totalPossibilities = availablePositions.size();
-        int selectRandom = (int) (Math.random() * totalPossibilities);
-        this.board.performMove(this.playerNo, availablePositions.get(selectRandom));
+        if (!availablePositions.isEmpty()) {
+            int totalPossibilities = availablePositions.size();
+            int selectRandom = (int) (Math.random() * totalPossibilities);
+            this.board.performMove(this.playerNo, availablePositions.get(selectRandom));
+        } else {
+            System.out.println("No available positions to make a move!");
+            // Handle this scenario as needed in your game logic
+        }
     }
+    
 
 
     void togglePlayer() {

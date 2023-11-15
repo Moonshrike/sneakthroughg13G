@@ -17,29 +17,35 @@ public class AITest {
         int[][] board = initializeBoard();
         GUI ui = new GUI(30, 30, 30);
         Boolean playerOne = true;
+        MonteCarloTreeSearch mcts = new MonteCarloTreeSearch();
     
         while (!GameTerminate(board)) {
             wait(500);
             int[][] newBoardState;
+    
             if (playerOne) {
-                List<int[][]> possibleMoves = getPossibleMovesColor(board, true);
-                newBoardState = chooseRandomMove(possibleMoves);
+                // Player 1's turn
+                // Use MCTS to find the next move for Player 1
+                Board currentBoard = new Board(board);
+                Board nextBoard = mcts.findNextMove(currentBoard,1); // Assuming Player 1 is represented by 1
+                newBoardState = nextBoard.getBoardValues();
                 board = newBoardState;
                 ui.setState(board);
             } else {
                 // AI's turn
-                List<int[][]> possibleMoves = getPossibleMovesColor(board, false);
-                newBoardState = chooseRandomMove(possibleMoves);
+                // Use MCTS to find the next move for AI (Player 2)
+                Board currentBoard = new Board(board);
+                Board nextBoard = mcts.findNextMove(currentBoard,2); // Assuming Player 2 is represented by 2
+                newBoardState = nextBoard.getBoardValues();
                 board = newBoardState;
                 ui.setState(board);
-                
             }
     
             // Switch turn
             playerOne = !playerOne;
         }
-        return;
     }
+    
     
 
     public static int[][] initializeBoard(){
