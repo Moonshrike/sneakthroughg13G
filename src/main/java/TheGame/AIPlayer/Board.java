@@ -5,24 +5,19 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import TheGame.GUI.PawnMovement;
-
 public class Board {
     int[][] boardValues;
     int totalMoves;
 
-    public static final int DEFAULT_BOARD_SIZE = 8;
+    public static final int DEFAULT_BOARD_SIZE = 3;
 
-    public static final int IN_PROGRESS = 0;
+    public static final int IN_PROGRESS = -1;
+    public static final int DRAW = 0;
     public static final int P1 = 1;
     public static final int P2 = 2;
 
     public Board() {
         boardValues = new int[DEFAULT_BOARD_SIZE][DEFAULT_BOARD_SIZE];
-
-         boardValues[0][0] = P1;
-         boardValues[7][7] = P2;
-
     }
 
     public Board(int boardSize) {
@@ -31,8 +26,6 @@ public class Board {
 
     public Board(int[][] boardValues) {
         this.boardValues = boardValues;
-        //this.totalMoves = 0;
-
     }
 
     public Board(int[][] boardValues, int totalMoves) {
@@ -53,65 +46,10 @@ public class Board {
         }
     }
 
-
     public void performMove(int player, Position p) {
-        int startX = p.getX();
-        int startY = p.getY();
-    
-        int endX=startX;
-        int endY=startY;
-    
-    
-        if (player == P1) {
-            // P1's valid moves
-            if (endX == startX - 1 && endY == startY) {
-                // Valid forward move for P1
-                // Check if the destination position is empty
-            } else if (endX == startX - 1 && endY == startY - 1) {
-                // Valid diagonal move up left for P1
-                // Check if the destination position allows the move
-            } else if (endX == startX - 1 && endY == startY + 1) {
-                // Valid diagonal move up right for P1
-                // Check if the destination position allows the move
-            } else {
-                // Handle invalid move for P1
-            }
-        } else if (player == P2) {
-            // P2's valid moves
-            if (endX == startX + 1 && endY == startY) {
-                // Valid forward move for P2
-                // Check if the destination position is empty
-            } else if (endX == startX + 1 && endY == startY - 1) {
-                // Valid diagonal move up left for P2
-                // Check if the destination position allows the move
-            } else if (endX == startX + 1 && endY == startY + 1) {
-                // Valid diagonal move up right for P2
-                // Check if the destination position allows the move
-            } else {
-                // Handle invalid move for P2
-            }
-        }
-    
-        // Check if the destination position is within the board's bounds
-        if (isValidPosition(endX, endY)) {
-            // Check if the destination position is empty
-            if (boardValues[endX][endY] == 0) {
-                // Perform the move
-                boardValues[startX][startY] = 0; // Clear the starting position
-                boardValues[endX][endY] = player;  // Update the destination position
-                this.totalMoves++;
-            }
-        }
+        this.totalMoves++;
+        boardValues[p.getX()][p.getY()] = player;
     }
-
-
-    
-    // Helper function to check if a position is within the board's bounds
-    private boolean isValidPosition(int x, int y) {
-        return x >= 0 && x < boardValues.length && y >= 0 && y < boardValues[0].length;
-    }
-    
-
 
     public int[][] getBoardValues() {
         return boardValues;
@@ -121,29 +59,61 @@ public class Board {
         this.boardValues = boardValues;
     }
 
-
-        public int checkStatus() {
-            // Check if Player 1 or Player 2 has reached their respective winning rows
-            int NumRows = boardValues.length;
-            int NumCol = boardValues[0].length;
-
-            for (int col = 0; col < NumCol; col++) {
-                if (boardValues[0][col] == P2) {
-                    return P2;  // Player 2 wins if they reach the first row
-                }
+    public int checkStatus() {
+        int boardSize = boardValues.length;
+        int maxIndex = boardSize - 1;
+        int[] diag1 = new int[boardSize];
+        int[] diag2 = new int[boardSize];
+        
+        for (int i = 0; i < boardSize; i++) {
+            int[] row = boardValues[i];
+            int[] col = new int[boardSize];
+            for (int j = 0; j < boardSize; j++) {
+                col[j] = boardValues[j][i];
             }
             
-            for (int col = 0; col < NumCol; col++) {
-                if (boardValues[NumRows - 1][col] == P1) {
-                    return P1;  // Player 2 wins if they reach the first row
-               
-                }
-            }
-
-                return IN_PROGRESS;
+            int checkRowForWin = checkForWin(row);
+            if(checkRowForWin!=0)
+                return checkRowForWin;
+            
+            int checkColForWin = checkForWin(col);
+            if(checkColForWin!=0)
+                return checkColForWin;
+            
+            diag1[i] = boardValues[i][i];
+            diag2[i] = boardValues[maxIndex - i][i];
         }
-    
 
+        int checkDia1gForWin = checkForWin(diag1);
+        if(checkDia1gForWin!=0)
+            return checkDia1gForWin;
+        
+        int checkDiag2ForWin = checkForWin(diag2);
+        if(checkDiag2ForWin!=0)
+            return checkDiag2ForWin;
+        
+        if (getEmptyPositions().size() > 0)
+            return IN_PROGRESS;
+        else
+            return DRAW;
+    }
+
+    private int checkForWin(int[] row) {
+        boolean isEqual = true;
+        int size = row.length;
+        int previous = row[0];
+        for (int i = 0; i < size; i++) {
+            if (previous != row[i]) {
+                isEqual = false;
+                break;
+            }
+            previous = row[i];
+        }
+        if(isEqual)
+            return previous;
+        else
+            return 0;
+    }
 
     public void printBoard() {
         int size = this.boardValues.length;
@@ -174,6 +144,9 @@ public class Board {
             break;
         case P2:
             System.out.println("Player 2 wins");
+            break;
+        case DRAW:
+            System.out.println("Game Draw");
             break;
         case IN_PROGRESS:
             System.out.println("Game In Progress");
