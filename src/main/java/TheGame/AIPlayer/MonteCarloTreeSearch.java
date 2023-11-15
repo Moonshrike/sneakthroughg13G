@@ -3,10 +3,19 @@ package TheGame.AIPlayer;
 
 import java.util.List;
 
+/*
+This class represents the 4 phases of MCTS
+*/
+
 
 public class MonteCarloTreeSearch {
 
-    private static final int WIN_SCORE = 10;
+    private static final int WIN_SCORE = 10;  
+/*
+WIN_SCORE is used as a constant to assign a score 
+when a particular node in the tree leads to a winning 
+outcome during the simulation phase. 
+ */
     private int level;
     private int opponent;
 

@@ -5,6 +5,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/*
+Represents the Tic-Tac-Toe game 
+This class must be changed
+ */
+
 public class Board {
     int[][] boardValues;
     int totalMoves;
@@ -17,8 +22,14 @@ public class Board {
     public static final int P2 = 2;
 
     public Board() {
-        boardValues = new int[DEFAULT_BOARD_SIZE][DEFAULT_BOARD_SIZE];
-    }
+        //boardValues = new int[DEFAULT_BOARD_SIZE][DEFAULT_BOARD_SIZE];
+        boardValues = new int[][]{
+            {2, 0, 2},
+            {1, 0, 1},
+            {0, 0, 0}
+    };
+}
+
 
     public Board(int boardSize) {
         boardValues = new int[boardSize][boardSize];

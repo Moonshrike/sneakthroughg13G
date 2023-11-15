@@ -4,7 +4,11 @@ package TheGame.AIPlayer;
 import java.util.Collections;
 import java.util.Comparator;
 
+/*
+Compute UCT from Phase1 of MCTS
+ */
 
+ 
 public class UCT {
 
     public static double uctValue(int totalVisit, double nodeWinScore, int nodeVisit) {

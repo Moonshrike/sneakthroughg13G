@@ -10,8 +10,6 @@ public class Tester {
         int currentPlayer = Board.P1;
 
         while (true) {
-            System.out.println("Current board:");
-            board.printBoard();
 
             if (board.checkStatus() == Board.IN_PROGRESS) {
                 if (currentPlayer == Board.P1) {
@@ -24,8 +22,6 @@ public class Tester {
                 }
                 currentPlayer = 3 - currentPlayer; // Switch players
 
-                System.out.println("Updated board:");
-                board.printBoard();
             } else {
                 board.printStatus();
                 break;

@@ -1,5 +1,8 @@
 package TheGame.AIPlayer;
 
+/*
+Create the tree
+ */
 
 public class Tree {
     Node root;

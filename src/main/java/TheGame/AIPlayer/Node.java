@@ -7,6 +7,12 @@ import java.util.Comparator;
 import java.util.List;
 
 
+
+/*
+This class is managing the nodes within the Monte Carlo Tree. 
+*/
+
+
 public class Node {
     State state;
     Node parent;

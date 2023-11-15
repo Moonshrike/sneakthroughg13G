@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/*
+This class encapsulates the state of the game at a particular moment 
+ */
+
 public class State {
     private Board board;
     private int playerNo;
