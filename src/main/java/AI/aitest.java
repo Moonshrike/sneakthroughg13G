@@ -23,7 +23,7 @@ public class aitest {
             int[][] newBoardState;
             if (playerOne) {
                 List<int[][]> possibleMoves = getPossibleMovesColor(board, true);
-                newBoardState = chooseRandomMove(possibleMoves);
+                newBoardState = runMCTS(board, playerOne, 100);
                 board = newBoardState;
                 ui.setState(board);
             } else {
@@ -135,6 +135,88 @@ public class aitest {
         Thread.currentThread().interrupt(); // Set the interrupt flag
         System.out.println("Thread was interrupted, Failed to complete operation");
     }
+    }
+
+    public static int[][] runMCTS(int[][] initialBoardState, boolean initialPlayerOne, int maxIterations) {
+        MCTSNode root = new MCTSNode(initialBoardState, initialPlayerOne);
+    
+        for (int i = 0; i < maxIterations; i++) {
+            MCTSNode node = root;
+    
+            // Phase 1 - Selection
+            while (!node.isLeaf()) {
+                node = node.selectChild();
+            }
+    
+            // Phase 2 - Expansion
+            if (!GameTerminate(node.boardState)) {
+                List<int[][]> possibleMoves = getPossibleMovesColor(node.boardState, node.playerOne);
+                for (int[][] move : possibleMoves) {
+                    node.addChild(move);
+                }
+                node = node.selectChild();
+            }
+    
+            // Phase 3 - Simulation
+            boolean win = simulateFromNode(node);
+    
+            // Phase 4 - Backpropagation
+            node.backPropagate(win);
+        }
+    
+        // Select the best move at the root
+        MCTSNode bestNode = root.selectChild();
+        return bestNode != null ? bestNode.boardState : initialBoardState;
+    }
+
+    private static boolean simulateFromNode(MCTSNode node) {
+        int[][] simulatedBoard = deepCopyBoard(node.boardState);
+        boolean simulatedPlayerOne = node.playerOne;
+    
+        while (!GameTerminate(simulatedBoard)) {
+            List<int[][]> possibleMoves = getPossibleMovesColor(simulatedBoard, simulatedPlayerOne);
+            simulatedBoard = chooseRandomMove(possibleMoves);
+            simulatedPlayerOne = !simulatedPlayerOne; // Switch turn
+        }
+    
+        // Determine the winner based on your game's rules and return true if the starting player wins
+        return determineWinner(simulatedBoard, node.playerOne);
+    }
+    
+    // Utility method to deep copy the board
+    private static int[][] deepCopyBoard(int[][] original) {
+        if (original == null) {
+            return null;
+        }
+    
+        final int[][] result = new int[original.length][];
+        for (int i = 0; i < original.length; i++) {
+            result[i] = original[i].clone();
+        }
+        return result;
+    }
+
+    private static boolean determineWinner(int[][] board, boolean startingPlayerOne) {
+        int numRows = board.length;
+        int numCols = board[0].length;
+
+        // Check if any white pawn reached row 0
+        for (int col = 0; col < numCols; col++) {
+            if (board[0][col] == 1) {
+                return true;
+                
+            }
+        }
+
+        // Check if any black pawn reached row 7
+        for (int col = 0; col < numCols; col++) {
+            if (board[numRows - 1][col] == -1) {
+
+                return false;
+            }
+        }
+        System.out.println("error");
+        return false;
     }
     
 }
