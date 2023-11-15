@@ -17,35 +17,29 @@ public class AITest {
         int[][] board = initializeBoard();
         GUI ui = new GUI(30, 30, 30);
         Boolean playerOne = true;
-        MonteCarloTreeSearch mcts = new MonteCarloTreeSearch();
     
         while (!GameTerminate(board)) {
             wait(500);
             int[][] newBoardState;
-    
             if (playerOne) {
-                // Player 1's turn
-                // Use MCTS to find the next move for Player 1
-                Board currentBoard = new Board(board);
-                Board nextBoard = mcts.findNextMove(currentBoard,1); // Assuming Player 1 is represented by 1
-                newBoardState = nextBoard.getBoardValues();
+                List<int[][]> possibleMoves = getPossibleMovesColor(board, true);
+                newBoardState = chooseRandomMove(possibleMoves);
                 board = newBoardState;
                 ui.setState(board);
             } else {
                 // AI's turn
-                // Use MCTS to find the next move for AI (Player 2)
-                Board currentBoard = new Board(board);
-                Board nextBoard = mcts.findNextMove(currentBoard,2); // Assuming Player 2 is represented by 2
-                newBoardState = nextBoard.getBoardValues();
+                List<int[][]> possibleMoves = getPossibleMovesColor(board, false);
+                newBoardState = chooseRandomMove(possibleMoves);
                 board = newBoardState;
                 ui.setState(board);
+                
             }
     
             // Switch turn
             playerOne = !playerOne;
         }
+        return;
     }
-    
     
 
     public static int[][] initializeBoard(){
@@ -124,15 +118,37 @@ public class AITest {
         return newBoard;
     }
 
-    public static int[][] chooseRandomMove(List<int[][]> possibleMoves) {
-    if (possibleMoves == null || possibleMoves.isEmpty()) {
-        return null; // or handle this case as you see fit
-    }
+    // public static int[][] chooseRandomMove(List<int[][]> possibleMoves) {
+    // if (possibleMoves == null || possibleMoves.isEmpty()) {
+    //     return null; // or handle this case as you see fit
+    // }
 
-    Random random = new Random();
-    int randomIndex = random.nextInt(possibleMoves.size());
-    return possibleMoves.get(randomIndex);
+    // Random random = new Random();
+    // int randomIndex = random.nextInt(possibleMoves.size());
+    // return possibleMoves.get(randomIndex);
+    // }
+
+
+    public static int[][] chooseRandomMove(List<int[][]> possibleMoves) {
+        if (possibleMoves == null || possibleMoves.isEmpty()) {
+            return null; // Handle this case as needed
+        }
+    
+        MonteCarloTreeSearch mcts = new MonteCarloTreeSearch();
+        MonteCarloTreeSearch.Node rootNode = mcts.new Node(null, false); // Create a root node for the MCTS
+    
+        // Run MCTS to find the best move (the winning node)
+        MonteCarloTreeSearch.Node winningNode = mcts.monteCarloTreeSearch(rootNode);
+    
+        // Retrieve the index of the best move among the child nodes of the winning node
+        int bestMoveIndex = rootNode.childNodes.indexOf(winningNode);
+    
+        return possibleMoves.get(bestMoveIndex);
     }
+    
+
+
+
 
     public static void wait(int milliseconds) {
     try {
@@ -142,5 +158,5 @@ public class AITest {
         System.out.println("Thread was interrupted, Failed to complete operation");
     }
     }
-    
+   
 }
