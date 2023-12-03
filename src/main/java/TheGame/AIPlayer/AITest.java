@@ -139,8 +139,20 @@ public class AITest {
         // Retrieve the index of the best move among the child nodes of the winning node
         int bestMoveIndex = rootNode.childNodes.indexOf(winningNode);
 
-        return possibleMoves.get(bestMoveIndex);
+
+        if (bestMoveIndex >= 0 && bestMoveIndex < possibleMoves.size()) {
+            return possibleMoves.get(bestMoveIndex);
+        } else {
+            
+            return null;
+            //throw new NullPointerException("bestMoveIndex is out of bounds");
+            
+        }
+
+        //return possibleMoves.get(bestMoveIndex);
     }
+
+
 
     public static void wait(int milliseconds) {
         try {
