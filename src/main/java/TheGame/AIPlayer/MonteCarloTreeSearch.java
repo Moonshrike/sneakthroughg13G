@@ -9,8 +9,6 @@ import java.util.Random;
 public class MonteCarloTreeSearch {
 
 
-
-
     public class Node {
 
         Node parent;
@@ -21,6 +19,7 @@ public class MonteCarloTreeSearch {
         int visitCount;
 
         public Node() {
+            
         }
 
         public Node(Node parent, boolean isPlayersTurn) {

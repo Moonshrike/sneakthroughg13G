@@ -142,6 +142,8 @@ public class AITest {
     
         // Retrieve the index of the best move among the child nodes of the winning node
         int bestMoveIndex = rootNode.childNodes.indexOf(winningNode);
+
+        System.out.println(bestMoveIndex);
     
         return possibleMoves.get(bestMoveIndex);
     }
