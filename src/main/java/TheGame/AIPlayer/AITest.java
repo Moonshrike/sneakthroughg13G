@@ -5,8 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-
-
 public class AITest {
 
     public static void main(String[] args) {
@@ -17,7 +15,7 @@ public class AITest {
         int[][] board = initializeBoard();
         GUI ui = new GUI(30, 30, 30);
         Boolean playerOne = true;
-    
+
         while (!GameTerminate(board)) {
             wait(500);
             int[][] newBoardState;
@@ -32,27 +30,26 @@ public class AITest {
                 newBoardState = chooseRandomMove(possibleMoves);
                 board = newBoardState;
                 ui.setState(board);
-                
+
             }
-    
+
             // Switch turn
             playerOne = !playerOne;
         }
         return;
     }
-    
 
-    public static int[][] initializeBoard(){
+    public static int[][] initializeBoard() {
         int[][] totalBoard = {
-            { -1, -1, -1, -1, -1, -1, -1, -1 },
-            { -1, -1, -1, -1, -1, -1, -1, -1 },
-            { 0, 0, 0, 0, 0, 0, 0, 0 },
-            { 0, 0, 0, 0, 0, 0, 0, 0 },
-            { 0, 0, 0, 0, 0, 0, 0, 0 },
-            { 0, 0, 0, 0, 0, 0, 0, 0 },
-            { 1, 1, 1, 1, 1, 1, 1, 1 },
-            { 1, 1, 1, 1, 1, 1, 1, 1 }
-    };
+                { -1, -1, -1, -1, -1, -1, -1, -1 },
+                { -1, -1, -1, -1, -1, -1, -1, -1 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 1, 1, 1, 1, 1, 1, 1, 1 },
+                { 1, 1, 1, 1, 1, 1, 1, 1 }
+        };
         return totalBoard;
     }
 
@@ -64,7 +61,7 @@ public class AITest {
         for (int col = 0; col < numCols; col++) {
             if (board[0][col] == 1) {
                 return true;
-                
+
             }
         }
 
@@ -78,13 +75,13 @@ public class AITest {
 
         return false;
     }
-    
+
     public static List<int[][]> getPossibleMovesColor(int[][] board, Boolean playerone) {
         List<int[][]> possibleStates = new ArrayList<>();
         int forwardStep = playerone ? -1 : 1;
         int turn = playerone ? 1 : -1;
         int enemy = playerone ? -1 : 1;
-    
+
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
                 if (board[i][j] == turn) {
@@ -94,7 +91,7 @@ public class AITest {
                         possibleStates.add(createNewState(board, i, j, newI, j));
                     }
                     // Check diagonal captures
-                    for (int dy : new int[]{-1, 1}) {
+                    for (int dy : new int[] { -1, 1 }) {
                         int newJ = j + dy;
                         if (newI >= 0 && newI < 8 && newJ >= 0 && newJ < 8 && board[newI][newJ] == enemy) {
                             possibleStates.add(createNewState(board, i, j, newI, newJ));
@@ -105,22 +102,22 @@ public class AITest {
         }
         return possibleStates;
     }
-    
+
     private static int[][] createNewState(int[][] board, int fromRow, int fromCol, int toRow, int toCol) {
         int[][] newBoard = new int[8][8];
         for (int i = 0; i < board.length; i++) {
             System.arraycopy(board[i], 0, newBoard[i], 0, board[i].length);
         }
-    
+
         newBoard[toRow][toCol] = newBoard[fromRow][fromCol];
         newBoard[fromRow][fromCol] = 0;
-    
+
         return newBoard;
     }
 
     // public static int[][] chooseRandomMove(List<int[][]> possibleMoves) {
     // if (possibleMoves == null || possibleMoves.isEmpty()) {
-    //     return null; // or handle this case as you see fit
+    // return null; // or handle this case as you see fit
     // }
 
     // Random random = new Random();
@@ -128,37 +125,51 @@ public class AITest {
     // return possibleMoves.get(randomIndex);
     // }
 
-
     public static int[][] chooseRandomMove(List<int[][]> possibleMoves) {
         if (possibleMoves == null || possibleMoves.isEmpty()) {
             return null; // Handle this case as needed
         }
-    
+
         MonteCarloTreeSearch mcts = new MonteCarloTreeSearch();
         MonteCarloTreeSearch.Node rootNode = mcts.new Node(null, false); // Create a root node for the MCTS
-    
+
         // Run MCTS to find the best move (the winning node)
         MonteCarloTreeSearch.Node winningNode = mcts.monteCarloTreeSearch(rootNode);
-    
+
         // Retrieve the index of the best move among the child nodes of the winning node
         int bestMoveIndex = rootNode.childNodes.indexOf(winningNode);
+// <<<<<<< HEAD
+//
+//         System.out.println(bestMoveIndex);
+//
+//         return possibleMoves.get(bestMoveIndex);
+//     }
+//
+// =======
+// >>>>>>> 9f6e24e5ab2567f9d8af4ed15f080c3095ee4253
 
-        System.out.println(bestMoveIndex);
-    
-        return possibleMoves.get(bestMoveIndex);
+
+        if (bestMoveIndex >= 0 && bestMoveIndex < possibleMoves.size()) {
+            return possibleMoves.get(bestMoveIndex);
+        } else {
+            
+            return null;
+            //throw new NullPointerException("bestMoveIndex is out of bounds");
+            
+        }
+
+        //return possibleMoves.get(bestMoveIndex);
     }
-    
-
 
 
 
     public static void wait(int milliseconds) {
-    try {
-        Thread.sleep(milliseconds);
-    } catch (InterruptedException e) {
-        Thread.currentThread().interrupt(); // Set the interrupt flag
-        System.out.println("Thread was interrupted, Failed to complete operation");
+        try {
+            Thread.sleep(milliseconds);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt(); // Set the interrupt flag
+            System.out.println("Thread was interrupted, Failed to complete operation");
+        }
     }
-    }
-   
+
 }
