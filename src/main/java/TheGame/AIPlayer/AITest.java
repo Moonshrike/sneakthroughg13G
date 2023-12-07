@@ -11,33 +11,62 @@ public class AITest {
         simulateGame();
     }
 
+    // public static void simulateGame() {
+    //     int[][] board = initializeBoard();
+    //     GUI ui = new GUI(30, 30, 30);
+    //     Boolean playerOne = true;
+
+    //     while (!GameTerminate(board)) {
+    //         wait(500);
+    //         int[][] newBoardState;
+    //         if (playerOne) {
+    //             List<int[][]> possibleMoves = getPossibleMovesColor(board, true);
+    //             newBoardState = chooseRandomMove(possibleMoves);
+    //             board = newBoardState;
+    //             ui.setState(board);
+    //         } else {
+    //             // AI's turn
+    //             List<int[][]> possibleMoves = getPossibleMovesColor(board, false);
+    //             newBoardState = chooseRandomMove(possibleMoves);
+    //             board = newBoardState;
+    //             ui.setState(board);
+
+    //         }
+
+    //         // Switch turn
+    //         playerOne = !playerOne;
+    //     }
+    //     return;
+    // }
+
+
     public static void simulateGame() {
         int[][] board = initializeBoard();
-        GUI ui = new GUI(30, 30, 30);
+    
         Boolean playerOne = true;
-
-        while (!GameTerminate(board)) {
+        Board gameBoard = new Board(board); // Create an instance of the Board class
+    
+        while (true) {
             wait(500);
             int[][] newBoardState;
             if (playerOne) {
                 List<int[][]> possibleMoves = getPossibleMovesColor(board, true);
                 newBoardState = chooseRandomMove(possibleMoves);
                 board = newBoardState;
-                ui.setState(board);
+                gameBoard.setBoardState(board); // Update the board state
             } else {
                 // AI's turn
                 List<int[][]> possibleMoves = getPossibleMovesColor(board, false);
                 newBoardState = chooseRandomMove(possibleMoves);
                 board = newBoardState;
-                ui.setState(board);
-
+                gameBoard.setBoardState(board); // Update the board state
             }
-
+    
             // Switch turn
             playerOne = !playerOne;
         }
-        return;
     }
+    
 
     public static int[][] initializeBoard() {
         int[][] totalBoard = {
@@ -53,28 +82,31 @@ public class AITest {
         return totalBoard;
     }
 
-    public static Boolean GameTerminate(int[][] board) {
-        int numRows = board.length;
-        int numCols = board[0].length;
+    // public static Boolean GameTerminate(int[][] board) {
+    //     int numRows = board.length;
+    //     int numCols = board[0].length;
 
-        // Check if any white pawn reached row 0
-        for (int col = 0; col < numCols; col++) {
-            if (board[0][col] == 1) {
-                return true;
+    //     // Check if any white pawn reached row 0
+    //     for (int col = 0; col < numCols; col++) {
+    //         if (board[0][col] == 1) {
+    //             return true;
 
-            }
-        }
+    //         }
+    //     }
 
-        // Check if any black pawn reached row 7
-        for (int col = 0; col < numCols; col++) {
-            if (board[numRows - 1][col] == -1) {
+    //     // Check if any black pawn reached row 7
+    //     for (int col = 0; col < numCols; col++) {
+    //         if (board[numRows - 1][col] == -1) {
 
-                return true;
-            }
-        }
+    //             return true;
+    //         }
+    //     }
 
-        return false;
-    }
+    //     return false;
+    // }
+
+
+
 
     public static List<int[][]> getPossibleMovesColor(int[][] board, Boolean playerone) {
         List<int[][]> possibleStates = new ArrayList<>();
@@ -154,11 +186,9 @@ public class AITest {
         } else {
             
             return null;
-            //throw new NullPointerException("bestMoveIndex is out of bounds");
             
         }
 
-        //return possibleMoves.get(bestMoveIndex);
     }
 
 
@@ -171,5 +201,6 @@ public class AITest {
             System.out.println("Thread was interrupted, Failed to complete operation");
         }
     }
+    
 
 }
