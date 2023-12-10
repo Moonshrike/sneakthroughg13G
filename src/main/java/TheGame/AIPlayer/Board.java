@@ -92,6 +92,9 @@ public class Board extends JPanel {
         return board;
     }
 
+
+    
+
     public static void main(String[] args) {
         int[][] board = {
                 { -1, -1, -1, -1, -1, -1, -1, -1 },

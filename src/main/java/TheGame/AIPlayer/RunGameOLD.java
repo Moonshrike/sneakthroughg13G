@@ -5,17 +5,22 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class AITest {
+public class RunGameOLD {
 
-    public static void main(String[] args) {
-        //simulateGame();
 
-        int[][] board = initializeBoard(); 
 
-        Board gameBoard = new Board(board); 
-
-        simulateGame(gameBoard); 
-    }
+        private int[][] board;
+    
+        public RunGameOLD() {
+            // Initialize the board in the constructor or another initialization method
+            this.board = initializeBoard();
+        }
+    
+        public static void main(String[] args) {
+            RunGameOLD aiTest = new RunGameOLD(); // Create an instance of AITest to access the board
+            Board gameBoard = new Board(aiTest.board); // Pass the board to the Board class
+            simulateGame(gameBoard);
+        }
 
 
     public static void simulateGame(Board gameBoard) {
