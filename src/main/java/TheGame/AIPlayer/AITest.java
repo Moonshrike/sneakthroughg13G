@@ -61,26 +61,52 @@ public class AITest {
         return totalBoard;
     }
 
+    // public static Boolean GameTerminate(int[][] board) {
+    //     int numRows = board.length;
+    //     int numCols = board[0].length;
+
+    //     // Check if any white pawn reached row 0
+    //     for (int col = 0; col < numCols; col++) {
+    //         if (board[0][col] == 1) {
+    //             return true;
+
+    //         }
+    //     }
+
+    //     // Check if any black pawn reached row 7
+    //     for (int col = 0; col < numCols; col++) {
+    //         if (board[numRows - 1][col] == -1) {
+
+    //             return true;
+    //         }
+    //     }
+
+    //     return false;
+    // }
+
+
     public static Boolean GameTerminate(int[][] board) {
+        if (board == null || board.length == 0 || board[0].length == 0) {
+            return false; // Handle empty or uninitialized board
+        }
+    
         int numRows = board.length;
         int numCols = board[0].length;
-
+    
         // Check if any white pawn reached row 0
         for (int col = 0; col < numCols; col++) {
             if (board[0][col] == 1) {
                 return true;
-
             }
         }
-
-        // Check if any black pawn reached row 7
+    
+        // Check if any black pawn reached row numRows - 1
         for (int col = 0; col < numCols; col++) {
             if (board[numRows - 1][col] == -1) {
-
                 return true;
             }
         }
-
+    
         return false;
     }
 

@@ -35,6 +35,13 @@ public class Board extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
+
+
+        if (board == null) {
+            System.out.println("Board is null!");
+            return;
+        }
+        
         Graphics2D localGraphics2D = (Graphics2D) g;
 
         // Calculate offsets to center the board
