@@ -9,9 +9,12 @@ import TheGame.GameLoop.State;
 
 public class Determination {
 
+    public static int numberOfMoves;
+
     public static void main(String[] args) {
         newBoardStates();
     }
+
 
     public static void newBoardStates() {
         int number = 1000;
@@ -27,7 +30,7 @@ public class Determination {
     }
 
     public static int[][] makeBoard(int[][] possibleBoard) {
-        int numberOfMoves = 6;
+
         for (int i = 0; i < numberOfMoves; i++) {
             List<Move> availableMoves = getAvailableMoves(possibleBoard);
 
