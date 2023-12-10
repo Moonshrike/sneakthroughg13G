@@ -81,6 +81,10 @@ public class Board extends JPanel {
         repaint(); // Trigger repaint to update the UI with the new state
     }
 
+    public int[][] getBoardState() {
+        return board;
+    }
+
     public static void main(String[] args) {
         int[][] board = {
                 { -1, -1, -1, -1, -1, -1, -1, -1 },

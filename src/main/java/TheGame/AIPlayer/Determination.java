@@ -14,6 +14,7 @@ public class Determination {
         newBoardStates();
     }
 
+
     public static void newBoardStates() {
         int number = 1000;
         List<int[][]> possibleStates = new ArrayList<>();
