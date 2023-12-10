@@ -1,6 +1,7 @@
 package TheGame.AIPlayer;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -20,7 +21,7 @@ public class Determination {
         for (int i = 0; i < number; i++) {
             int[][] possibleBoard = State.totalBoard;
             makeBoard(possibleBoard);
-            // System.out.println(possibleBoard);
+//             System.out.println(Arrays.deepToString(possibleBoard));
             possibleStates.add(possibleBoard);
         }
     }
