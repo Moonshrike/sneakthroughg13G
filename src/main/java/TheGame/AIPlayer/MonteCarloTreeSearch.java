@@ -18,7 +18,7 @@ public class MonteCarloTreeSearch {
         int score;
         int visitCount;
 
-        int[][] boardState;
+        int[][] move;
 
         public Node() {
             
@@ -155,7 +155,7 @@ public class MonteCarloTreeSearch {
         // state of the game until it finishes (if possible) and use an evaluation function to
         // determine how good or bad the play was.
         // e.g. Play tic tac toe choosing random squares until the game ends.
-        promisingNode.playerWon = (rand.nextInt(6) == 0);
+        promisingNode.playerWon = (rand.nextInt(1) == 0);
 
         isPlayerWinner = promisingNode.playerWon;
 
