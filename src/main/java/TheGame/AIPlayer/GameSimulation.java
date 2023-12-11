@@ -1,0 +1,176 @@
+package TheGame.AIPlayer;
+
+import java.util.List;
+import java.util.Random;
+
+import static TheGame.AIPlayer.AITest.GameTerminate;
+import static TheGame.AIPlayer.AITest.initializeBoard;
+
+public class GameSimulation {
+
+
+    public static void main(String[] args) throws InterruptedException {
+        //simulateGame();
+
+        Board gameBoard = new Board(State.totalBoard);
+
+        simulateGame(gameBoard);
+    }
+
+
+    public static void simulateGame(Board gameBoard) throws InterruptedException {
+        //int[][] board = initializeBoard();
+        int[][] board = gameBoard.getBoardState();
+
+        ISMCTS ismcts = new ISMCTS(100);
+
+        boolean playerOne = true;
+        //Board gameBoard = new Board(board); // Create an instance of the Board class
+
+        while (!GameTerminate(board)) {
+            AITest.wait(5000);
+            int[][] newBoardState;
+            Random random = new Random();
+            int[][] nextMove = new int[8][8];
+
+            if (playerOne) {
+//                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForWhite(State.p1Board);
+//                System.out.println("for white: " + possibleMoves.size());
+//
+//                if (isLegalMoveForWhite(State.p1Board, nextMove, board)){
+//                    int randomIndex = random.nextInt(possibleMoves.size());
+//                    nextMove = possibleMoves.get(randomIndex);
+//                } else {
+//                    nextMove = State.p1Board;
+//                }
+//
+//                isCapture(State.p1Board, nextMove, board);
+
+                nextMove = ismcts.run(State.p1Board);
+                if(isLegalMoveForWhite(State.p1Board, nextMove, board)){
+                    State.p1Board = nextMove;
+                }
+                isCapture(State.p1Board, nextMove, board);
+
+                board = updateTotalBoard(board, State.p1Board, State.p2Board);
+                // Update the board state
+            } else {
+                // AI's turn
+                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(State.p2Board);
+                System.out.println("for black: " + possibleMoves.size());
+
+                if (isLegalMoveForBlack(State.p2Board, nextMove, board)){
+                    int randomIndex = random.nextInt(possibleMoves.size());
+                    nextMove = possibleMoves.get(randomIndex);
+                } else {
+                    nextMove = State.p2Board;
+                }
+
+                isCapture(State.p2Board, nextMove, board);
+
+                State.p2Board = nextMove;
+
+                board = updateTotalBoard(board, State.p1Board, State.p2Board);
+            }
+//            for (int i = 0; i < nextMove.length; i++) {
+//                for (int j = 0; j < nextMove.length; j++) {
+//                    System.out.print(nextMove[i][j]);
+//                }
+//                System.out.println(" ");
+//            }
+            gameBoard.setBoardState(board);
+
+            // Switch turn
+            playerOne = !playerOne;
+        }
+        System.out.println("terminated");
+    }
+
+    public static void isCapture(int[][] playersCurrentPerspective, int[][] playersMove, int[][] totalBoardBeforeMove){
+        for (int i = 0; i < playersMove.length; i++) {
+            for (int j = 0; j < playersMove[0].length; j++) {
+                if (playersCurrentPerspective[i][j] == 1){
+                    if(j == 0){
+                        if ((playersMove[i-1][j+1] == 1 && totalBoardBeforeMove[i-1][j+1] == -1)){
+                            State.p2Board[i-1][j+1] = -1;
+                        }
+                    } else if (j == 7){
+                        if((playersMove[i-1][j-1] == 1 && totalBoardBeforeMove[i-1][j-1] == -1)){
+                            State.p2Board[i-1][j-1] = -1;
+                        }
+                    } else {
+                        if((playersMove[i-1][j-1] == 1 && totalBoardBeforeMove[i-1][j-1] == -1)){
+                            State.p2Board[i-1][j-1] = -1;
+                        } else if ((playersMove[i-1][j+1] == 1 && totalBoardBeforeMove[i-1][j+1] == -1)){
+                            State.p2Board[i-1][j+1] = -1;
+                        }
+                    }
+
+                } else if (playersCurrentPerspective[i][j] == -1){
+                    if(j == 0){
+                        if((playersMove[i+1][j+1] == -1 && totalBoardBeforeMove[i+1][j+1] == 1)){
+                            State.p1Board[i+1][j+1] = 1;
+                        }
+                    } else if (j == 7){
+                        if ((playersMove[i+1][j-1] == -1 && totalBoardBeforeMove[i+1][j-1] == 1)){
+                            State.p1Board[i+1][j-1] = 1;
+                        }
+                    } else {
+                        if((playersMove[i+1][j-1] == -1 && totalBoardBeforeMove[i+1][j-1] == 1)){
+                            State.p1Board[i+1][j-1] = 1;
+                        } else if ((playersMove[i+1][j+1] == -1 && totalBoardBeforeMove[i+1][j+1] == 1)){
+                            State.p1Board[i+1][j+1] = 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+    public static boolean isLegalMoveForWhite(int[][] playersCurrentPerspective, int[][] playersMove, int[][] totalBoardBeforeMove){
+        for (int i = 0; i < playersMove.length; i++) {
+            for (int j = 0; j < playersMove[0].length; j++) {
+                if (playersCurrentPerspective[i][j] == 1 && playersMove[i-1][j] == 1 && totalBoardBeforeMove[i-1][j] == -1){
+                    State.p1Board[i-1][j] = -1;
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+    public static boolean isLegalMoveForBlack(int[][] playersCurrentPerspective, int[][] playersMove, int[][] totalBoardBeforeMove){
+        for (int i = 0; i < playersMove.length; i++) {
+            for (int j = 0; j < playersMove[0].length; j++) {
+                if (playersCurrentPerspective[i][j] == -1 && playersMove[i+1][j] == -1 && totalBoardBeforeMove[i+1][j] == 1){
+
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    public static int[][] updateTotalBoard(int[][] total, int[][] p1, int[][] p2){
+        int player1 = 1;
+        int player2 = -1;
+
+        for (int i = 0; i < total.length; i++) {
+            for (int j = 0; j < total[0].length; j++) {
+                if(p1[i][j] != total[i][j] && (p1[i][j] == player1 || total[i][j] == player1)){
+                    total[i][j] = p1[i][j];
+                }
+                if(p2[i][j] != total[i][j] && (p2[i][j] == player2 || total[i][j] == player2)){
+                    total[i][j] = p2[i][j];
+                }
+            }
+        }
+        return total;
+    }
+
+    public static void visibilityPreserver(){
+
+    }
+}

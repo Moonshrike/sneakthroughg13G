@@ -1,0 +1,256 @@
+package TheGame.AIPlayer;
+
+import java.util.ArrayList;
+import java.util.Random;
+
+/**
+    How algorithm is supposed to flow:
+    Input: current state before the move
+        select the node to check according to UCB
+        expand the tree with the node (generate the possible information in it X times)
+        play-out (random "battle of apes" X times)
+        back-propagate (update node information according to the traversal)
+    Output: the next best move
+ */
+
+public class ISMCTS {
+    private final int iterations;
+    private int simulationCount = 0;
+    private int nodeCount = 0;
+//    private final int maxDepth;
+
+    public int depth = 0;
+    private int bf;
+    private int time_limit;
+
+    public static void main(String[] args) {
+        ISMCTS ismcts = new ISMCTS(10000);
+        int[][] board = {
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 1, 1, 1, 1, 1, 1, 1, 1 },
+                { 1, 1, 1, 1, 1, 1, 1, 1 }
+        };
+        ismcts.run(board);
+    }
+
+    public int updateDepth(int depth){
+        if(this.depth < depth){
+            this.depth = depth;
+        }
+        return this.depth;
+    }
+
+    public int getNodeCount() {
+        return nodeCount;
+    }
+    public void incrementNodeCount(){
+        this.nodeCount++;
+    }
+
+    class Node{
+        static final double UCT_CONSTANT = 0.4;
+
+
+        Node parent;
+        ArrayList<Node> children = new ArrayList<>();
+        ArrayList<int[][]> legalMoves;
+        private int[][] state;
+        private float winrate;
+        private float wins;
+        private int visits = 0;
+        private boolean isWinningNode;
+
+        public Node(Node parent, int[][] state){
+            this.parent = parent;
+            this.state = state;
+            this.isWinningNode = false;
+            if (!this.isTerminal()) this.legalMoves =  LegalBoardGenerator.generatorForWhite(state);
+        }
+
+        public boolean isTerminal(){
+
+            // Check if any white pawn reached row 0
+            for (int col = 0; col < this.state.length; col++) {
+                if (this.state[0][col] == 1 || (this.state[7][col] == -1)) {
+                    System.out.println("Is terminal");
+                    return true;
+
+                }
+            }
+
+            // Check if any black pawn reached row 7
+//            for (int col = 0; col < numCols; col++) {
+//                if (board[numRows - 1][col] == -1) {
+//
+//                    return true;
+//                }
+//            }
+
+            return false;
+        }
+
+        public boolean hasUntriedMoves() {
+            return !legalMoves.isEmpty();
+        }
+
+        public int[][] getNextUntriedMove() {
+            if (hasUntriedMoves()) {
+                return legalMoves.remove(0); // Remove and return the first untried move
+            }
+            return null; // or throw an exception indicating that there are no untried moves
+        }
+
+
+        public int[][] getState() {
+            return state;
+        }
+
+        public double UCT(){
+            if (this.visits == 0){
+                return Double.POSITIVE_INFINITY;
+            }
+            return winrate + UCT_CONSTANT * Math.sqrt(Math.log(parent.visits)/this.visits);
+        }
+        public boolean hasChildren(){
+            return !children.isEmpty();
+        }
+
+        public void addChild(Node child) {
+            children.add(child);
+        }
+
+        public void isWinningNode() {
+            this.isWinningNode = true;
+        }
+
+        public void updateVisits() {
+            this.visits += 1;
+        }
+        public void updateWinrate(int outcome){
+            wins += outcome;
+            this.winrate = (wins/visits);
+        }
+
+        public void setWinrate(float winrate) {
+            this.winrate = winrate;
+        }
+
+        public int getVisits() {
+            return visits;
+        }
+
+        public float getWinrate() {
+            return winrate;
+        }
+    }
+    public ISMCTS(int iterations){
+        this.iterations = iterations;
+    }
+
+    public int[][] run(int[][] currentState){
+        int iter = 0;
+        Node theRoot = new Node(null, currentState);
+        while(iter <= iterations){
+//            depth = 0;
+            iter++;
+//            System.out.println(theRoot.winrate);
+//            System.out.println(iter++);
+//            System.out.println(depth);
+            Node selected = selection(theRoot, 0);
+//            System.out.println(selected);
+//            for (int i = 0; i < selected.getState().length; i++) {
+//                for (int j = 0; j < selected.getState().length; j++) {
+//                    System.out.print(selected.getState()[i][j]);
+//                }
+//                System.out.println(" ");
+//            }
+            Node expanded = expansion(selected);
+            int outcome = simulation(expanded);
+            backpropagation(expanded, outcome);
+//            System.out.println(depth);
+        }
+        int highestIndex = 0;
+        double highestWinrate = 0;
+        for (int i = 0; i < theRoot.children.size(); i++) {
+            System.out.println(theRoot.children.get(i).winrate);
+            if(theRoot.children.get(i).winrate > highestWinrate){
+                highestWinrate = theRoot.children.get(i).winrate;
+                highestIndex = i;
+            }
+        }
+        System.out.println(theRoot.children.get(highestIndex));
+        return theRoot.children.get(highestIndex).getState();
+    }
+
+
+    public Node selection(Node root, int d){
+        if (root.hasChildren()) {
+            d+=1;
+            int successorIter = 0;
+            double maxUCT = 0;
+            for (int i = 0; i < root.children.size(); i++) {
+                if(maxUCT == Double.POSITIVE_INFINITY){
+                    break;
+                }
+                if (root.children.get(i).UCT() > maxUCT && !root.children.get(i).isTerminal()){
+                    maxUCT = root.children.get(i).UCT();
+                    successorIter = i;
+                }
+            }
+//            System.out.println(maxUCT + " " + root.winrate);
+            if (maxUCT <= root.winrate){
+                return root;
+            } else{
+                return selection(root.children.get(successorIter), updateDepth(d));
+            }
+        } else {
+            return root;
+        }
+    }
+
+
+    public Node expansion(Node root) {
+//        if (root.hasUntriedMoves()) {
+//            int[][] nextMove = root.getNextUntriedMove();
+//
+//            Node newChild = new Node(root, nextMove);
+//            root.addChild(newChild);
+//            return newChild;
+//        } else {
+//            return null;
+//        }
+
+
+        for (int[][] move : root.legalMoves) {
+            Node newChild = new Node(root, move);
+            root.addChild(newChild);
+        }
+        return root.children.get(1);
+
+    }
+
+    public int simulation(Node root){
+        root.updateVisits();
+        //random play simulation
+        return new Random().nextBoolean() ? 1:0;
+    }
+
+    public void backpropagation(Node expanded, int outcome){
+
+        if(expanded.parent == null){
+            expanded.updateVisits();
+            expanded.updateWinrate(outcome);
+        }else{
+            expanded.updateVisits();
+            expanded.updateWinrate(outcome);
+            backpropagation(expanded.parent, outcome);
+        }
+
+    }
+
+}
