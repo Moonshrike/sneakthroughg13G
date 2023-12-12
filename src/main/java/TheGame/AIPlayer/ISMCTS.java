@@ -177,7 +177,7 @@ public class ISMCTS {
         int highestIndex = 0;
         double highestWinrate = 0;
         for (int i = 0; i < theRoot.children.size(); i++) {
-            System.out.println(theRoot.children.get(i).winrate);
+//            System.out.println(theRoot.children.get(i).winrate);
             if(theRoot.children.get(i).winrate > highestWinrate){
                 highestWinrate = theRoot.children.get(i).winrate;
                 highestIndex = i;

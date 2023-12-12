@@ -29,7 +29,7 @@ public class GameSimulation {
         //Board gameBoard = new Board(board); // Create an instance of the Board class
 
         while (!GameTerminate(board)) {
-            AITest.wait(5000);
+            AITest.wait(500);
             int[][] newBoardState;
             Random random = new Random();
             int[][] nextMove = new int[8][8];
@@ -50,6 +50,11 @@ public class GameSimulation {
                 nextMove = ismcts.run(State.p1Board);
                 if(isLegalMoveForWhite(State.p1Board, nextMove, board)){
                     State.p1Board = nextMove;
+
+                }else{
+                    nextMove = State.p1Board;
+                    System.out.println("No for white");
+
                 }
                 isCapture(State.p1Board, nextMove, board);
 
@@ -64,6 +69,7 @@ public class GameSimulation {
                     int randomIndex = random.nextInt(possibleMoves.size());
                     nextMove = possibleMoves.get(randomIndex);
                 } else {
+                    System.out.println("No for black");
                     nextMove = State.p2Board;
                 }
 
@@ -75,12 +81,12 @@ public class GameSimulation {
 
                 board = updateTotalBoard(board, State.p1Board, State.p2Board);
             }
-//            for (int i = 0; i < nextMove.length; i++) {
-//                for (int j = 0; j < nextMove.length; j++) {
-//                    System.out.print(State.p1Board[i][j]);
-//                }
-//                System.out.println(" ");
-//            }
+            for (int i = 0; i < nextMove.length; i++) {
+                for (int j = 0; j < nextMove.length; j++) {
+                    System.out.print(State.p1Board[i][j]);
+                }
+                System.out.println(" ");
+            }
             gameBoard.setBoardState(board);
 
             // Switch turn
@@ -95,34 +101,34 @@ public class GameSimulation {
                 if (playersCurrentPerspective[i][j] == 1){
                     if(j == 0){
                         if ((playersMove[i-1][j+1] == 1 && totalBoardBeforeMove[i-1][j+1] == -1)){
-                            State.p2Board[i-1][j+1] = -1;
+                            State.p2Board[i-1][j+1] = 1;
                         }
                     } else if (j == 7){
                         if((playersMove[i-1][j-1] == 1 && totalBoardBeforeMove[i-1][j-1] == -1)){
-                            State.p2Board[i-1][j-1] = -1;
+                            State.p2Board[i-1][j-1] = 1;
                         }
                     } else {
                         if((playersMove[i-1][j-1] == 1 && totalBoardBeforeMove[i-1][j-1] == -1)){
-                            State.p2Board[i-1][j-1] = -1;
+                            State.p2Board[i-1][j-1] = 1;
                         } else if ((playersMove[i-1][j+1] == 1 && totalBoardBeforeMove[i-1][j+1] == -1)){
-                            State.p2Board[i-1][j+1] = -1;
+                            State.p2Board[i-1][j+1] = 1;
                         }
                     }
 
                 } else if (playersCurrentPerspective[i][j] == -1){
                     if(j == 0){
                         if((playersMove[i+1][j+1] == -1 && totalBoardBeforeMove[i+1][j+1] == 1)){
-                            State.p1Board[i+1][j+1] = 1;
+                            State.p1Board[i+1][j+1] = -1;
                         }
                     } else if (j == 7){
                         if ((playersMove[i+1][j-1] == -1 && totalBoardBeforeMove[i+1][j-1] == 1)){
-                            State.p1Board[i+1][j-1] = 1;
+                            State.p1Board[i+1][j-1] = -1;
                         }
                     } else {
                         if((playersMove[i+1][j-1] == -1 && totalBoardBeforeMove[i+1][j-1] == 1)){
-                            State.p1Board[i+1][j-1] = 1;
+                            State.p1Board[i+1][j-1] = -1;
                         } else if ((playersMove[i+1][j+1] == -1 && totalBoardBeforeMove[i+1][j+1] == 1)){
-                            State.p1Board[i+1][j+1] = 1;
+                            State.p1Board[i+1][j+1] = -1;
                         }
                     }
                 }
