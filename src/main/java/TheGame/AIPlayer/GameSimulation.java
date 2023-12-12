@@ -29,7 +29,7 @@ public class GameSimulation {
         //Board gameBoard = new Board(board); // Create an instance of the Board class
 
         while (!GameTerminate(board)) {
-            AITest.wait(500);
+            AITest.wait(5000);
             int[][] newBoardState;
             Random random = new Random();
             int[][] nextMove = new int[8][8];
