@@ -78,6 +78,7 @@ public class ISMCTS {
             for (int col = 0; col < this.state.length; col++) {
                 if (this.state[0][col] == 1 || (this.state[7][col] == -1)) {
 //                    System.out.println("Is terminal");
+//                    this.updateWinrate(1);
                     return true;
 
                 }
@@ -196,6 +197,9 @@ public class ISMCTS {
             for (int i = 0; i < root.children.size(); i++) {
                 if(maxUCT == Double.POSITIVE_INFINITY){
                     break;
+                }
+                if (root.children.get(i).isTerminal()){
+                    backpropagation(root.children.get(i), 1);
                 }
                 if (root.children.get(i).UCT() > maxUCT && !root.children.get(i).isTerminal()){
                     maxUCT = root.children.get(i).UCT();
