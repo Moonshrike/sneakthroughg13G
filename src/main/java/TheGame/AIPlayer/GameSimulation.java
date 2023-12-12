@@ -28,15 +28,20 @@ public class GameSimulation {
         boolean playerOne = true;
 
         int move = 0;
+
+
+        gameBoard.setPlayerTurn(true); // Set player one's turn before the game starts
+
         //Board gameBoard = new Board(board); // Create an instance of the Board class
 
         while (!GameTerminate(board)) {
-            AITest.wait(100);
+            AITest.wait(500);
             int[][] newBoardState;
             Random random = new Random();
             int[][] nextMove = new int[8][8];
 
             if (playerOne) {
+                gameBoard.setPlayerTurn(true);
 //                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForWhite(State.p1Board);
 //                System.out.println("for white: " + possibleMoves.size());
 //
@@ -63,6 +68,7 @@ public class GameSimulation {
                 board = updateTotalBoard(board, State.p1Board, State.p2Board);
                 // Update the board state
             } else {
+                gameBoard.setPlayerTurn(false);
                 // AI's turn
                 List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(State.p2Board);
 //                System.out.println("for black: " + possibleMoves.size());
