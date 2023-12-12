@@ -13,33 +13,32 @@ public class AITest {
 //        simulateGame();
 //    }
 
-//    public static void simulateGame() {
-//        int[][] board = initializeBoard();
-//        GUI ui = new GUI(30, 30, 30);
-//        Boolean playerOne = true;
-//
-//        while (!GameTerminate(board)) {
-//            wait(500);
-//            int[][] newBoardState;
-//            if (playerOne) {
-//                List<int[][]> possibleMoves = getPossibleMovesColor(board, true);
-//                newBoardState = chooseRandomMove(possibleMoves);
-//                board = newBoardState;
-//                ui.setState(board);
-//            } else {
-//                // AI's turn
-//                List<int[][]> possibleMoves = getPossibleMovesColor(board, false);
-//                newBoardState = chooseRandomMove(possibleMoves);
-//                board = newBoardState;
-//                ui.setState(board);
-//
-//            }
-//
-//            // Switch turn
-//            playerOne = !playerOne;
-//        }
-//        return;
-//    }
+    public static int simulateGame(int[][] board) {
+        Boolean playerOne = true;
+
+        while (!GameTerminate(board)) {
+            wait(0);
+            int[][] newBoardState;
+            if (playerOne) {
+                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForWhite(board);
+                newBoardState = chooseRandomMove(possibleMoves);
+                board = newBoardState;
+            } else {
+                // AI's turn
+                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(board);
+                newBoardState = chooseRandomMove(possibleMoves);
+                board = newBoardState;
+            }
+
+            // Switch turn
+            playerOne = !playerOne;
+        }
+        if(playerOne){
+            return 0;
+        } else {
+            return 1;
+        }
+    }
 //
 
     public static int[][] initializeBoard(){
@@ -52,7 +51,7 @@ public class AITest {
             { 0, 0, 0, 0, 0, 0, 0, 0 },
             { 1, 1, 1, 1, 1, 1, 1, 1 },
             { 1, 1, 1, 1, 1, 1, 1, 1 }
-    };
+        };
         return totalBoard;
     }
 
@@ -138,3 +137,4 @@ public class AITest {
     }
 
 }
+

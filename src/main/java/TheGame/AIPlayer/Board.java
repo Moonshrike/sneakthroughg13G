@@ -55,42 +55,42 @@ public class Board extends JPanel {
             }
         }
 
-    //     // Draw the pawns on the board
-    //     for (int i = 0; i < board.length; i++) {
-    //         for (int j = 0; j < board[i].length; j++) {
-    //             addPawn(i, j, localGraphics2D, xOffset, yOffset);
-    //         }
-    //     }
+         // Draw the pawns on the board
+         for (int i = 0; i < board.length; i++) {
+             for (int j = 0; j < board[i].length; j++) {
+                 addPawn(i, j, localGraphics2D, xOffset, yOffset);
+             }
+         }
 
-    //     if (board == null) {
-    //         System.out.println("Board is null!");
-    //         return;
-    //     }
-    // }
+         if (board == null) {
+             System.out.println("Board is null!");
+             return;
+         }
+     }
 
 
      // Draw the pawns on the board based on whose turn it is
-     for (int i = 0; i < board.length; i++) {
-        for (int j = 0; j < board[i].length; j++) {
-            if (isPlayerOneTurn && board[i][j] == -1) {
-                addPawn(i, j, localGraphics2D, xOffset, yOffset);
-            } else if (!isPlayerOneTurn && board[i][j] == 1) {
-                addPawn(i, j, localGraphics2D, xOffset, yOffset);
-            }
-        }
-    }
+//     for (int i = 0; i < board.length; i++) {
+//        for (int j = 0; j < board[i].length; j++) {
+//            if (isPlayerOneTurn && board[i][j] == -1) {
+//                addPawn(i, j, localGraphics2D, xOffset, yOffset);
+//            } else if (!isPlayerOneTurn && board[i][j] == 1) {
+//                addPawn(i, j, localGraphics2D, xOffset, yOffset);
+//            }
+//        }
+//    }
+//
+//    if (board == null) {
+//        System.out.println("Board is null!");
+//        return;
+//    }
+//}
 
-    if (board == null) {
-        System.out.println("Board is null!");
-        return;
-    }
-}
-
-public void setPlayerTurn(boolean isPlayerOneTurn) {
-    this.isPlayerOneTurn = isPlayerOneTurn;
-    repaint(); // Trigger repaint to update the UI with the new player's turn
-}
-
+//public void setPlayerTurn(boolean isPlayerOneTurn) {
+//    this.isPlayerOneTurn = isPlayerOneTurn;
+//    repaint(); // Trigger repaint to update the UI with the new player's turn
+//}
+//
     // Helper method to draw a pawn on the board
     private void addPawn(int x, int y, Graphics2D localGraphics2D, int xOffset, int yOffset) {
         if (board[x][y] == -1) {

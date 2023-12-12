@@ -23,25 +23,27 @@ public class GameSimulation {
         //int[][] board = initializeBoard();
         int[][] board = gameBoard.getBoardState();
 
-        ISMCTS ismcts = new ISMCTS(500);
+        ISMCTS ismcts = new ISMCTS(4000);
 
         boolean playerOne = true;
 
         int move = 0;
 
 
-        gameBoard.setPlayerTurn(true); // Set player one's turn before the game starts
+//        gameBoard.setPlayerTurn(true); // Set player one's turn before the game starts
+//        gameBoard.setBoardState(board);
+
 
         //Board gameBoard = new Board(board); // Create an instance of the Board class
 
         while (!GameTerminate(board)) {
-            AITest.wait(500);
+            AITest.wait(200);
             int[][] newBoardState;
             Random random = new Random();
             int[][] nextMove = new int[8][8];
 
             if (playerOne) {
-                gameBoard.setPlayerTurn(true);
+//                gameBoard.setPlayerTurn(true);
 //                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForWhite(State.p1Board);
 //                System.out.println("for white: " + possibleMoves.size());
 //
@@ -68,7 +70,7 @@ public class GameSimulation {
                 board = updateTotalBoard(board, State.p1Board, State.p2Board);
                 // Update the board state
             } else {
-                gameBoard.setPlayerTurn(false);
+//                gameBoard.setPlayerTurn(false);
                 // AI's turn
                 List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(State.p2Board);
 //                System.out.println("for black: " + possibleMoves.size());
@@ -101,6 +103,65 @@ public class GameSimulation {
         }
         System.out.println("terminated");
     }
+
+//    public static int randomBattle(int[][] state){
+//        ISMCTS ismcts = new ISMCTS(500);
+//
+//        boolean playerOne = true;
+//
+//        int move = 0;
+//
+//
+////        gameBoard.setPlayerTurn(true); // Set player one's turn before the game starts
+////        gameBoard.setBoardState(board);
+//
+//
+//        //Board gameBoard = new Board(board); // Create an instance of the Board class
+//
+//        while (!GameTerminate(board)) {
+//            AITest.wait(500);
+//            int[][] newBoardState;
+//            Random random = new Random();
+//            int[][] nextMove = new int[8][8];
+//
+//            if (playerOne) {
+//                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(State.p2Board);
+////                System.out.println("for black: " + possibleMoves.size());
+//
+//                int randomIndex = random.nextInt(possibleMoves.size());
+//                nextMove = possibleMoves.get(randomIndex);
+//                if (!isLegalMoveForBlack(State.p2Board, nextMove, board)){
+////                    System.out.println("No for black");
+//                    nextMove = State.p2Board;
+//                }
+//                isCapture(State.p2Board, nextMove, board);
+//                visibilityPreserver(-1, State.p1Board, State.p2Board, nextMove);
+//                State.p2Board = nextMove;
+//
+//                board = updateTotalBoard(board, State.p1Board, State.p2Board);
+//                // Update the board state
+//            } else {
+////                gameBoard.setPlayerTurn(false);
+//                // AI's turn
+//                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(State.p2Board);
+////                System.out.println("for black: " + possibleMoves.size());
+//
+//                int randomIndex = random.nextInt(possibleMoves.size());
+//                nextMove = possibleMoves.get(randomIndex);
+//                if (!isLegalMoveForBlack(State.p2Board, nextMove, board)){
+////                    System.out.println("No for black");
+//                    nextMove = State.p2Board;
+//                }
+//                isCapture(State.p2Board, nextMove, board);
+//                visibilityPreserver(-1, State.p1Board, State.p2Board, nextMove);
+//                State.p2Board = nextMove;
+//
+//                board = updateTotalBoard(board, State.p1Board, State.p2Board);
+//            }
+//            playerOne = !playerOne;
+//        }
+//        return 0;
+//    }
 
     public static void isCapture(int[][] playersCurrentPerspective, int[][] playersMove, int[][] totalBoardBeforeMove){
         for (int i = 0; i < playersMove.length; i++) {

@@ -263,17 +263,12 @@ public class ISMCTS {
         return initState;
     }
 
-    public int simulation(Node root, int move){
-        root.updateVisits();
-        int[][] state = determinization(root.state, move);
-        for (int i = 0; i < state.length; i++) {
-            for (int j = 0; j < state.length; j++) {
-                    System.out.print(state[i][j]);
-                }
-                System.out.println(" ");
-            }
+    public int simulation(Node node, int move){
+        node.updateVisits();
+        int win = 0;
         //random play simulation
-        return new Random().nextBoolean() ? 1:0;
+        if (AITest.simulateGame(determinization(node.state, move)) == 1){win = 1;}
+        return win;
     }
 
     public void backpropagation(Node expanded, int outcome){
