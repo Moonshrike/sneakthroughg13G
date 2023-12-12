@@ -23,7 +23,7 @@ public class GameSimulation {
         //int[][] board = initializeBoard();
         int[][] board = gameBoard.getBoardState();
 
-        ISMCTS ismcts = new ISMCTS(5000);
+        ISMCTS ismcts = new ISMCTS(500);
 
         boolean playerOne = true;
         //Board gameBoard = new Board(board); // Create an instance of the Board class

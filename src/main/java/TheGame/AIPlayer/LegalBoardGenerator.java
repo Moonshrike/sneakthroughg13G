@@ -70,7 +70,7 @@ public class LegalBoardGenerator {
                     if((j == 0)){
                         int[][] boardToBeAdded = createCopy(initPos);
 
-                        if((initPos[i-1][j] != 1)){
+                        if((initPos[i-1][j] != 1) && (initPos[i-1][j] != -1)){
                             boardToBeAdded = createCopy(initPos);
                             boardToBeAdded[i][j] = 0;
                             boardToBeAdded[i - 1][j] = 1;
@@ -88,7 +88,7 @@ public class LegalBoardGenerator {
                         int[][] boardToBeAdded = createCopy(initPos);
 
 
-                        if((initPos[i-1][j] != 1)){
+                        if((initPos[i-1][j] != 1) && (initPos[i-1][j] != -1)){
                             boardToBeAdded = createCopy(initPos);
                             boardToBeAdded[i][j] = 0;
                             boardToBeAdded[i - 1][j] = 1;
@@ -105,7 +105,7 @@ public class LegalBoardGenerator {
                     } else {
                         int[][] boardToBeAdded = createCopy(initPos);
 
-                        if ((initPos[i-1][j] != 1)){
+                        if ((initPos[i-1][j] != 1) && (initPos[i-1][j] != -1)){
                             boardToBeAdded = createCopy(initPos);
                             boardToBeAdded[i][j] = 0;
                             boardToBeAdded[i - 1][j] = 1;
@@ -141,7 +141,7 @@ public class LegalBoardGenerator {
                     if((j == 0)){
                         int[][] boardToBeAdded = createCopy(initPos);
 
-                        if((initPos[i+1][j] != -1)){
+                        if((initPos[i+1][j] != -1) && ((initPos[i+1][j] != 1))){
                             boardToBeAdded = createCopy(initPos);
                             boardToBeAdded[i][j] = 0;
                             boardToBeAdded[i + 1][j] = -1;
@@ -158,7 +158,7 @@ public class LegalBoardGenerator {
                     } else if ((j == 7)){
                         int[][] boardToBeAdded = createCopy(initPos);
 
-                        if((initPos[i+1][j] != -1)){
+                        if((initPos[i+1][j] != -1) && ((initPos[i+1][j] != 1))){
                             boardToBeAdded = createCopy(initPos);
                             boardToBeAdded[i][j] = 0;
                             boardToBeAdded[i + 1][j] = -1;
@@ -174,7 +174,7 @@ public class LegalBoardGenerator {
 
                     } else {
                         int[][] boardToBeAdded = createCopy(initPos);
-                        if ((initPos[i+1][j] != -1)){
+                        if ((initPos[i+1][j] != -1) && ((initPos[i+1][j] != 1))){
                             boardToBeAdded = createCopy(initPos);
                             boardToBeAdded[i][j] = 0;
                             boardToBeAdded[i + 1][j] = -1;
