@@ -26,6 +26,8 @@ public class GameSimulation {
         ISMCTS ismcts = new ISMCTS(500);
 
         boolean playerOne = true;
+
+        int move = 0;
         //Board gameBoard = new Board(board); // Create an instance of the Board class
 
         while (!GameTerminate(board)) {
@@ -46,8 +48,8 @@ public class GameSimulation {
 //                }
 //
 //                isCapture(State.p1Board, nextMove, board);
-
-                nextMove = ismcts.run(State.p1Board);
+                move++;
+                nextMove = ismcts.run(State.p1Board, move);
                 if(!isLegalMoveForWhite(State.p1Board, nextMove, board)){
                     nextMove = State.p1Board;
 //                    System.out.println("No for white");

@@ -1,6 +1,7 @@
 package TheGame.AIPlayer;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -14,6 +15,7 @@ import java.util.Random;
  */
 
 public class ISMCTS {
+    public int theMove;
     private final int iterations;
     private int simulationCount = 0;
     private int nodeCount = 0;
@@ -35,7 +37,7 @@ public class ISMCTS {
                 { 1, 1, 1, 1, 1, 1, 1, 1 },
                 { 1, 1, 1, 1, 1, 1, 1, 1 }
         };
-        ismcts.run(board);
+        ismcts.run(board, 1);
     }
 
     public int updateDepth(int depth){
@@ -55,7 +57,6 @@ public class ISMCTS {
     class Node{
         static final double UCT_CONSTANT = 0.4;
 
-
         Node parent;
         ArrayList<Node> children = new ArrayList<>();
         ArrayList<int[][]> legalMoves;
@@ -69,7 +70,7 @@ public class ISMCTS {
             this.parent = parent;
             this.state = state;
             this.isWinningNode = false;
-            if (!this.isTerminal()) this.legalMoves =  LegalBoardGenerator.generatorForWhite(state);
+            if (!this.isTerminal()) this.legalMoves = LegalBoardGenerator.generatorForWhite(state);
         }
 
         public boolean isTerminal(){
@@ -153,16 +154,17 @@ public class ISMCTS {
         this.iterations = iterations;
     }
 
-    public int[][] run(int[][] currentState){
+    public int[][] run(int[][] currentState, int move){
         int iter = 0;
         Node theRoot = new Node(null, currentState);
         while(iter <= iterations){
-//            depth = 0;
+            theMove = move;
             iter++;
 //            System.out.println(theRoot.winrate);
 //            System.out.println(iter++);
 //            System.out.println(depth);
-            Node selected = selection(theRoot, 0);
+            Node selected = selection(theRoot);
+            System.out.println(theMove);
 //            System.out.println(selected);
 //            for (int i = 0; i < selected.getState().length; i++) {
 //                for (int j = 0; j < selected.getState().length; j++) {
@@ -171,7 +173,7 @@ public class ISMCTS {
 //                System.out.println(" ");
 //            }
             Node expanded = expansion(selected);
-            int outcome = simulation(expanded);
+            int outcome = simulation(expanded, move);
             backpropagation(expanded, outcome);
 //            System.out.println(depth);
         }
@@ -189,9 +191,9 @@ public class ISMCTS {
     }
 
 
-    public Node selection(Node root, int d){
+    public Node selection(Node root){
         if (root.hasChildren()) {
-            d+=1;
+            theMove++;
             int successorIter = 0;
             double maxUCT = 0;
             for (int i = 0; i < root.children.size(); i++) {
@@ -210,7 +212,7 @@ public class ISMCTS {
             if (maxUCT <= root.winrate){
                 return root;
             } else{
-                return selection(root.children.get(successorIter), updateDepth(d));
+                return selection(root.children.get(successorIter));
             }
         } else {
             return root;
@@ -238,8 +240,27 @@ public class ISMCTS {
 
     }
 
-    public int simulation(Node root){
+    public int[][] determinization(int[][] playersState, int moveCount){
+        Random random = new Random();
+
+        for (int i = 0; i < playersState.length; i++) {
+            for (int j = 0; j < playersState[0].length; j++) {
+                if(i == 0 || i == 1 ){
+                    playersState[i][j] = -1;
+                }
+            }
+        }
+        for (int i = 0; i < moveCount; i++) {
+            List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(playersState);
+            int randomIndex = random.nextInt(possibleMoves.size());
+            playersState = possibleMoves.get(randomIndex);
+        }
+        return playersState;
+    }
+
+    public int simulation(Node root, int move){
         root.updateVisits();
+//        determinization(root.state, move);
         //random play simulation
         return new Random().nextBoolean() ? 1:0;
     }
