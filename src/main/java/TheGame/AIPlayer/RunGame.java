@@ -22,13 +22,15 @@ public class RunGame {
             simulateGame(gameBoard);
         }
 
+      
+        
+
 
     public static void simulateGame(Board gameBoard) {
         //int[][] board = initializeBoard();
         int[][] board = gameBoard.getBoardState();
     
         Boolean playerOne = true;
-        //Board gameBoard = new Board(board); // Create an instance of the Board class
     
         while (!GameTerminate(board)) {
             wait(500);
@@ -38,19 +40,25 @@ public class RunGame {
                 newBoardState = chooseRandomMove(possibleMoves);
                 board = newBoardState;
                 gameBoard.setBoardState(board); // Update the board state
+                gameBoard.setPlayerTurn(true); // Set player one's turn
+
             } else {
                 // AI's turn
                 List<int[][]> possibleMoves = getPossibleMovesColor(board, false);
                 newBoardState = chooseRandomMove(possibleMoves);
                 board = newBoardState;
                 gameBoard.setBoardState(board); // Update the board state
+                gameBoard.setPlayerTurn(false); // Set player one's turn
+
             }
     
             // Switch turn
             playerOne = !playerOne;
         }
     }
-    
+
+
+
 
     public static int[][] initializeBoard() {
         int[][] totalBoard = {
@@ -66,28 +74,6 @@ public class RunGame {
         return totalBoard;
     }
 
-    // public static Boolean GameTerminate(int[][] board) {
-    //     int numRows = board.length;
-    //     int numCols = board[0].length;
-
-    //     // Check if any white pawn reached row 0
-    //     for (int col = 0; col < numCols; col++) {
-    //         if (board[0][col] == 1) {
-    //             return true;
-
-    //         }
-    //     }
-
-    //     // Check if any black pawn reached row 7
-    //     for (int col = 0; col < numCols; col++) {
-    //         if (board[numRows - 1][col] == -1) {
-
-    //             return true;
-    //         }
-    //     }
-
-    //     return false;
-    // }
 
 
     public static Boolean GameTerminate(int[][] board) {
@@ -155,48 +141,14 @@ public class RunGame {
         return newBoard;
     }
 
-    // public static int[][] chooseRandomMove(List<int[][]> possibleMoves) {
-    // if (possibleMoves == null || possibleMoves.isEmpty()) {
-    // return null; // or handle this case as you see fit
-    // }
-
-    // Random random = new Random();
-    // int randomIndex = random.nextInt(possibleMoves.size());
-    // return possibleMoves.get(randomIndex);
-    // }
-
     public static int[][] chooseRandomMove(List<int[][]> possibleMoves) {
-        if (possibleMoves == null || possibleMoves.isEmpty()) {
-            return null; // Handle this case as needed
-        }
+    if (possibleMoves == null || possibleMoves.isEmpty()) {
+    return null; // or handle this case as you see fit
+    }
 
-        MonteCarloTreeSearch mcts = new MonteCarloTreeSearch();
-        MonteCarloTreeSearch.Node rootNode = mcts.new Node(null, false); // Create a root node for the MCTS
-
-        // Run MCTS to find the best move (the winning node)
-        MonteCarloTreeSearch.Node winningNode = mcts.monteCarloTreeSearch(rootNode);
-
-        // Retrieve the index of the best move among the child nodes of the winning node
-        int bestMoveIndex = rootNode.childNodes.indexOf(winningNode);
-// <<<<<<< HEAD
-//
-//         System.out.println(bestMoveIndex);
-//
-//         return possibleMoves.get(bestMoveIndex);
-//     }
-//
-// =======
-// >>>>>>> 9f6e24e5ab2567f9d8af4ed15f080c3095ee4253
-
-
-        if (bestMoveIndex >= 0 && bestMoveIndex < possibleMoves.size()) {
-            return possibleMoves.get(bestMoveIndex);
-        } else {
-            
-            return null;
-            
-        }
-
+    Random random = new Random();
+    int randomIndex = random.nextInt(possibleMoves.size());
+    return possibleMoves.get(randomIndex);
     }
 
 

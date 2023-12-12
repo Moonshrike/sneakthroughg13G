@@ -14,6 +14,8 @@ public class Board extends JPanel {
     private int xOffsetPawn;
     private int yOffsetPawn;
 
+    private boolean isPlayerOneTurn = true;
+
     public Board(int[][] board) {
         this.board = board;
 
@@ -47,6 +49,8 @@ public class Board extends JPanel {
         // Calculate offsets to center the board
         int xOffset = (getWidth() - 560) / 2;
         int yOffset = (getHeight() - 560) / 2;
+        
+
 
         // Draw the chessboard
         Color darkSquareColor = new Color(184, 139, 74);
@@ -58,18 +62,38 @@ public class Board extends JPanel {
             }
         }
 
-        // Draw the pawns on the board
-        for (int i = 0; i < board.length; i++) {
-            for (int j = 0; j < board[i].length; j++) {
+    //     // Draw the pawns on the board
+    //     for (int i = 0; i < board.length; i++) {
+    //         for (int j = 0; j < board[i].length; j++) {
+    //             //addPawn(i, j, localGraphics2D, xOffset, yOffset);
+    //             addPawn(i, j, localGraphics2D, xOffset, yOffset);
+
+    //         }
+    //     }
+
+    //     if (board == null) {
+    //         System.out.println("Board is null!");
+    //         return;
+    //     }
+    // }
+
+
+    // Draw the pawns on the board based on whose turn it is
+    for (int i = 0; i < board.length; i++) {
+        for (int j = 0; j < board[i].length; j++) {
+            if (isPlayerOneTurn && board[i][j] == -1) {
+                addPawn(i, j, localGraphics2D, xOffset, yOffset);
+            } else if (!isPlayerOneTurn && board[i][j] == 1) {
                 addPawn(i, j, localGraphics2D, xOffset, yOffset);
             }
         }
-
-        if (board == null) {
-            System.out.println("Board is null!");
-            return;
-        }
     }
+
+    if (board == null) {
+        System.out.println("Board is null!");
+        return;
+    }
+}
 
     // Helper method to draw a pawn on the board
     private void addPawn(int x, int y, Graphics2D localGraphics2D, int xOffset, int yOffset) {
@@ -82,6 +106,12 @@ public class Board extends JPanel {
         }
     }
 
+
+    public void setPlayerTurn(boolean isPlayerOneTurn) {
+        this.isPlayerOneTurn = isPlayerOneTurn;
+        repaint(); // Trigger repaint to update the UI with the new player's turn
+    }
+    
 
     public void setBoardState(int[][] newBoardState) {
         this.board = newBoardState;
