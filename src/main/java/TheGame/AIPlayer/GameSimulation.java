@@ -1,5 +1,6 @@
 package TheGame.AIPlayer;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
@@ -68,13 +69,15 @@ public class GameSimulation {
 
                 isCapture(State.p2Board, nextMove, board);
 
+                visibilityPreserver(State.p1Board, State.p2Board, nextMove);
+
                 State.p2Board = nextMove;
 
                 board = updateTotalBoard(board, State.p1Board, State.p2Board);
             }
 //            for (int i = 0; i < nextMove.length; i++) {
 //                for (int j = 0; j < nextMove.length; j++) {
-//                    System.out.print(nextMove[i][j]);
+//                    System.out.print(State.p1Board[i][j]);
 //                }
 //                System.out.println(" ");
 //            }
@@ -144,7 +147,7 @@ public class GameSimulation {
         for (int i = 0; i < playersMove.length; i++) {
             for (int j = 0; j < playersMove[0].length; j++) {
                 if (playersCurrentPerspective[i][j] == -1 && playersMove[i+1][j] == -1 && totalBoardBeforeMove[i+1][j] == 1){
-
+                    State.p2Board[i+1][j] = 1;
                     return false;
                 }
             }
@@ -170,7 +173,31 @@ public class GameSimulation {
         return total;
     }
 
-    public static void visibilityPreserver(){
+    public static void visibilityPreserver(int[][] currentBud, int[][] currentOpp, int[][] nextOpp){
+        int player1 = 1;
+        int player2 = -1;
+        boolean isOurBudThere = false;
+        ArrayList<Integer> pos = new ArrayList<>();
 
+
+        for (int i = 0; i < currentBud.length; i++) {
+            for (int j = 0; j < currentBud[0].length; j++) {
+                if((currentOpp[i][j] != nextOpp[i][j])){
+                    pos.add(i);
+                    pos.add(j);
+                    if(currentBud[i][j] == player2){
+                        isOurBudThere = true;
+                    }
+                }
+
+//                if(p2[i][j] != total[i][j] && (p2[i][j] == player2 || total[i][j] == player2)){
+//                    total[i][j] = p2[i][j];
+//                }
+            }
+        }
+        if (isOurBudThere){
+            State.p1Board[pos.get(0)][pos.get(1)] = nextOpp[pos.get(0)][pos.get(1)];
+            State.p1Board[pos.get(2)][pos.get(3)] = nextOpp[pos.get(2)][pos.get(3)];
+        }
     }
 }
