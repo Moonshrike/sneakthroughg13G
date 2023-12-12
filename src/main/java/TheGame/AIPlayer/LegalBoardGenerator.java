@@ -200,7 +200,7 @@ public class LegalBoardGenerator {
         return result;
     }
 
-    private static int[][] createCopy(int[][] original) {
+    public static int[][] createCopy(int[][] original) {
         int[][] copy = new int[original.length][original[0].length];
         for (int i = 0; i < original.length; i++) {
             System.arraycopy(original[i], 0, copy[i], 0, original[i].length);

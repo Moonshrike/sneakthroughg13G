@@ -1,6 +1,7 @@
 package TheGame.AIPlayer;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -231,36 +232,45 @@ public class ISMCTS {
 //            return null;
 //        }
 
-
+//        for (int i = 0; i < root.getState().length; i++) {
+//                for (int j = 0; j < root.getState().length; j++) {
+//                    System.out.print(root.getState()[i][j]);
+//                }
+//                System.out.println(" ");
+//            }
         for (int[][] move : root.legalMoves) {
             Node newChild = new Node(root, move);
             root.addChild(newChild);
         }
-        return root.children.get(1);
+        return root.children.get(0);
 
     }
 
     public int[][] determinization(int[][] playersState, int moveCount){
         Random random = new Random();
 
-        for (int i = 0; i < playersState.length; i++) {
-            for (int j = 0; j < playersState[0].length; j++) {
+        int[][] initState = LegalBoardGenerator.createCopy(playersState);
+
+        for (int i = 0; i < initState.length; i++) {
+            for (int j = 0; j < initState[0].length; j++) {
                 if(i == 0 || i == 1 ){
-                    playersState[i][j] = -1;
+                    initState[i][j] = -1;
                 }
             }
         }
         for (int i = 0; i < moveCount; i++) {
-            List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(playersState);
-            int randomIndex = random.nextInt(possibleMoves.size());
-            playersState = possibleMoves.get(randomIndex);
+            while(!new Node(null, initState).isTerminal()) {
+                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(initState);
+                int randomIndex = random.nextInt(possibleMoves.size());
+                initState = possibleMoves.get(randomIndex);
+            }
         }
-        return playersState;
+        return initState;
     }
 
     public int simulation(Node root, int move){
         root.updateVisits();
-//        determinization(root.state, move);
+        determinization(root.state, move);
         //random play simulation
         return new Random().nextBoolean() ? 1:0;
     }
