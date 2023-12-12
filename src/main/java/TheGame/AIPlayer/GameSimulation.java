@@ -57,6 +57,8 @@ public class GameSimulation {
 
                 }
                 isCapture(State.p1Board, nextMove, board);
+                visibilityPreserver(1, State.p2Board, State.p1Board, nextMove);
+
 
                 board = updateTotalBoard(board, State.p1Board, State.p2Board);
                 // Update the board state
@@ -65,9 +67,10 @@ public class GameSimulation {
                 List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(State.p2Board);
                 System.out.println("for black: " + possibleMoves.size());
 
+                int randomIndex = random.nextInt(possibleMoves.size());
+                nextMove = possibleMoves.get(randomIndex);
                 if (isLegalMoveForBlack(State.p2Board, nextMove, board)){
-                    int randomIndex = random.nextInt(possibleMoves.size());
-                    nextMove = possibleMoves.get(randomIndex);
+
                 } else {
                     System.out.println("No for black");
                     nextMove = State.p2Board;
@@ -75,7 +78,7 @@ public class GameSimulation {
 
                 isCapture(State.p2Board, nextMove, board);
 
-                visibilityPreserver(State.p1Board, State.p2Board, nextMove);
+                visibilityPreserver(-1, State.p1Board, State.p2Board, nextMove);
 
                 State.p2Board = nextMove;
 
@@ -179,31 +182,58 @@ public class GameSimulation {
         return total;
     }
 
-    public static void visibilityPreserver(int[][] currentBud, int[][] currentOpp, int[][] nextOpp){
-        int player1 = 1;
-        int player2 = -1;
+//    public static void visibilityPreserver(int[][] currentBud, int[][] currentOpp, int[][] nextOpp){
+//        int player1 = 1;
+//        int player2 = -1;
+//        boolean isOurBudThere = false;
+//        ArrayList<Integer> pos = new ArrayList<>();
+//
+//
+//        for (int i = 0; i < currentBud.length; i++) {
+//            for (int j = 0; j < currentBud[0].length; j++) {
+//                if((currentOpp[i][j] != nextOpp[i][j])){
+//                    pos.add(i);
+//                    pos.add(j);
+//                    if(currentBud[i][j] == player2){
+//                        isOurBudThere = true;
+//                    }
+//                }
+//
+////                if(p2[i][j] != total[i][j] && (p2[i][j] == player2 || total[i][j] == player2)){
+////                    total[i][j] = p2[i][j];
+////                }
+//            }
+//        }
+//        if (isOurBudThere){
+//            State.p1Board[pos.get(0)][pos.get(1)] = nextOpp[pos.get(0)][pos.get(1)];
+//            State.p1Board[pos.get(2)][pos.get(3)] = nextOpp[pos.get(2)][pos.get(3)];
+//        }
+
+    public static void visibilityPreserver(int player, int[][] currentBud, int[][] currentOpp, int[][] nextOpp) {
         boolean isOurBudThere = false;
         ArrayList<Integer> pos = new ArrayList<>();
 
-
         for (int i = 0; i < currentBud.length; i++) {
             for (int j = 0; j < currentBud[0].length; j++) {
-                if((currentOpp[i][j] != nextOpp[i][j])){
+                if (currentOpp[i][j] != nextOpp[i][j]) {
                     pos.add(i);
                     pos.add(j);
-                    if(currentBud[i][j] == player2){
+                    if (currentBud[i][j] == player) {
                         isOurBudThere = true;
                     }
                 }
-
-//                if(p2[i][j] != total[i][j] && (p2[i][j] == player2 || total[i][j] == player2)){
-//                    total[i][j] = p2[i][j];
-//                }
             }
         }
-        if (isOurBudThere){
-            State.p1Board[pos.get(0)][pos.get(1)] = nextOpp[pos.get(0)][pos.get(1)];
-            State.p1Board[pos.get(2)][pos.get(3)] = nextOpp[pos.get(2)][pos.get(3)];
+
+        if (isOurBudThere && pos.size() == 4) {
+            int firstPawnRow = pos.get(0);
+            int firstPawnCol = pos.get(1);
+            int secondPawnRow = pos.get(2);
+            int secondPawnCol = pos.get(3);
+
+            State.p1Board[firstPawnRow][firstPawnCol] = nextOpp[firstPawnRow][firstPawnCol];
+            State.p1Board[secondPawnRow][secondPawnCol] = nextOpp[secondPawnRow][secondPawnCol];
         }
     }
+
 }

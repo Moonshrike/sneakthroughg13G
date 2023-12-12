@@ -77,7 +77,7 @@ public class ISMCTS {
             // Check if any white pawn reached row 0
             for (int col = 0; col < this.state.length; col++) {
                 if (this.state[0][col] == 1 || (this.state[7][col] == -1)) {
-                    System.out.println("Is terminal");
+//                    System.out.println("Is terminal");
                     return true;
 
                 }
