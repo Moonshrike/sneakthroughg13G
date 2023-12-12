@@ -232,12 +232,7 @@ public class ISMCTS {
 //            return null;
 //        }
 
-//        for (int i = 0; i < root.getState().length; i++) {
-//                for (int j = 0; j < root.getState().length; j++) {
-//                    System.out.print(root.getState()[i][j]);
-//                }
-//                System.out.println(" ");
-//            }
+//
         for (int[][] move : root.legalMoves) {
             Node newChild = new Node(root, move);
             root.addChild(newChild);
@@ -259,7 +254,7 @@ public class ISMCTS {
             }
         }
         for (int i = 0; i < moveCount; i++) {
-            while(!new Node(null, initState).isTerminal()) {
+            if(!new Node(null, initState).isTerminal()) {
                 List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(initState);
                 int randomIndex = random.nextInt(possibleMoves.size());
                 initState = possibleMoves.get(randomIndex);
@@ -270,7 +265,13 @@ public class ISMCTS {
 
     public int simulation(Node root, int move){
         root.updateVisits();
-        determinization(root.state, move);
+        int[][] state = determinization(root.state, move);
+        for (int i = 0; i < state.length; i++) {
+            for (int j = 0; j < state.length; j++) {
+                    System.out.print(state[i][j]);
+                }
+                System.out.println(" ");
+            }
         //random play simulation
         return new Random().nextBoolean() ? 1:0;
     }
