@@ -15,15 +15,15 @@ public class GameSimulation {
 
         Board gameBoard = new Board(State.totalBoard);
 
-        simulateGame(gameBoard);
+        simulateGame(gameBoard, 400, Integer.MAX_VALUE, 0.4);
     }
 
 
-    public static void simulateGame(Board gameBoard) throws InterruptedException {
+    public static int simulateGame(Board gameBoard, int iterations, int depth, double UCTConst) throws InterruptedException {
         //int[][] board = initializeBoard();
         int[][] board = gameBoard.getBoardState();
 
-        ISMCTS ismcts = new ISMCTS(4000);
+        ISMCTS ismcts = new ISMCTS(iterations, depth, UCTConst);
 
         boolean playerOne = true;
 
@@ -37,7 +37,7 @@ public class GameSimulation {
         //Board gameBoard = new Board(board); // Create an instance of the Board class
 
         while (!GameTerminate(board)) {
-            AITest.wait(200);
+            AITest.wait(0);
             int[][] newBoardState;
             Random random = new Random();
             int[][] nextMove = new int[8][8];
@@ -101,7 +101,12 @@ public class GameSimulation {
             // Switch turn
             playerOne = !playerOne;
         }
-        System.out.println("terminated");
+        if(playerOne){
+            return 1;
+        } else {
+            return 0;
+        }
+//        System.out.println("terminated");
     }
 
 //    public static int randomBattle(int[][] state){

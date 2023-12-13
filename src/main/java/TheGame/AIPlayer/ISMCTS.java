@@ -23,11 +23,12 @@ public class ISMCTS {
 //    private final int maxDepth;
 
     public int depth = 0;
+    public int maxDepth;
     private int bf;
     private int time_limit;
 
     public static void main(String[] args) {
-        ISMCTS ismcts = new ISMCTS(10000);
+        ISMCTS ismcts = new ISMCTS(10000, 1, 1);
         int[][] board = {
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
@@ -56,7 +57,7 @@ public class ISMCTS {
     }
 
     class Node{
-        static final double UCT_CONSTANT = 0.4;
+        static double UCT_CONSTANT = 0.4;
 
         Node parent;
         ArrayList<Node> children = new ArrayList<>();
@@ -151,21 +152,23 @@ public class ISMCTS {
             return winrate;
         }
     }
-    public ISMCTS(int iterations){
+    public ISMCTS(int iterations, int depth, double UCT){
         this.iterations = iterations;
+        this.maxDepth = depth;
+        Node.UCT_CONSTANT = UCT;
     }
 
     public int[][] run(int[][] currentState, int move){
         int iter = 0;
         Node theRoot = new Node(null, currentState);
-        while(iter <= iterations){
+        while(iter <= iterations && depth <= maxDepth){
             theMove = move;
             iter++;
 //            System.out.println(theRoot.winrate);
 //            System.out.println(iter++);
 //            System.out.println(depth);
             Node selected = selection(theRoot);
-            System.out.println(theMove);
+//            System.out.println(theMove);
 //            System.out.println(selected);
 //            for (int i = 0; i < selected.getState().length; i++) {
 //                for (int j = 0; j < selected.getState().length; j++) {
@@ -176,6 +179,7 @@ public class ISMCTS {
             Node expanded = expansion(selected);
             int outcome = simulation(expanded, move);
             backpropagation(expanded, outcome);
+            depth = theMove - move;
 //            System.out.println(depth);
         }
         int highestIndex = 0;
@@ -187,7 +191,7 @@ public class ISMCTS {
                 highestIndex = i;
             }
         }
-        System.out.println(theRoot.children.get(highestIndex));
+//        System.out.println(theRoot.children.get(highestIndex));
         return theRoot.children.get(highestIndex).getState();
     }
 
