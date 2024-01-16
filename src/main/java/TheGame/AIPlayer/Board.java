@@ -108,6 +108,11 @@ public class Board extends JPanel {
         repaint(); // Trigger repaint to update the UI with the new state
     }
 
+    public void setBoardStateWithoutGraphics(int[][] newBoardState) {
+        this.board = newBoardState;
+    }
+
+
     public int[][] getBoardState() {
         return board;
     }

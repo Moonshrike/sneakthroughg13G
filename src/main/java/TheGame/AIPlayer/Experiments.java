@@ -3,18 +3,18 @@ package TheGame.AIPlayer;
 public class Experiments {
     public static void main(String[] args) throws InterruptedException {
         EIter();
-        EDepth();
-        EUCT();
+//        EDepth();
+//        EUCT();
     }
 
     public static void EIter() throws InterruptedException {
-        Board gameBoard = new Board(State.totalBoard);
         int wins = 0;
         for (int i = 0; i < 100; i+=5) {
             for (int j = 0; j < 200; j++) {
-                wins += GameSimulation.simulateGame(gameBoard, i, Integer.MAX_VALUE, 0.4);
+//                Board gameBoard = new Board(State.totalBoard);
+                wins += GameSimulation.simulateGameWithoutGraphics(null, i, Integer.MAX_VALUE, 0.4);
             }
-            System.out.print((double) wins/20 + " ");
+            System.out.print((double) wins/200 + " ");
             wins = 0;
         }
         System.out.println(" ");

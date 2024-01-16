@@ -34,9 +34,9 @@ public class AITest {
             playerOne = !playerOne;
         }
         if(playerOne){
-            return 0;
-        } else {
             return 1;
+        } else {
+            return 0;
         }
     }
 //
