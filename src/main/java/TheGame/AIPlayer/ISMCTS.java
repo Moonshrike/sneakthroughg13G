@@ -283,11 +283,11 @@ public class ISMCTS {
         return initState;
     }
 
-    public int simulation(Node node, int move){
+    public int simulation(Node node, int player){
         node.updateVisits();
         int win = 0;
         //random play simulation
-        if (AITest.simulateGame(determinization(node.state, move)) == 1){win = 1;}
+        if (AITest.simulateGame(determinization(node.state, move), player) == 1){win = 1;}
         return win;
     }
 

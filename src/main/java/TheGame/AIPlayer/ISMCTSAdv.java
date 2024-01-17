@@ -63,7 +63,7 @@ public class ISMCTSAdv {
 //                System.out.println(" ");
 //            }
             ISMCTSAdv.Node expanded = expansion(selected);
-            int outcome = simulation(expanded, move);
+            int outcome = simulation(expanded, successfulOutcome);
             backpropagation(expanded, outcome);
             depth = theMove - this.move;
 //            System.out.println(depth);
@@ -71,13 +71,13 @@ public class ISMCTSAdv {
         int highestIndex = 0;
         double highestWinrate = 0;
         for (int i = 0; i < theRoot.children.size(); i++) {
-//            System.out.print(theRoot.children.get(i).winrate + " ");
+            System.out.print(theRoot.children.get(i).winrate + " ");
             if(theRoot.children.get(i).winrate > highestWinrate){
                 highestWinrate = theRoot.children.get(i).winrate;
                 highestIndex = i;
             }
         }
-//        System.out.println(theRoot.children.get(highestIndex).winrate);
+        System.out.println(theRoot.children.get(highestIndex).winrate);
         return legalMoves.get(highestIndex);
     }
 
@@ -190,11 +190,11 @@ public class ISMCTSAdv {
         return initState;
     }
 
-    public int simulation(ISMCTSAdv.Node node, int move){
+    public int simulation(ISMCTSAdv.Node node, int player){
         node.updateVisits();
         int win = 0;
         //random play simulation
-        if (AITest.simulateGame(node.state) == this.successfulOutcome){win = 1;}
+        if (AITest.simulateGame(node.state, player) == this.successfulOutcome){win = 1;}
         return win;
     }
 

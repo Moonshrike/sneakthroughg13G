@@ -11,11 +11,13 @@ import java.util.Random;
 public class AITest {
 
     public static void main(String[] args) {
-        simulateGame(State.totalBoard);
+        simulateGame(State.totalBoard, 1);
     }
 
-    public static int simulateGame(int[][] board) {
-        Boolean playerOne = true;
+    public static int simulateGame(int[][] board, int player) {
+        Boolean playerOne = false;
+        if(player == 1){playerOne = true;}
+
 
         while (!GameTerminate(board)) {
             wait(0);

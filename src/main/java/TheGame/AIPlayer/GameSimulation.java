@@ -306,7 +306,7 @@ public class GameSimulation {
         //Board gameBoard = new Board(board); // Create an instance of the Board class
 
         while (!GameTerminate(board)) {
-            AITest.wait(1000);
+            AITest.wait(0);
             int[][] nextMove = new int[8][8];
             move++;
             if (playerOne) {
@@ -349,6 +349,11 @@ public class GameSimulation {
 //                    System.out.println("No for black");
                     nextMove = State.p2Board;
                 }
+                for (int i = 0; i < nextMove.length; i++) {
+                    System.out.println(Arrays.toString(State.p2Board[i]) + "   " + Arrays.toString(nextMove[i]));
+
+                }
+                System.out.println("____");
 
                 if (isCapture(State.p2Board, nextMove, board)){bcaptured++;};
                 visibilityPreserver(-1, State.p1Board, State.p2Board, nextMove);
@@ -545,8 +550,13 @@ public class GameSimulation {
             int secondPawnRow = pos.get(2);
             int secondPawnCol = pos.get(3);
 
-            State.p1Board[firstPawnRow][firstPawnCol] = nextOpp[firstPawnRow][firstPawnCol];
-            State.p1Board[secondPawnRow][secondPawnCol] = nextOpp[secondPawnRow][secondPawnCol];
+            if(player == -1) {
+                State.p1Board[firstPawnRow][firstPawnCol] = nextOpp[firstPawnRow][firstPawnCol];
+                State.p1Board[secondPawnRow][secondPawnCol] = nextOpp[secondPawnRow][secondPawnCol];
+            }else{
+                State.p2Board[firstPawnRow][firstPawnCol] = nextOpp[firstPawnRow][firstPawnCol];
+                State.p2Board[secondPawnRow][secondPawnCol] = nextOpp[secondPawnRow][secondPawnCol];
+            }
         }
     }
 
