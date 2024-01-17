@@ -9,10 +9,10 @@ public class Experiments {
 
     public static void EIter() throws InterruptedException {
         int wins = 0;
-        for (int i = 0; i < 100; i+=5) {
+        for (int i = 0; i < 250; i+=25) {
             for (int j = 0; j < 200; j++) {
 //                Board gameBoard = new Board(State.totalBoard);
-                wins += GameSimulation.simulateGameWithoutGraphics(null, i, Integer.MAX_VALUE, 0.4);
+                wins += GameSimulation.simulateGameISMCTSVSRANDOMWithoutGraphics(null, i, Integer.MAX_VALUE, 0.4);
             }
             System.out.print((double) wins/200 + " ");
             wins = 0;
@@ -29,7 +29,7 @@ public class Experiments {
 
         for (int i = 0; i < 22; i+=1) {
             for (int j = 0; j < 200; j++) {
-                wins += GameSimulation.simulateGame(gameBoard, Integer.MAX_VALUE, i, 0.4);
+//                wins += GameSimulation.simulateGame(gameBoard, Integer.MAX_VALUE, i, 0.4);
             }
             System.out.print((double) wins/20 + " ");
             wins = 0;
@@ -45,7 +45,7 @@ public class Experiments {
 
         for (double i = 0; i < 2; i+=0.1) {
             for (int j = 0; j < 200; j++) {
-                wins += GameSimulation.simulateGame(gameBoard, 500, Integer.MAX_VALUE, i);
+//                wins += GameSimulation.simulateGame(gameBoard, 500, Integer.MAX_VALUE, i);
             }
             System.out.print((double) wins/20 + " ");
             wins = 0;

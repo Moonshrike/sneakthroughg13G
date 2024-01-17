@@ -1,6 +1,7 @@
 package TheGame.AIPlayer;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -15,16 +16,15 @@ public class GameSimulation {
 
         Board gameBoard = new Board(State.totalBoard);
 
-        simulateGame(gameBoard, 400, Integer.MAX_VALUE, 0.4);
+        simulateGameISMCTSVSISMCTSAdv(gameBoard, 400, Integer.MAX_VALUE, 0.4);
     }
 
 
-    public static int simulateGame(Board gameBoard, int iterations, int depth, double UCTConst) throws InterruptedException {
+    public static int simulateGameISMCTSVSRANDOM(Board gameBoard, int iterations, int depth, double UCTConst) throws InterruptedException {
         //int[][] board = initializeBoard();
         int[][] board = gameBoard.getBoardState();
 
         ISMCTS ismcts = new ISMCTS(iterations, depth, UCTConst);
-//        ISMCTSAdv ismcts = new ISMCTSAdv(iterations, depth, UCTConst);
 
 
         boolean playerOne = true;
@@ -111,9 +111,11 @@ public class GameSimulation {
 //        System.out.println("terminated");
     }
 
-    public static int simulateGameWithoutGraphics(Board gameBoard, int iterations, int depth, double UCTConst) throws InterruptedException {
-        //int[][] board = initializeBoard();
-        int[][] board = LegalBoardGenerator.createCopy(State.totalBoard);
+
+
+    public static int simulateGameISMCTSVSRANDOMWithoutGraphics(Board gameBoard, int iterations, int depth, double UCTConst) throws InterruptedException {
+        int[][] board = initializeBoard();
+//        int[][] board = LegalBoardGenerator.createCopy(State.totalBoard);
 
         ISMCTS ismcts = new ISMCTS(iterations, depth, UCTConst);
 //        ISMCTSAdv ismcts = new ISMCTSAdv(iterations, depth, UCTConst);
@@ -165,18 +167,17 @@ public class GameSimulation {
 
                 board = updateTotalBoard(board, State.p1Board, State.p2Board);
             }
-//            for (int i = 0; i < nextMove.length; i++) {
-//                for (int j = 0; j < nextMove.length; j++) {
-//                    System.out.print(gameBoard.getBoardState()[i][j]);
-//                }
-//                System.out.println(" ");
-//            }
-//            gameBoard.setBoardStateWithoutGraphics(board);
-
             // Switch turn
             playerOne = !playerOne;
         }
-        if(playerOne){
+//        for (int i = 0; i < 8; i++) {
+//                for (int j = 0; j < 8; j++) {
+//                    System.out.print(board[i][j]);
+//                }
+//                System.out.println(" ");
+//            }
+        State.refresh();
+        if(!playerOne){
 //            System.out.println("White wins");
             return 1;
         } else {
@@ -186,9 +187,202 @@ public class GameSimulation {
 //        System.out.println("terminated");
     }
 
+    public static int simulateGameISMCTSAdvVSRANDOM(Board gameBoard, int iterations, int depth, double UCTConst) throws InterruptedException {
+        //int[][] board = initializeBoard();
+        int[][] board = gameBoard.getBoardState();
+
+        ISMCTSAdv ismcts = new ISMCTSAdv(iterations, depth, UCTConst);
+
+        int wcaptured = 0;
+        int bcaptured = 0;
+
+        boolean playerOne = true;
+
+        int move = 0;
+
+//        gameBoard.setPlayerTurn(true); // Set player one's turn before the game starts
+//        gameBoard.setBoardState(board);
+
+        //Board gameBoard = new Board(board); // Create an instance of the Board class
+
+        while (!GameTerminate(board)) {
+            AITest.wait(0);
+            int[][] newBoardState;
+            Random random = new Random();
+            int[][] nextMove = new int[8][8];
+            move++;
+            if (playerOne) {
+//                gameBoard.setPlayerTurn(true);
+//                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForWhite(State.p1Board);
+//                System.out.println("for white: " + possibleMoves.size());
+//
+//                if (isLegalMoveForWhite(State.p1Board, nextMove, board)){
+//                    int randomIndex = random.nextInt(possibleMoves.size());
+//                    nextMove = possibleMoves.get(randomIndex);
+//                } else {
+//                    nextMove = State.p1Board;
+//                }
+//
+//                isCapture(State.p1Board, nextMove, board);
+
+                nextMove = ismcts.run(State.p1Board, move, wcaptured);
+                if(!isLegalMoveForWhite(State.p1Board, nextMove, board)){
+                    nextMove = State.p1Board;
+//                    System.out.println("No for white");
+                }
+                for (int i = 0; i < nextMove.length; i++) {
+                    System.out.println(Arrays.toString(State.p1Board[i]) + "   " + Arrays.toString(nextMove[i]));
+
+                }
+                System.out.println("----");
+
+                if (isCapture(State.p1Board, nextMove, board)){wcaptured++;};
+                visibilityPreserver(1, State.p2Board, State.p1Board, nextMove);
+
+                State.p1Board = nextMove;
+
+                board = updateTotalBoard(board, State.p1Board, State.p2Board);
+                // Update the board state
+            } else {
+//                gameBoard.setPlayerTurn(false);
+                // AI's turn
+                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(State.p2Board);
+//                System.out.println("for black: " + possibleMoves.size());
+
+                int randomIndex = random.nextInt(possibleMoves.size());
+                nextMove = possibleMoves.get(randomIndex);
+                if (!isLegalMoveForBlack(State.p2Board, nextMove, board)){
+//                    System.out.println("No for black");
+                    nextMove = State.p2Board;
+                }
+
+                isCapture(State.p2Board, nextMove, board);
+
+                visibilityPreserver(-1, State.p1Board, State.p2Board, nextMove);
+
+                State.p2Board = nextMove;
+
+                board = updateTotalBoard(board, State.p1Board, State.p2Board);
+            }
+//            for (int i = 0; i < nextMove.length; i++) {
+//                for (int j = 0; j < nextMove.length; j++) {
+//                    System.out.print(State.p1Board[i][j]);
+//                }
+//                System.out.println(" ");
+//            }
+            gameBoard.setBoardState(board);
+
+            // Switch turn
+            playerOne = !playerOne;
+        }
+        if(!playerOne){
+            System.out.println("White wins");
+            return 1;
+        } else {
+            System.out.println("Black wins");
+            return 0;
+        }
+//        System.out.println("terminated");
+    }
+
+    public static int simulateGameISMCTSVSISMCTSAdv(Board gameBoard, int iterations, int depth, double UCTConst) throws InterruptedException {
+        //int[][] board = initializeBoard();
+        int[][] board = gameBoard.getBoardState();
+
+        ISMCTS ismcts = new ISMCTS(iterations, depth, UCTConst);
+
+        ISMCTSAdv ismctsadv = new ISMCTSAdv(iterations, depth, UCTConst);
+
+        int wcaptured = 0;
+        int bcaptured = 0;
+
+        boolean playerOne = true;
+
+        int move = 0;
+
+//        gameBoard.setPlayerTurn(true); // Set player one's turn before the game starts
+//        gameBoard.setBoardState(board);
+
+        //Board gameBoard = new Board(board); // Create an instance of the Board class
+
+        while (!GameTerminate(board)) {
+            AITest.wait(1000);
+            int[][] nextMove = new int[8][8];
+            move++;
+            if (playerOne) {
+//                gameBoard.setPlayerTurn(true);
+//                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForWhite(State.p1Board);
+//                System.out.println("for white: " + possibleMoves.size());
+//
+//                if (isLegalMoveForWhite(State.p1Board, nextMove, board)){
+//                    int randomIndex = random.nextInt(possibleMoves.size());
+//                    nextMove = possibleMoves.get(randomIndex);
+//                } else {
+//                    nextMove = State.p1Board;
+//                }
+//
+//                isCapture(State.p1Board, nextMove, board);
+
+                nextMove = ismcts.run(State.p1Board, move);
+                if(!isLegalMoveForWhite(State.p1Board, nextMove, board)){
+                    nextMove = State.p1Board;
+//                    System.out.println("No for white");
+                }
+//                for (int i = 0; i < nextMove.length; i++) {
+//                    System.out.println(Arrays.toString(State.p1Board[i]) + "   " + Arrays.toString(nextMove[i]));
+//
+//                }
+//                System.out.println("----");
+
+                if (isCapture(State.p1Board, nextMove, board)){wcaptured++;};
+                visibilityPreserver(1, State.p2Board, State.p1Board, nextMove);
+
+                State.p1Board = nextMove;
+
+                board = updateTotalBoard(board, State.p1Board, State.p2Board);
+                // Update the board state
+            } else {
+//                gameBoard.setPlayerTurn(false);
+                // AI's turn
+                nextMove = ismctsadv.run(State.p2Board, move, bcaptured);
+                if (!isLegalMoveForBlack(State.p2Board, nextMove, board)){
+//                    System.out.println("No for black");
+                    nextMove = State.p2Board;
+                }
+
+                if (isCapture(State.p2Board, nextMove, board)){bcaptured++;};
+                visibilityPreserver(-1, State.p1Board, State.p2Board, nextMove);
+
+                State.p2Board = nextMove;
+
+                board = updateTotalBoard(board, State.p1Board, State.p2Board);
+            }
+//            for (int i = 0; i < nextMove.length; i++) {
+//                for (int j = 0; j < nextMove.length; j++) {
+//                    System.out.print(State.p1Board[i][j]);
+//                }
+//                System.out.println(" ");
+//            }
+            gameBoard.setBoardState(board);
+
+            // Switch turn
+            playerOne = !playerOne;
+        }
+        if(!playerOne){
+            System.out.println("White wins");
+            return 1;
+        } else {
+            System.out.println("Black wins");
+            return 0;
+        }
+//        System.out.println("terminated");
+    }
 
 
-    public static void isCapture(int[][] playersCurrentPerspective, int[][] playersMove, int[][] totalBoardBeforeMove){
+
+
+
+    public static boolean isCapture(int[][] playersCurrentPerspective, int[][] playersMove, int[][] totalBoardBeforeMove){
         for (int i = 0; i < playersMove.length; i++) {
             for (int j = 0; j < playersMove[0].length; j++) {
                 if (playersCurrentPerspective[i][j] == 1){
@@ -196,12 +390,14 @@ public class GameSimulation {
                         if ((playersMove[i-1][j+1] == 1 && totalBoardBeforeMove[i-1][j+1] == -1)){
 //                            System.out.println("Capture for white!");
                             State.p2Board[i-1][j+1] = 1;
+                            return true;
                         }
                     } else if (j == 7){
                         if((playersMove[i-1][j-1] == 1 && totalBoardBeforeMove[i-1][j-1] == -1)){
 //                            System.out.println("Capture for white!");
 
                             State.p2Board[i-1][j-1] = 1;
+                            return true;
 
                         }
                     } else {
@@ -209,10 +405,12 @@ public class GameSimulation {
 //                            System.out.println("Capture for white!");
 
                             State.p2Board[i-1][j-1] = 1;
+                            return true;
 
                         } else if ((playersMove[i-1][j+1] == 1 && totalBoardBeforeMove[i-1][j+1] == -1)){
 //                            System.out.println("Capture for white!");
                             State.p2Board[i-1][j+1] = 1;
+                            return true;
 
                         }
                     }
@@ -223,30 +421,36 @@ public class GameSimulation {
 //                            System.out.println("Capture for black!");
 
                             State.p1Board[i+1][j+1] = -1;
+                            return true;
 
                         }
                     } else if (j == 7){
                         if ((playersMove[i+1][j-1] == -1 && totalBoardBeforeMove[i+1][j-1] == 1)){
 //                            System.out.println("Capture for black!");
                             State.p1Board[i+1][j-1] = -1;
+                            return true;
 
                         }
                     } else {
+//                        System.out.println(i + " " + j);
                         if((playersMove[i+1][j-1] == -1 && totalBoardBeforeMove[i+1][j-1] == 1)){
 //                            System.out.println("Capture for black!");
 
                             State.p1Board[i+1][j-1] = -1;
+                            return true;
 
                         } else if ((playersMove[i+1][j+1] == -1 && totalBoardBeforeMove[i+1][j+1] == 1)){
 //                            System.out.println("Capture for black!");
 
                             State.p1Board[i+1][j+1] = -1;
+                            return true;
 
                         }
                     }
                 }
             }
         }
+        return false;
     }
 
 

@@ -2,6 +2,7 @@ package TheGame.AIPlayer;
 
 //import TheGame.GUI.GUI;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -9,9 +10,9 @@ import java.util.Random;
 
 public class AITest {
 
-//    public static void main(String[] args) {
-//        simulateGame();
-//    }
+    public static void main(String[] args) {
+        simulateGame(State.totalBoard);
+    }
 
     public static int simulateGame(int[][] board) {
         Boolean playerOne = true;
@@ -33,7 +34,7 @@ public class AITest {
             // Switch turn
             playerOne = !playerOne;
         }
-        if(playerOne){
+        if(!playerOne){
             return 1;
         } else {
             return 0;
