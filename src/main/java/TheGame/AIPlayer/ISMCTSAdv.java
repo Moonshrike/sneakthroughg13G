@@ -1,6 +1,9 @@
 package TheGame.AIPlayer;
 
+import com.sun.scenario.animation.shared.ClipEnvelope;
+
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -44,8 +47,9 @@ public class ISMCTSAdv {
         this.successfulOutcome = this.move%2;
         ISMCTSAdv.Node theRoot = new ISMCTSAdv.Node(null, currentState);
         ArrayList<int[][]> legalMoves = theRoot.generateLegalMoves();
-        if(this.successfulOutcome == 1){theRoot.setState(determinizeB(theRoot.getState(), move, capturedPawns));}
-        if(this.successfulOutcome == 0){theRoot.setState(determinizeW(theRoot.getState(), move, capturedPawns));}
+        if(this.successfulOutcome == 1){theRoot.setState(determinizeB(theRoot.getState(), move/2, capturedPawns));}
+//        System.out.println((Arrays.deepToString(determinizeW(theRoot.getState(), move, capturedPawns))));
+        if(this.successfulOutcome == 0){theRoot.setState(determinizeW(theRoot.getState(), move/2, capturedPawns));}
 
         while(iter <= iterations && depth <= maxDepth){
             theMove = this.move;
@@ -62,27 +66,52 @@ public class ISMCTSAdv {
 //                }
 //                System.out.println(" ");
 //            }
-            ISMCTSAdv.Node expanded = expansion(selected);
-            int outcome = simulation(expanded, successfulOutcome);
-            backpropagation(expanded, outcome);
+            if(selected.isTerminalB()){
+                backpropagation(selected, 1-this.successfulOutcome);
+            }else if(selected.isTerminalW()){
+                backpropagation(selected, this.successfulOutcome);
+            }else{
+                ISMCTSAdv.Node expanded = expansion(selected);
+                int outcome = simulation(expanded, successfulOutcome);
+                backpropagation(expanded, outcome);
+            }
+
             depth = theMove - this.move;
 //            System.out.println(depth);
         }
         int highestIndex = 0;
         double highestWinrate = 0;
         for (int i = 0; i < theRoot.children.size(); i++) {
-            System.out.print(theRoot.children.get(i).winrate + " ");
+//            System.out.print(theRoot.children.get(i).winrate + " ");
             if(theRoot.children.get(i).winrate > highestWinrate){
                 highestWinrate = theRoot.children.get(i).winrate;
                 highestIndex = i;
             }
         }
+        System.out.println(Arrays.deepToString(currentState));
+        System.out.println(Arrays.deepToString(theRoot.children.get(highestIndex).getState()));
+        System.out.println(Arrays.deepToString(legalMoves.get(highestIndex)));
+
         System.out.println(theRoot.children.get(highestIndex).winrate);
+        System.out.println(legalMoves.size() + " " + theRoot.children.size());
         return legalMoves.get(highestIndex);
     }
 
 
     public ISMCTSAdv.Node selection(ISMCTSAdv.Node root){
+        if (root.isTerminalB()){
+//            System.out.println("Yeah, is bterminal");
+            theMove--;
+//            backpropagation(root, 1-this.successfulOutcome);
+            return (root);
+        }
+        if (root.isTerminalW()){
+//            System.out.println("Yeah, is wterminal");
+
+            theMove--;
+//            backpropagation(root, this.successfulOutcome);
+            return (root);
+        }
         if (root.hasChildren()) {
             theMove++;
             int successorIter = 0;
@@ -91,13 +120,8 @@ public class ISMCTSAdv {
                 if(maxUCT == Double.POSITIVE_INFINITY){
                     break;
                 }
-                if (root.children.get(i).isTerminalB()){
-                    backpropagation(root.children.get(i), 1-this.successfulOutcome);
-                }
-                if (root.children.get(i).isTerminalW()){
-                    backpropagation(root.children.get(i), this.successfulOutcome);
-                }
-                if (root.children.get(i).UCT() > maxUCT && !root.children.get(i).isTerminalW() && !root.children.get(i).isTerminalB()){
+
+                if (root.children.get(i).UCT() > maxUCT){
                     maxUCT = root.children.get(i).UCT();
                     successorIter = i;
                 }
@@ -115,17 +139,11 @@ public class ISMCTSAdv {
 
 
     public ISMCTSAdv.Node expansion(ISMCTSAdv.Node root) {
-//        if (root.hasUntriedMoves()) {
-//            int[][] nextMove = root.getNextUntriedMove();
 //
-//            Node newChild = new Node(root, nextMove);
-//            root.addChild(newChild);
-//            return newChild;
-//        } else {
-//            return null;
-//        }
+//        System.out.println(root.isTerminalW() + " " + root.isTerminalB());
+//        if(root.legalMoves.isEmpty()){}
+        if (root.isTerminalW() || root.isTerminalB()){return root;}
 
-//
         root.generateLegalMoves();
         for (int[][] move : root.legalMoves) {
             ISMCTSAdv.Node newChild = new ISMCTSAdv.Node(root, move);
@@ -140,15 +158,25 @@ public class ISMCTSAdv {
 
         int[][] initState = LegalBoardGenerator.createCopy(playersState);
 
+        int revealedMoveCountApprox = 0;
+        ArrayList<int[]> revealedPositions = new ArrayList<>();
+
+
         for (int i = 0; i < initState.length; i++) {
             for (int j = 0; j < initState[0].length; j++) {
+                if(initState[i][j] == 1){
+                    revealedMoveCountApprox+=i-1;
+                    initState[i][j] = 0;
+                    revealedPositions.add(new int[]{i, j});
+                }
                 if((i == 7 || i == 6) && (initState[i][j] != -1) ){
                     initState[i][j] = 1;
                 }
             }
         }
-        for (int i = 0; i < moveCount; i++) {
-            if(!(new ISMCTSAdv.Node(null, initState).isTerminalW())) {
+        System.out.println("revealed: " + revealedPositions.size());
+        for (int i = 0; i < moveCount-revealedMoveCountApprox; i++) {
+            if(!(new ISMCTSAdv.Node(null, initState).isTerminalW() || new ISMCTSAdv.Node(null, initState).isTerminalB())) {
 //                for (int j = 0; j < initState.length; j++) {
 //                    for (int z = 0; z < initState.length; z++) {
 //                        System.out.print(initState[j][z]);
@@ -160,22 +188,48 @@ public class ISMCTSAdv {
                 initState = possibleMoves.get(randomIndex);
             }
         }
+        for (int i = 0; i < revealedPositions.size(); i++) {
+            initState[revealedPositions.get(i)[0]][revealedPositions.get(i)[1]] = 1;
+        }
+        for (int i = 0; i < initState.length; i++) {
+            for (int j = 0; j < initState.length; j++) {
+                if(playersState[i][j] == -1){
+                    initState[i][j] = -1;
+                }
+                if(playersState[i][j] == 1){
+                    initState[i][j] = 1;
+                }
+                if(initState[i][j] == -1 && initState[i+1][j] == 1 && playersState[i+1][j] != 1){
+                    initState[i + 1][j] = 0;
+                }
+            }
+        }
         return initState;
     }
-    public int[][] determinizeB(int[][] playersState, int moveCount, int captured){
+    public int[][] determinizeB(int[][] playersState, int moveCount, int captured) {
         Random random = new Random();
 
         int[][] initState = LegalBoardGenerator.createCopy(playersState);
 
+        int revealedMoveCountApprox = 0;
+        ArrayList<int[]> revealedPositions = new ArrayList<>();
+
+
         for (int i = 0; i < initState.length; i++) {
             for (int j = 0; j < initState[0].length; j++) {
-                if((i == 0 || i == 1) && (initState[i][j] != 1) ){
+                if(initState[i][j] == -1){
+                    revealedMoveCountApprox+=i+1;
+                    initState[i][j] = 0;
+                    revealedPositions.add(new int[]{i, j});
+                }
+                if((i == 7 || i == 6) && (initState[i][j] != 1) ){
                     initState[i][j] = -1;
                 }
             }
         }
-        for (int i = 0; i < moveCount; i++) {
-            if(!(new ISMCTSAdv.Node(null, initState).isTerminalB())) {
+        System.out.println("revealed: " + revealedPositions.size());
+        for (int i = 0; i < moveCount-revealedMoveCountApprox; i++) {
+            if(!(new ISMCTSAdv.Node(null, initState).isTerminalW() || new ISMCTSAdv.Node(null, initState).isTerminalB())) {
 //                for (int j = 0; j < initState.length; j++) {
 //                    for (int z = 0; z < initState.length; z++) {
 //                        System.out.print(initState[j][z]);
@@ -187,9 +241,24 @@ public class ISMCTSAdv {
                 initState = possibleMoves.get(randomIndex);
             }
         }
+        for (int i = 0; i < revealedPositions.size(); i++) {
+            initState[revealedPositions.get(i)[0]][revealedPositions.get(i)[1]] = -1;
+        }
+        for (int i = 0; i < initState.length; i++) {
+            for (int j = 0; j < initState.length; j++) {
+                if(playersState[i][j] == 1){
+                    initState[i][j] = 1;
+                }
+                if(playersState[i][j] == 1){
+                    initState[i][j] = -1;
+                }
+                if(initState[i][j] == 1 && initState[i-1][j] == -1 && playersState[i-1][j] != -1){ //legality preservation
+                    initState[i - 1][j] = 0;
+                }
+            }
+        }
         return initState;
     }
-
     public int simulation(ISMCTSAdv.Node node, int player){
         node.updateVisits();
         int win = 0;

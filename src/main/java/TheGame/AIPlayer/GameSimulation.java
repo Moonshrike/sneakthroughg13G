@@ -16,7 +16,7 @@ public class GameSimulation {
 
         Board gameBoard = new Board(State.totalBoard);
 
-        simulateGameISMCTSVSISMCTSAdv(gameBoard, 400, Integer.MAX_VALUE, 0.4);
+        simulateGameISMCTSVSISMCTSAdv(gameBoard, 1000, Integer.MAX_VALUE, 0.4);
     }
 
 
@@ -345,8 +345,9 @@ public class GameSimulation {
 //                gameBoard.setPlayerTurn(false);
                 // AI's turn
                 nextMove = ismctsadv.run(State.p2Board, move, bcaptured);
+                System.out.println(Arrays.deepToString(nextMove));
                 if (!isLegalMoveForBlack(State.p2Board, nextMove, board)){
-//                    System.out.println("No for black");
+                    System.out.println("No for black");
                     nextMove = State.p2Board;
                 }
                 for (int i = 0; i < nextMove.length; i++) {

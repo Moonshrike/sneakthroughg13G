@@ -53,13 +53,7 @@ public class LegalBoardGenerator {
     public static ArrayList<int[][]> generatorForWhite(int[][] initPos){
         ArrayList<int[][]> result = new ArrayList<>();
 
-//        for (int i = 0; i < initPos.length; i++) {
-//            for (int j = 0; j < initPos.length; j++) {
-//                System.out.print(initPos[i][j]);
-//            }
-//            System.out.println(" ");
-//        }
-//        System.out.println(" ");
+
 
         for (int i = 0; i < initPos.length; i++) {
             for (int j = 0; j < initPos.length; j++) {

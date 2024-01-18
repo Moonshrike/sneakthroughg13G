@@ -18,6 +18,11 @@ public class AITest {
         Boolean playerOne = false;
         if(player == 1){playerOne = true;}
 
+//        if(!playerOne){
+//            for (int i = 0; i < board.length; i++) {
+//                System.out.println(Arrays.toString(board[i]));
+//            }
+//        }
 
         while (!GameTerminate(board)) {
             wait(0);
