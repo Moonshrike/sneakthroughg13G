@@ -306,7 +306,7 @@ public class GameSimulation {
         //Board gameBoard = new Board(board); // Create an instance of the Board class
 
         while (!GameTerminate(board)) {
-            AITest.wait(0);
+            AITest.wait(10);
             int[][] nextMove = new int[8][8];
             move++;
             if (playerOne) {
@@ -345,26 +345,37 @@ public class GameSimulation {
 //                gameBoard.setPlayerTurn(false);
                 // AI's turn
                 int[][] currState = LegalBoardGenerator.createCopy(State.p2Board);
-                nextMove = ismctsadv.run(State.p2Board, move, bcaptured);
+                nextMove = ismctsadv.run(currState, move, bcaptured);
                 System.out.println("This is the move that has been chosen by mctsadv: ");
                 System.out.println(Arrays.deepToString(nextMove));
                 if (!isLegalMoveForBlack(State.p2Board, nextMove, board)){
-                    System.out.println("Move declined due to the rules of the game");
                     nextMove = State.p2Board;
                 }
                 System.out.println("Current state vs Next move");
                 for (int i = 0; i < nextMove.length; i++) {
-                    System.out.println(Arrays.toString(currState[i]) + "   " + Arrays.toString(nextMove[i]));
+                    System.out.println(Arrays.toString(State.p2Board[i]) + "   " + Arrays.toString(nextMove[i]));
 
                 }
-                System.out.println("____");
 
-                if (isCapture(State.p2Board, nextMove, board)){bcaptured++;};
+
+                if (isCapture(State.p2Board, nextMove, board)){bcaptured++;
+                    System.out.println("ITS ALIVE");}
                 visibilityPreserver(-1, State.p1Board, State.p2Board, nextMove);
 
                 State.p2Board = nextMove;
-
+//                System.out.println("Total board before  update");
+//                for (int i = 0; i < nextMove.length; i++) {
+//                    System.out.println(Arrays.toString(board[i]));
+//
+//                }
+                System.out.println("____");
                 board = updateTotalBoard(board, State.p1Board, State.p2Board);
+//                System.out.println("Total board after update");
+//                for (int i = 0; i < nextMove.length; i++) {
+//                    System.out.println(Arrays.toString(board[i]));
+//
+//                }
+//                System.out.println("____");
             }
 //            for (int i = 0; i < nextMove.length; i++) {
 //                for (int j = 0; j < nextMove.length; j++) {
@@ -396,13 +407,13 @@ public class GameSimulation {
             for (int j = 0; j < playersMove[0].length; j++) {
                 if (playersCurrentPerspective[i][j] == 1){
                     if(j == 0){
-                        if ((playersMove[i-1][j+1] == 1 && totalBoardBeforeMove[i-1][j+1] == -1)){
+                        if ((playersMove[i][j] == 0 && playersMove[i-1][j+1] == 1 && totalBoardBeforeMove[i-1][j+1] == -1)){
 //                            System.out.println("Capture for white!");
                             State.p2Board[i-1][j+1] = 1;
                             return true;
                         }
                     } else if (j == 7){
-                        if((playersMove[i-1][j-1] == 1 && totalBoardBeforeMove[i-1][j-1] == -1)){
+                        if((playersMove[i][j] == 0 && playersMove[i-1][j-1] == 1 && totalBoardBeforeMove[i-1][j-1] == -1)){
 //                            System.out.println("Capture for white!");
 
                             State.p2Board[i-1][j-1] = 1;
@@ -410,13 +421,13 @@ public class GameSimulation {
 
                         }
                     } else {
-                        if((playersMove[i-1][j-1] == 1 && totalBoardBeforeMove[i-1][j-1] == -1)){
+                        if((playersMove[i][j] == 0 && playersMove[i-1][j-1] == 1 && totalBoardBeforeMove[i-1][j-1] == -1)){
 //                            System.out.println("Capture for white!");
 
                             State.p2Board[i-1][j-1] = 1;
                             return true;
 
-                        } else if ((playersMove[i-1][j+1] == 1 && totalBoardBeforeMove[i-1][j+1] == -1)){
+                        } else if ((playersMove[i][j] == 0 && playersMove[i-1][j+1] == 1 && totalBoardBeforeMove[i-1][j+1] == -1)){
 //                            System.out.println("Capture for white!");
                             State.p2Board[i-1][j+1] = 1;
                             return true;
@@ -426,7 +437,7 @@ public class GameSimulation {
 
                 } else if (playersCurrentPerspective[i][j] == -1){
                     if(j == 0){
-                        if((playersMove[i+1][j+1] == -1 && totalBoardBeforeMove[i+1][j+1] == 1)){
+                        if((playersMove[i][j] == 0 && playersMove[i+1][j+1] == -1 && totalBoardBeforeMove[i+1][j+1] == 1)){
 //                            System.out.println("Capture for black!");
 
                             State.p1Board[i+1][j+1] = -1;
@@ -434,7 +445,7 @@ public class GameSimulation {
 
                         }
                     } else if (j == 7){
-                        if ((playersMove[i+1][j-1] == -1 && totalBoardBeforeMove[i+1][j-1] == 1)){
+                        if ((playersMove[i][j] == 0 && playersMove[i+1][j-1] == -1 && totalBoardBeforeMove[i+1][j-1] == 1)){
 //                            System.out.println("Capture for black!");
                             State.p1Board[i+1][j-1] = -1;
                             return true;
@@ -442,13 +453,13 @@ public class GameSimulation {
                         }
                     } else {
 //                        System.out.println(i + " " + j);
-                        if((playersMove[i+1][j-1] == -1 && totalBoardBeforeMove[i+1][j-1] == 1)){
+                        if((playersMove[i][j] == 0 && playersMove[i+1][j-1] == -1 && totalBoardBeforeMove[i+1][j-1] == 1)){
 //                            System.out.println("Capture for black!");
 
                             State.p1Board[i+1][j-1] = -1;
                             return true;
 
-                        } else if ((playersMove[i+1][j+1] == -1 && totalBoardBeforeMove[i+1][j+1] == 1)){
+                        } else if ((playersMove[i][j] == 0 && playersMove[i+1][j+1] == -1 && totalBoardBeforeMove[i+1][j+1] == 1)){
 //                            System.out.println("Capture for black!");
 
                             State.p1Board[i+1][j+1] = -1;
@@ -502,6 +513,17 @@ public class GameSimulation {
                 }
             }
         }
+//        for (int i = 0; i < total.length; i++) {
+//            for (int j = 0; j < total.length; j++) {
+//                total[i][j] =0;
+//                if(p1[i][j] != 0){
+//                    total[i][j] = p1[i][j];
+//                }
+//                if(p2[i][j] != 0){
+//                    total[i][j] = p2[i][j];
+//                }
+//            }
+//        }
         return total;
     }
 

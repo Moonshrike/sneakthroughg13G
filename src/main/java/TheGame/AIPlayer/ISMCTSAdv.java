@@ -16,19 +16,18 @@ public class ISMCTSAdv {
     public int maxDepth;
 
     public static void main(String[] args) {
-        ISMCTSAdv ismcts = new ISMCTSAdv(10000, 1, 1);
+        ISMCTSAdv ismcts = new ISMCTSAdv(1000, 10, 1);
         int[][] board = {
+                { -1, -1, -1, -1, -1, -1, -1, -1 },
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
-                { 1, 1, 1, 1, 1, 1, 1, 1 },
-                { 1, 1, 1, 1, 1, 1, 1, 1 }
+                { 0, 0, 0, 0, 0, 0, 0, 0 }
         };
-        ismcts.run(board, 1, 0);
-        ismcts.run(board, 1, 0);
+        ismcts.run(board, 2, 0);
     }
 
     public ISMCTSAdv(int iterations, int depth, double UCT){
@@ -46,10 +45,16 @@ public class ISMCTSAdv {
         this.theMove = this.move;
         this.successfulOutcome = this.move%2;
         ISMCTSAdv.Node theRoot = new ISMCTSAdv.Node(null, currentState);
-        ArrayList<int[][]> legalMoves = theRoot.generateLegalMoves();
-        if(this.successfulOutcome == 1){theRoot.setState(determinizeB(theRoot.getState(), move/2, capturedPawns));}
-//        System.out.println((Arrays.deepToString(determinizeW(theRoot.getState(), move, capturedPawns))));
-        if(this.successfulOutcome == 0){theRoot.setState(determinizeW(theRoot.getState(), move/2, capturedPawns));}
+//        ArrayList<int[][]> legalMoves = theRoot.generateLegalMoves();
+        int[][] determinizedCurrentState = new int[8][8];
+        if(this.successfulOutcome == 1){
+            determinizedCurrentState = determinizeB(currentState, move/2, capturedPawns);
+            theRoot.setState(determinizedCurrentState);
+        }
+        if(this.successfulOutcome == 0){
+            determinizedCurrentState = determinizeW(currentState, move/2, capturedPawns);
+            theRoot.setState(determinizedCurrentState);        
+        }
 
         while(iter <= iterations && depth <= maxDepth){
             theMove = this.move;
@@ -90,14 +95,29 @@ public class ISMCTSAdv {
         }
         System.out.println("The current state of black position");
         System.out.println(Arrays.deepToString(currentState));
+        System.out.println("Determinized current state");
+        System.out.println(Arrays.deepToString(determinizedCurrentState));
         System.out.println("Determinized winning move (black pos must be the same for the Chosen move)");
         System.out.println(Arrays.deepToString(theRoot.children.get(highestIndex).getState()));
         System.out.println("Chosen move");
-        System.out.println(Arrays.deepToString(legalMoves.get(highestIndex)));
+//        System.out.println(Arrays.deepToString(legalMoves.get(highestIndex)));
 
         System.out.println("The winrate of the node: "+theRoot.children.get(highestIndex).winrate);
 //        System.out.println(legalMoves.size() + " " + theRoot.children.size());
-        return legalMoves.get(highestIndex);
+        int [][] toOutput = theRoot.children.get(highestIndex).getState();
+
+        for (int i = 0; i < determinizedCurrentState.length; i++) {
+            for (int j = 0; j < determinizedCurrentState.length; j++) {
+                if(determinizedCurrentState[i][j] != toOutput[i][j]){
+                    System.out.print(i + " " + j);
+                    System.out.println(" " + toOutput[i][j]);
+                    currentState[i][j] = toOutput[i][j];
+                }
+            }
+        }
+        System.out.println("To output");
+        System.out.println(Arrays.deepToString(currentState));
+        return currentState;
     }
 
 
@@ -155,112 +175,119 @@ public class ISMCTSAdv {
         return root.children.get(0);
 
     }
+    
+    public ArrayList<int[][]> de_determinizationList = new ArrayList<>();
+
 
     public int[][] determinizeW(int[][] playersState, int moveCount, int captured) {
         Random random = new Random();
 
-        int[][] initState = LegalBoardGenerator.createCopy(playersState);
+        int[][] determinized = LegalBoardGenerator.createCopy(playersState);
 
         int revealedMoveCountApprox = 0;
         ArrayList<int[]> revealedPositions = new ArrayList<>();
 
 
-        for (int i = 0; i < initState.length; i++) {
-            for (int j = 0; j < initState[0].length; j++) {
-                if(initState[i][j] == 1){
+        for (int i = 0; i < determinized.length; i++) {
+            for (int j = 0; j < determinized[0].length; j++) {
+                if(determinized[i][j] == 1){
                     revealedMoveCountApprox+=i-1;
-                    initState[i][j] = 0;
+                    determinized[i][j] = 0;
                     revealedPositions.add(new int[]{i, j});
                 }
-                if((i == 7 || i == 6) && (initState[i][j] != -1) ){
-                    initState[i][j] = 1;
+                if((i == 7 || i == 6) && (determinized[i][j] != -1) ){
+                    determinized[i][j] = 1;
                 }
             }
         }
         System.out.println("revealed: " + revealedPositions.size());
         for (int i = 0; i < moveCount-revealedMoveCountApprox; i++) {
-            if(!(new ISMCTSAdv.Node(null, initState).isTerminalW() || new ISMCTSAdv.Node(null, initState).isTerminalB())) {
-//                for (int j = 0; j < initState.length; j++) {
-//                    for (int z = 0; z < initState.length; z++) {
-//                        System.out.print(initState[j][z]);
+            if(!(new ISMCTSAdv.Node(null, determinized).isTerminalW() || new ISMCTSAdv.Node(null, determinized).isTerminalB())) {
+//                for (int j = 0; j < determinized.length; j++) {
+//                    for (int z = 0; z < determinized.length; z++) {
+//                        System.out.print(determinized[j][z]);
 //                    }
 //                    System.out.println(" ");
 //                }
-                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForWhite(initState);
+                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForWhite(determinized);
                 int randomIndex = random.nextInt(possibleMoves.size());
-                initState = possibleMoves.get(randomIndex);
+                determinized = possibleMoves.get(randomIndex);
             }
         }
         for (int i = 0; i < revealedPositions.size(); i++) {
-            initState[revealedPositions.get(i)[0]][revealedPositions.get(i)[1]] = 1;
+            determinized[revealedPositions.get(i)[0]][revealedPositions.get(i)[1]] = 1;
         }
-        for (int i = 0; i < initState.length; i++) {
-            for (int j = 0; j < initState.length; j++) {
+        for (int i = 0; i < determinized.length; i++) {
+            for (int j = 0; j < determinized.length; j++) {
                 if(playersState[i][j] == -1){
-                    initState[i][j] = -1;
+                    determinized[i][j] = -1;
                 }
                 if(playersState[i][j] == 1){
-                    initState[i][j] = 1;
-                }
-                if(initState[i][j] == -1 && initState[i+1][j] == 1 && playersState[i+1][j] != 1){
-                    initState[i + 1][j] = 0;
+                    determinized[i][j] = 1;
                 }
             }
         }
-        return initState;
+
+//        for (int i = 0; i < determinized.length; i++) {
+//            for (int j = 0; j < determinized.length; j++) {
+//                if(playersState[i][j] != determinized[i][j]){
+//                    de_determinizationList.add(new int[][]{{i, j},{playersState[i][j]}});
+//                }
+//            }
+//        }
+        return determinized;
     }
+
+
     public int[][] determinizeB(int[][] playersState, int moveCount, int captured) {
         Random random = new Random();
 
-        int[][] initState = LegalBoardGenerator.createCopy(playersState);
+        int[][] determinized = LegalBoardGenerator.createCopy(playersState);
 
         int revealedMoveCountApprox = 0;
         ArrayList<int[]> revealedPositions = new ArrayList<>();
 
 
-        for (int i = 0; i < initState.length; i++) {
-            for (int j = 0; j < initState[0].length; j++) {
-                if(initState[i][j] == -1){
+        for (int i = 0; i < determinized.length; i++) {
+            for (int j = 0; j < determinized[0].length; j++) {
+                if(determinized[i][j] == -1){
                     revealedMoveCountApprox+=i+1;
-                    initState[i][j] = 0;
+                    determinized[i][j] = 0;
                     revealedPositions.add(new int[]{i, j});
                 }
-                if((i == 7 || i == 6) && (initState[i][j] != 1) ){
-                    initState[i][j] = -1;
+                if((i == 7 || i == 6) && (determinized[i][j] != 1) ){
+                    determinized[i][j] = -1;
                 }
             }
         }
         System.out.println("revealed: " + revealedPositions.size());
         for (int i = 0; i < moveCount-revealedMoveCountApprox; i++) {
-            if(!(new ISMCTSAdv.Node(null, initState).isTerminalW() || new ISMCTSAdv.Node(null, initState).isTerminalB())) {
-//                for (int j = 0; j < initState.length; j++) {
-//                    for (int z = 0; z < initState.length; z++) {
-//                        System.out.print(initState[j][z]);
+            if(!(new ISMCTSAdv.Node(null, determinized).isTerminalW() || new ISMCTSAdv.Node(null, determinized).isTerminalB())) {
+//                for (int j = 0; j < determinized.length; j++) {
+//                    for (int z = 0; z < determinized.length; z++) {
+//                        System.out.print(determinized[j][z]);
 //                    }
 //                    System.out.println(" ");
 //                }
-                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(initState);
+                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(determinized);
                 int randomIndex = random.nextInt(possibleMoves.size());
-                initState = possibleMoves.get(randomIndex);
+                determinized = possibleMoves.get(randomIndex);
             }
         }
         for (int i = 0; i < revealedPositions.size(); i++) {
-            initState[revealedPositions.get(i)[0]][revealedPositions.get(i)[1]] = -1;
+            determinized[revealedPositions.get(i)[0]][revealedPositions.get(i)[1]] = -1;
         }
-        for (int i = 0; i < initState.length; i++) {
-            for (int j = 0; j < initState.length; j++) {
+        for (int i = 0; i < determinized.length; i++) {
+            for (int j = 0; j < determinized.length; j++) {
                 if(playersState[i][j] == 1){
-                    initState[i][j] = 1;
+                    determinized[i][j] = 1;
                 }
                 if(playersState[i][j] == 1){
-                    initState[i][j] = -1;
-                }
-                if(initState[i][j] == 1 && initState[i-1][j] == -1 && playersState[i-1][j] != -1){ //legality preservation
-                    initState[i - 1][j] = 0;
+                    determinized[i][j] = -1;
                 }
             }
         }
-        return initState;
+        return determinized;
     }
     public int simulation(ISMCTSAdv.Node node, int player){
         node.updateVisits();
@@ -334,18 +361,6 @@ public class ISMCTSAdv {
 
             return false;
         }
-
-        public boolean hasUntriedMoves() {
-            return !legalMoves.isEmpty();
-        }
-
-        public int[][] getNextUntriedMove() {
-            if (hasUntriedMoves()) {
-                return legalMoves.remove(0); // Remove and return the first untried move
-            }
-            return null; // or throw an exception indicating that there are no untried moves
-        }
-
 
         public int[][] getState() {
             return state;
