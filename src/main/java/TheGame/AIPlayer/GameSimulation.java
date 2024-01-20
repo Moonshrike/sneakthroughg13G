@@ -345,9 +345,10 @@ public class GameSimulation {
 //                gameBoard.setPlayerTurn(false);
                 // AI's turn
                 nextMove = ismctsadv.run(State.p2Board, move, bcaptured);
+                System.out.println("This is the move that has been chosen by mctsadv: ");
                 System.out.println(Arrays.deepToString(nextMove));
                 if (!isLegalMoveForBlack(State.p2Board, nextMove, board)){
-                    System.out.println("No for black");
+                    System.out.println("Move declined due to the rules of the game");
                     nextMove = State.p2Board;
                 }
                 for (int i = 0; i < nextMove.length; i++) {
@@ -463,7 +464,7 @@ public class GameSimulation {
     public static boolean isLegalMoveForWhite(int[][] playersCurrentPerspective, int[][] playersMove, int[][] totalBoardBeforeMove){
         for (int i = 0; i < playersMove.length; i++) {
             for (int j = 0; j < playersMove[0].length; j++) {
-                if (playersCurrentPerspective[i][j] == 1 && playersMove[i-1][j] == 1 && totalBoardBeforeMove[i-1][j] == -1){
+                if (playersCurrentPerspective[i][j] == 1 && playersMove[i][j] == 0 && playersMove[i-1][j] == 1 && totalBoardBeforeMove[i-1][j] == -1){
                     State.p1Board[i-1][j] = -1;
                     return false;
                 }
@@ -475,7 +476,7 @@ public class GameSimulation {
     public static boolean isLegalMoveForBlack(int[][] playersCurrentPerspective, int[][] playersMove, int[][] totalBoardBeforeMove){
         for (int i = 0; i < playersMove.length; i++) {
             for (int j = 0; j < playersMove[0].length; j++) {
-                if (playersCurrentPerspective[i][j] == -1 && playersMove[i+1][j] == -1 && totalBoardBeforeMove[i+1][j] == 1){
+                if (playersCurrentPerspective[i][j] == -1 && playersMove[i][j] == 0 && playersMove[i+1][j] == -1 && totalBoardBeforeMove[i+1][j] == 1){
                     State.p2Board[i+1][j] = 1;
                     return false;
                 }

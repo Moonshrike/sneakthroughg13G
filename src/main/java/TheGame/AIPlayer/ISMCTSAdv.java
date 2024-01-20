@@ -88,12 +88,15 @@ public class ISMCTSAdv {
                 highestIndex = i;
             }
         }
+        System.out.println("The current state of black position");
         System.out.println(Arrays.deepToString(currentState));
+        System.out.println("Determinized winning move (black pos must be the same for the Chosen move)");
         System.out.println(Arrays.deepToString(theRoot.children.get(highestIndex).getState()));
+        System.out.println("Chosen move");
         System.out.println(Arrays.deepToString(legalMoves.get(highestIndex)));
-
-        System.out.println(theRoot.children.get(highestIndex).winrate);
-        System.out.println(legalMoves.size() + " " + theRoot.children.size());
+        
+        System.out.println("The winrate of the node: "+theRoot.children.get(highestIndex).winrate);
+//        System.out.println(legalMoves.size() + " " + theRoot.children.size());
         return legalMoves.get(highestIndex);
     }
 
