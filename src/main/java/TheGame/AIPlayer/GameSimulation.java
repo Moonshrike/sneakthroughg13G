@@ -344,6 +344,7 @@ public class GameSimulation {
             } else {
 //                gameBoard.setPlayerTurn(false);
                 // AI's turn
+                int[][] currState = LegalBoardGenerator.createCopy(State.p2Board);
                 nextMove = ismctsadv.run(State.p2Board, move, bcaptured);
                 System.out.println("This is the move that has been chosen by mctsadv: ");
                 System.out.println(Arrays.deepToString(nextMove));
@@ -351,8 +352,9 @@ public class GameSimulation {
                     System.out.println("Move declined due to the rules of the game");
                     nextMove = State.p2Board;
                 }
+                System.out.println("Current state vs Next move");
                 for (int i = 0; i < nextMove.length; i++) {
-                    System.out.println(Arrays.toString(State.p2Board[i]) + "   " + Arrays.toString(nextMove[i]));
+                    System.out.println(Arrays.toString(currState[i]) + "   " + Arrays.toString(nextMove[i]));
 
                 }
                 System.out.println("____");

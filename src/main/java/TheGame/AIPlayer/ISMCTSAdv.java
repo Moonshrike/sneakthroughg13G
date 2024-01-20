@@ -94,7 +94,7 @@ public class ISMCTSAdv {
         System.out.println(Arrays.deepToString(theRoot.children.get(highestIndex).getState()));
         System.out.println("Chosen move");
         System.out.println(Arrays.deepToString(legalMoves.get(highestIndex)));
-        
+
         System.out.println("The winrate of the node: "+theRoot.children.get(highestIndex).winrate);
 //        System.out.println(legalMoves.size() + " " + theRoot.children.size());
         return legalMoves.get(highestIndex);
