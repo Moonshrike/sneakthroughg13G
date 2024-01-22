@@ -73,7 +73,6 @@ public class ISMCTSAdv {
 
             depth = theMove - this.move;
             this.theMove = this.move;
-//            System.out.println(theMove);
         }
         int highestIndex = 0;
         double highestWinrate = 0;
@@ -84,22 +83,6 @@ public class ISMCTSAdv {
             }
         }
         int [][] toOutput = theRoot.children.get(highestIndex).getState();
-
-        for (int i = 0; i < theRoot.children.size(); i++) {
-            for (int j = 0; j < 8; j++) {
-                System.out.println(Arrays.toString(theRoot.children.get(i).getState()[j]));
-            }
-            System.out.println(theRoot.children.get(i).winrate);
-            System.out.println("________");
-        }
-        System.out.println("The current state of position");
-        System.out.println(Arrays.deepToString(currentState));
-        System.out.println("Determinized current state");
-        System.out.println(Arrays.deepToString(determinizedCurrentState));
-        System.out.println("Determinized winning move (player's pos must be the same for the Chosen move)");
-        System.out.println(Arrays.deepToString(theRoot.children.get(highestIndex).getState()));
-        System.out.println("The winrate of the node: "+theRoot.children.get(highestIndex).winrate);
-        System.out.println("Visits: " + theRoot.children.get(highestIndex).visits);
 
 
         for (int i = 0; i < determinizedCurrentState.length; i++) {
@@ -116,11 +99,9 @@ public class ISMCTSAdv {
 
     public ISMCTSAdv.Node selection(ISMCTSAdv.Node root){
         if (root.isTerminalB()){
-//            theMove--;
             return (root);
         }
         if (root.isTerminalW()){
-//            theMove--;
             return (root);
         }
         if (root.hasChildren()) {
@@ -266,9 +247,7 @@ public class ISMCTSAdv {
         return determinized;
     }
     public int simulation(ISMCTSAdv.Node node, int player){
-//        node.updateVisits();
         int win = 0;
-        //random play simulation
         if (AITest.simulateGame(node.state, player) == this.successfulOutcome){
             win = 1;
         }
