@@ -19,8 +19,8 @@ public class ISMCTSAdv {
         ISMCTSAdv ismcts = new ISMCTSAdv(1000, 10, 1);
         int[][] board = {
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
-                { 0, 0, 0, 0, 0, 0, 0, 0 },
-                { 1, 0, 0, 0, 0, 0, 1, 0 },
+                { 1, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 1, 0 },
                 { 0, 0, 1, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 1, 0, 0, 0 },
@@ -72,8 +72,12 @@ public class ISMCTSAdv {
 //                System.out.println(" ");
 //            }
             if(selected.isTerminalB()){
+//                System.out.println("Yeah it is for B");
+
                 backpropagation(selected, 1-this.successfulOutcome);
             }else if(selected.isTerminalW()){
+//                System.out.println("Yeah it is for W");
+
                 backpropagation(selected, this.successfulOutcome);
             }else{
                 ISMCTSAdv.Node expanded = expansion(selected);
@@ -197,7 +201,7 @@ public class ISMCTSAdv {
         }
 //        System.out.println("revealed: " + revealedPositions.size());
         for (int i = 0; i < moveCount-revealedMoveCountApprox; i++) {
-            if(!(new ISMCTSAdv.Node(null, determinized).isTerminalW() || new ISMCTSAdv.Node(null, determinized).isTerminalB())) {
+            if(!(new ISMCTSAdv.Node(null, determinized).isTerminalW() && new ISMCTSAdv.Node(null, determinized).isTerminalB())) {
 //
                 List<int[][]> possibleMoves = LegalBoardGenerator.generatorForWhite(determinized);
                 int randomIndex = random.nextInt(possibleMoves.size());
@@ -250,9 +254,9 @@ public class ISMCTSAdv {
                 }
             }
         }
-        System.out.println("revealed: " + revealedPositions.size());
+//        System.out.println("revealed: " + revealedPositions.size());
         for (int i = 0; i < moveCount-revealedMoveCountApprox; i++) {
-            if(!(new ISMCTSAdv.Node(null, determinized).isTerminalW() || new ISMCTSAdv.Node(null, determinized).isTerminalB())) {
+            if(!(new ISMCTSAdv.Node(null, determinized).isTerminalW() && new ISMCTSAdv.Node(null, determinized).isTerminalB())) {
                 List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(determinized);
                 int randomIndex = random.nextInt(possibleMoves.size());
                 determinized = possibleMoves.get(randomIndex);
@@ -277,9 +281,7 @@ public class ISMCTSAdv {
         node.updateVisits();
         int win = 0;
         //random play simulation
-        System.out.println(Arrays.deepToString(node.state));
         if (AITest.simulateGame(node.state, player) == this.successfulOutcome){win = 1;}
-        System.out.println(" ");
         return win;
     }
 

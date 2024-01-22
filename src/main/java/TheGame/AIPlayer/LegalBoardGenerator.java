@@ -58,7 +58,7 @@ public class LegalBoardGenerator {
 //                System.out.print(initPos[i][j]);
 
                 if(initPos[i][j] == 1){
-                    System.out.println("trigger");
+//                    System.out.println("trigger");
 
 //                    System.out.println(i + " " + j);
                         if ((j == 0)) {

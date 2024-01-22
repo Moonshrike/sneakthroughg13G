@@ -18,25 +18,14 @@ public class AITest {
         Boolean playerOne = false;
         if(player == 1){playerOne = true;}
 
-        if(playerOne){
-            System.out.println("YES");
-            for (int i = 0; i < board.length; i++) {
-                System.out.println(Arrays.toString(board[i]));
-            }
-        }
+
 
         while (!GameTerminate(board)) {
             wait(0);
             int[][] newBoardState;
-            if(playerOne){
-                System.out.println("YES");
-                for (int i = 0; i < board.length; i++) {
-                    System.out.println(Arrays.toString(board[i]));
-                }
-            }
+
             if (playerOne) {
                 List<int[][]> possibleMoves = LegalBoardGenerator.generatorForWhite(board);
-                System.out.println(possibleMoves.size());
                 newBoardState = chooseRandomMove(possibleMoves);
                 board = newBoardState;
             } else {
@@ -45,13 +34,7 @@ public class AITest {
                 newBoardState = chooseRandomMove(possibleMoves);
                 board = newBoardState;
             }
-            if(playerOne){
-                System.out.println("YES");
-                for (int i = 0; i < board.length; i++) {
-                    System.out.println(Arrays.toString(board[i]));
-                }
-                System.out.println("____________-");
-            }
+
 
             // Switch turn
             playerOne = !playerOne;
@@ -81,6 +64,7 @@ public class AITest {
     public static Boolean GameTerminate(int[][] board) {
 //        System.out.println(Arrays.deepToString(board));
 
+
         int numRows = board.length;
         int numCols = board[0].length;
 
@@ -95,6 +79,14 @@ public class AITest {
         for (int col = 0; col < numCols; col++) {
             if (board[numRows - 1][col] == -1) {
                 return true;
+            }
+        }
+
+        for (int i = 0; i < numCols; i++) {
+            for (int j = 0; j < numRows; j++) {
+                if(board[i][j] != 0){
+                    return false;
+                }
             }
         }
 
