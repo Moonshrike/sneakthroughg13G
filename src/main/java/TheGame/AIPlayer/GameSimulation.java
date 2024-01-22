@@ -16,7 +16,7 @@ public class GameSimulation {
 
         Board gameBoard = new Board(State.totalBoard);
 
-        simulateGameISMCTSAdvVSISMCTSAdv(gameBoard, 1000, Integer.MAX_VALUE, 0.4);
+        simulateGameISMCTSAdvVSISMCTSAdv(gameBoard, 100, Integer.MAX_VALUE, 0.4);
     }
 
 
@@ -419,7 +419,6 @@ public class GameSimulation {
         //Board gameBoard = new Board(board); // Create an instance of the Board class
 
         while (!GameTerminate(board)) {
-            AITest.wait(10);
             int[][] nextMove = new int[8][8];
             move++;
             System.out.println(move);

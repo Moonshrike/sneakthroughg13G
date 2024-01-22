@@ -130,8 +130,8 @@ public class LegalBoardGenerator {
         for (int i = 0; i < initPos.length; i++) {
             for (int j = 0; j < initPos.length; j++) {
 //                System.out.print(initPos[i][j]);
-
-                if(initPos[i][j] == -1){
+                if(initPos[i][j] == -1 && i == 7){result.add(initPos); return result;}
+                if(initPos[i][j] == -1 ){
                     if((j == 0)){
                         int[][] boardToBeAdded = createCopy(initPos);
 
