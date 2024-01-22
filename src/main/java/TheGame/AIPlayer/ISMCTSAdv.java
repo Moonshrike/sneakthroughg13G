@@ -158,7 +158,7 @@ public class ISMCTSAdv {
                 }
             } else{
                 for (int i = 0; i < root.children.size(); i++) {
-                    if(maxUCT == Double.POSITIVE_INFINITY){
+                    if(maxUCT == Double.NEGATIVE_INFINITY){
                         break;
                     }
 
