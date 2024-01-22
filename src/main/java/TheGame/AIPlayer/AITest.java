@@ -1,6 +1,5 @@
 package TheGame.AIPlayer;
 
-//import TheGame.GUI.GUI;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -62,8 +61,6 @@ public class AITest {
     }
 
     public static Boolean GameTerminate(int[][] board) {
-//        System.out.println(Arrays.deepToString(board));
-
 
         int numRows = board.length;
         int numCols = board[0].length;
