@@ -161,7 +161,7 @@ public class ISMCTSAdv {
                     if(maxUCT == Double.POSITIVE_INFINITY){
                         break;
                     }
-                    if (root.children.get(i).UCT() < maxUCT){
+                    if (-root.children.get(i).UCT() < maxUCT){
                         maxUCT = root.children.get(i).UCT();
                         successorIter = i;
                     }
