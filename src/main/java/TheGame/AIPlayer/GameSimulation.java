@@ -5,8 +5,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
-import org.tensorflow.Tensor;
-
 import static TheGame.AIPlayer.AITest.GameTerminate;
 import static TheGame.AIPlayer.AITest.initializeBoard;
 
@@ -207,6 +205,10 @@ public class GameSimulation {
             return 0;
         }
     }
+
+
+
+
 
 
     public static boolean isCapture(int[][] playersCurrentPerspective, int[][] playersMove, int[][] totalBoardBeforeMove){
