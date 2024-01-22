@@ -60,62 +60,64 @@ public class LegalBoardGenerator {
 //                System.out.print(initPos[i][j]);
 
                 if(initPos[i][j] == 1){
+                    if (i>0 && i<7) {
 //                    System.out.println(i + " " + j);
-                    if((j == 0)){
-                        int[][] boardToBeAdded = createCopy(initPos);
+                        if ((j == 0)) {
+                            int[][] boardToBeAdded = createCopy(initPos);
 
-                        if((initPos[i-1][j] != 1) && (initPos[i-1][j] != -1)){
-                            boardToBeAdded = createCopy(initPos);
-                            boardToBeAdded[i][j] = 0;
-                            boardToBeAdded[i - 1][j] = 1;
-                            result.add(boardToBeAdded);
-                        }
-                        if((initPos[i-1][j + 1] != 1)){
-                            boardToBeAdded = createCopy(initPos);
-                            boardToBeAdded[i][j] = 0;
-                            boardToBeAdded[i - 1][j + 1] = 1;
-                            result.add(boardToBeAdded);
-                        }
-
-
-                    } else if ((j == 7)){
-                        int[][] boardToBeAdded = createCopy(initPos);
+                            if ((initPos[i - 1][j] != 1) && (initPos[i - 1][j] != -1)) {
+                                boardToBeAdded = createCopy(initPos);
+                                boardToBeAdded[i][j] = 0;
+                                boardToBeAdded[i - 1][j] = 1;
+                                result.add(boardToBeAdded);
+                            }
+                            if ((initPos[i - 1][j + 1] != 1)) {
+                                boardToBeAdded = createCopy(initPos);
+                                boardToBeAdded[i][j] = 0;
+                                boardToBeAdded[i - 1][j + 1] = 1;
+                                result.add(boardToBeAdded);
+                            }
 
 
-                        if((initPos[i-1][j] != 1) && (initPos[i-1][j] != -1)){
-                            boardToBeAdded = createCopy(initPos);
-                            boardToBeAdded[i][j] = 0;
-                            boardToBeAdded[i - 1][j] = 1;
-                            result.add(boardToBeAdded);
-                        }
-                        if((initPos[i-1][j - 1] != 1)){
-                            boardToBeAdded = createCopy(initPos);
-                            boardToBeAdded[i][j] = 0;
-                            boardToBeAdded[i - 1][j - 1] = 1;
-                            result.add(boardToBeAdded);
-                        }
+                        } else if ((j == 7)) {
+                            int[][] boardToBeAdded = createCopy(initPos);
 
 
-                    } else {
-                        int[][] boardToBeAdded = createCopy(initPos);
+                            if ((initPos[i - 1][j] != 1) && (initPos[i - 1][j] != -1)) {
+                                boardToBeAdded = createCopy(initPos);
+                                boardToBeAdded[i][j] = 0;
+                                boardToBeAdded[i - 1][j] = 1;
+                                result.add(boardToBeAdded);
+                            }
+                            if ((initPos[i - 1][j - 1] != 1)) {
+                                boardToBeAdded = createCopy(initPos);
+                                boardToBeAdded[i][j] = 0;
+                                boardToBeAdded[i - 1][j - 1] = 1;
+                                result.add(boardToBeAdded);
+                            }
 
-                        if ((initPos[i-1][j] != 1) && (initPos[i-1][j] != -1)){
-                            boardToBeAdded = createCopy(initPos);
-                            boardToBeAdded[i][j] = 0;
-                            boardToBeAdded[i - 1][j] = 1;
-                            result.add(boardToBeAdded);
-                        }
-                        if ((initPos[i-1][j - 1] != 1)){
-                            boardToBeAdded = createCopy(initPos);
-                            boardToBeAdded[i][j] = 0;
-                            boardToBeAdded[i - 1][j - 1] = 1;
-                            result.add(boardToBeAdded);
-                        }
-                        if ((initPos[i-1][j + 1] != 1)){
-                            boardToBeAdded = createCopy(initPos);
-                            boardToBeAdded[i][j] = 0;
-                            boardToBeAdded[i - 1][j + 1] = 1;
-                            result.add(boardToBeAdded);
+
+                        } else {
+                            int[][] boardToBeAdded = createCopy(initPos);
+
+                            if ((initPos[i - 1][j] != 1) && (initPos[i - 1][j] != -1)) {
+                                boardToBeAdded = createCopy(initPos);
+                                boardToBeAdded[i][j] = 0;
+                                boardToBeAdded[i - 1][j] = 1;
+                                result.add(boardToBeAdded);
+                            }
+                            if ((initPos[i - 1][j - 1] != 1)) {
+                                boardToBeAdded = createCopy(initPos);
+                                boardToBeAdded[i][j] = 0;
+                                boardToBeAdded[i - 1][j - 1] = 1;
+                                result.add(boardToBeAdded);
+                            }
+                            if ((initPos[i - 1][j + 1] != 1)) {
+                                boardToBeAdded = createCopy(initPos);
+                                boardToBeAdded[i][j] = 0;
+                                boardToBeAdded[i - 1][j + 1] = 1;
+                                result.add(boardToBeAdded);
+                            }
                         }
                     }
                 }

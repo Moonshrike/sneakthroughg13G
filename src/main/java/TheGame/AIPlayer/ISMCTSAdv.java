@@ -18,16 +18,16 @@ public class ISMCTSAdv {
     public static void main(String[] args) {
         ISMCTSAdv ismcts = new ISMCTSAdv(1000, 10, 1);
         int[][] board = {
-                { -1, -1, -1, -1, -1, -1, -1, -1 },
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 1, 0, 0, 0, 0, 0, 1, 0 },
+                { 0, 0, 1, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 1, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
-                { 0, 0, 0, 0, 0, 0, 0, 0 },
-                { 0, 0, 0, 0, 0, 0, 0, 0 },
-                { 0, 0, 0, 0, 0, 0, 0, 0 }
+                { 0, 0, 0, 0, 0, 0, 1, 0 }
         };
-        ismcts.run(board, 2, 0);
+        ismcts.run(board, 1, 0);
     }
 
     public ISMCTSAdv(int iterations, int depth, double UCT){
@@ -77,7 +77,9 @@ public class ISMCTSAdv {
                 backpropagation(selected, this.successfulOutcome);
             }else{
                 ISMCTSAdv.Node expanded = expansion(selected);
-                int outcome = simulation(expanded, successfulOutcome);
+                System.out.println(theRoot.children.size());
+
+                int outcome = simulation(expanded, this.successfulOutcome);
                 backpropagation(expanded, outcome);
             }
 
@@ -93,24 +95,21 @@ public class ISMCTSAdv {
                 highestIndex = i;
             }
         }
-        System.out.println("The current state of black position");
+        System.out.println("The current state of position");
         System.out.println(Arrays.deepToString(currentState));
         System.out.println("Determinized current state");
         System.out.println(Arrays.deepToString(determinizedCurrentState));
-        System.out.println("Determinized winning move (black pos must be the same for the Chosen move)");
+        System.out.println("Determinized winning move (player's pos must be the same for the Chosen move)");
         System.out.println(Arrays.deepToString(theRoot.children.get(highestIndex).getState()));
-        System.out.println("Chosen move");
-//        System.out.println(Arrays.deepToString(legalMoves.get(highestIndex)));
-
+//
         System.out.println("The winrate of the node: "+theRoot.children.get(highestIndex).winrate);
-//        System.out.println(legalMoves.size() + " " + theRoot.children.size());
         int [][] toOutput = theRoot.children.get(highestIndex).getState();
 
         for (int i = 0; i < determinizedCurrentState.length; i++) {
             for (int j = 0; j < determinizedCurrentState.length; j++) {
                 if(determinizedCurrentState[i][j] != toOutput[i][j]){
-                    System.out.print(i + " " + j);
-                    System.out.println(" " + toOutput[i][j]);
+//                    System.out.print(i + " " + j);
+//                    System.out.println(" " + toOutput[i][j]);
                     currentState[i][j] = toOutput[i][j];
                 }
             }
@@ -175,8 +174,6 @@ public class ISMCTSAdv {
         return root.children.get(0);
 
     }
-    
-    public ArrayList<int[][]> de_determinizationList = new ArrayList<>();
 
 
     public int[][] determinizeW(int[][] playersState, int moveCount, int captured) {
@@ -200,15 +197,10 @@ public class ISMCTSAdv {
                 }
             }
         }
-        System.out.println("revealed: " + revealedPositions.size());
+//        System.out.println("revealed: " + revealedPositions.size());
         for (int i = 0; i < moveCount-revealedMoveCountApprox; i++) {
             if(!(new ISMCTSAdv.Node(null, determinized).isTerminalW() || new ISMCTSAdv.Node(null, determinized).isTerminalB())) {
-//                for (int j = 0; j < determinized.length; j++) {
-//                    for (int z = 0; z < determinized.length; z++) {
-//                        System.out.print(determinized[j][z]);
-//                    }
-//                    System.out.println(" ");
-//                }
+//
                 List<int[][]> possibleMoves = LegalBoardGenerator.generatorForWhite(determinized);
                 int randomIndex = random.nextInt(possibleMoves.size());
                 determinized = possibleMoves.get(randomIndex);
@@ -255,7 +247,7 @@ public class ISMCTSAdv {
                     determinized[i][j] = 0;
                     revealedPositions.add(new int[]{i, j});
                 }
-                if((i == 7 || i == 6) && (determinized[i][j] != 1) ){
+                if((i == 0 || i == 1) && (determinized[i][j] != 1) ){
                     determinized[i][j] = -1;
                 }
             }
@@ -263,12 +255,6 @@ public class ISMCTSAdv {
         System.out.println("revealed: " + revealedPositions.size());
         for (int i = 0; i < moveCount-revealedMoveCountApprox; i++) {
             if(!(new ISMCTSAdv.Node(null, determinized).isTerminalW() || new ISMCTSAdv.Node(null, determinized).isTerminalB())) {
-//                for (int j = 0; j < determinized.length; j++) {
-//                    for (int z = 0; z < determinized.length; z++) {
-//                        System.out.print(determinized[j][z]);
-//                    }
-//                    System.out.println(" ");
-//                }
                 List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(determinized);
                 int randomIndex = random.nextInt(possibleMoves.size());
                 determinized = possibleMoves.get(randomIndex);
@@ -282,7 +268,7 @@ public class ISMCTSAdv {
                 if(playersState[i][j] == 1){
                     determinized[i][j] = 1;
                 }
-                if(playersState[i][j] == 1){
+                if(playersState[i][j] == -1){
                     determinized[i][j] = -1;
                 }
             }
@@ -293,7 +279,9 @@ public class ISMCTSAdv {
         node.updateVisits();
         int win = 0;
         //random play simulation
+        System.out.println(Arrays.deepToString(node.state));
         if (AITest.simulateGame(node.state, player) == this.successfulOutcome){win = 1;}
+        System.out.println(" ");
         return win;
     }
 
@@ -340,8 +328,7 @@ public class ISMCTSAdv {
             // Check if any white pawn reached row 0
             for (int col = 0; col < this.state.length; col++) {
                 if (this.state[0][col] == 1) {
-//                    System.out.println("Is terminal");
-//                    this.updateWinrate(1);
+
                     return true;
 
                 }
@@ -352,8 +339,7 @@ public class ISMCTSAdv {
 
             for (int col = 0; col < this.state.length; col++) {
                 if (this.state[7][col] == -1) {
-//                    System.out.println("Is terminal");
-//                    this.updateWinrate(1);
+
                     return true;
 
                 }

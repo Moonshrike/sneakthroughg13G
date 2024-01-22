@@ -18,11 +18,12 @@ public class AITest {
         Boolean playerOne = false;
         if(player == 1){playerOne = true;}
 
-//        if(!playerOne){
-//            for (int i = 0; i < board.length; i++) {
-//                System.out.println(Arrays.toString(board[i]));
-//            }
-//        }
+        if(playerOne){
+            System.out.println("YES");
+            for (int i = 0; i < board.length; i++) {
+                System.out.println(Arrays.toString(board[i]));
+            }
+        }
 
         while (!GameTerminate(board)) {
             wait(0);
@@ -68,12 +69,12 @@ public class AITest {
         int numCols = board[0].length;
 
         // Check if any white pawn reached row 0
-        for (int col = 0; col < numCols; col++) {
-            if (board[0][col] == 1) {
-                return true;
-
-            }
-        }
+//        for (int col = 0; col < numCols; col++) {
+//            if (board[0][col] == 1) {
+//                return true;
+//
+//            }
+//        }
 
         // Check if any black pawn reached row 7
         for (int col = 0; col < numCols; col++) {
