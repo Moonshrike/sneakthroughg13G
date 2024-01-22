@@ -81,7 +81,7 @@ public class AITest {
 
         for (int i = 0; i < numCols; i++) {
             for (int j = 0; j < numRows; j++) {
-                if(board[i][j] != 0){
+                if(board[i][j] == 1){
                     return false;
                 }
             }

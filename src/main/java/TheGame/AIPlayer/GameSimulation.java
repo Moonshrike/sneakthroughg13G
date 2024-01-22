@@ -14,7 +14,7 @@ public class GameSimulation {
     public static void main(String[] args) throws InterruptedException {
         Board gameBoard = new Board(State.totalBoard);
 
-        simulateGameISMCTSAdvVSISMCTSAdv(gameBoard, 1000, Integer.MAX_VALUE, 0.4);
+        simulateGameISMCTSAdvVSISMCTSAdv(gameBoard, 2500, Integer.MAX_VALUE, 0.4);
     }
 
 

@@ -16,16 +16,16 @@ public class ISMCTSAdv {
     public static void main(String[] args) {
         ISMCTSAdv ismcts = new ISMCTSAdv(1000, 10, 1);
         int[][] board = {
-                { 0, 0, 0, 0, 0, 0, 0, 0 },
-                { 1, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, -1, -1, -1, -1, -1 },
                 { 0, 0, 0, 0, 0, 0, 1, 0 },
-                { 0, 0, 1, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
+                { 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 1, 0, 0, 0 },
-                { 0, 0, 0, 0, 0, 0, 0, 0 },
-                { 0, 0, 0, 0, 0, 0, 1, 0 }
+                { 0, 1, 1, 1, 1, 1, 1, 0 }
         };
-        ismcts.run(board, 1, 0);
+        ismcts.run(board, 2, 0);
     }
 
     public ISMCTSAdv(int iterations, int depth, double UCT){
@@ -54,7 +54,6 @@ public class ISMCTSAdv {
         }
 
         while(iter <= iterations && depth <= maxDepth){
-            theMove = this.move;
             iter++;
             ISMCTSAdv.Node selected = selection(theRoot);
 
@@ -62,13 +61,19 @@ public class ISMCTSAdv {
                 backpropagation(selected, 1-this.successfulOutcome);
             }else if(selected.isTerminalW()){
                 backpropagation(selected, this.successfulOutcome);
-            }else{
+            }else if (theMove%2==1){
                 ISMCTSAdv.Node expanded = expansion(selected);
-                int outcome = simulation(expanded, this.successfulOutcome);
+                int outcome = simulation(expanded, theMove%2+1);
+                backpropagation(expanded, outcome);
+            }else if (theMove%2==0){
+                ISMCTSAdv.Node expanded = expansion(selected);
+                int outcome = simulation(expanded, theMove%2+1);
                 backpropagation(expanded, outcome);
             }
 
             depth = theMove - this.move;
+            this.theMove = this.move;
+//            System.out.println(theMove);
         }
         int highestIndex = 0;
         double highestWinrate = 0;
@@ -80,6 +85,23 @@ public class ISMCTSAdv {
         }
         int [][] toOutput = theRoot.children.get(highestIndex).getState();
 
+        for (int i = 0; i < theRoot.children.size(); i++) {
+            for (int j = 0; j < 8; j++) {
+                System.out.println(Arrays.toString(theRoot.children.get(i).getState()[j]));
+            }
+            System.out.println(theRoot.children.get(i).winrate);
+            System.out.println("________");
+        }
+        System.out.println("The current state of position");
+        System.out.println(Arrays.deepToString(currentState));
+        System.out.println("Determinized current state");
+        System.out.println(Arrays.deepToString(determinizedCurrentState));
+        System.out.println("Determinized winning move (player's pos must be the same for the Chosen move)");
+        System.out.println(Arrays.deepToString(theRoot.children.get(highestIndex).getState()));
+        System.out.println("The winrate of the node: "+theRoot.children.get(highestIndex).winrate);
+        System.out.println("Visits: " + theRoot.children.get(highestIndex).visits);
+
+
         for (int i = 0; i < determinizedCurrentState.length; i++) {
             for (int j = 0; j < determinizedCurrentState.length; j++) {
                 if(determinizedCurrentState[i][j] != toOutput[i][j]){
@@ -87,54 +109,39 @@ public class ISMCTSAdv {
                 }
             }
         }
+
         return currentState;
     }
 
 
     public ISMCTSAdv.Node selection(ISMCTSAdv.Node root){
         if (root.isTerminalB()){
-            theMove--;
+//            theMove--;
             return (root);
         }
         if (root.isTerminalW()){
-            theMove--;
+//            theMove--;
             return (root);
         }
         if (root.hasChildren()) {
             theMove++;
             int successorIter = 0;
             double maxUCT = 0;
-            if(true){
-                for (int i = 0; i < root.children.size(); i++) {
-                    if(maxUCT == Double.POSITIVE_INFINITY){
-                        break;
-                    }
+            for (int i = 0; i < root.children.size(); i++) {
+                if (maxUCT == Double.POSITIVE_INFINITY) {
+                    break;
+                }
 
-                    if (root.children.get(i).UCT() > maxUCT){
-                        maxUCT = root.children.get(i).UCT();
-                        successorIter = i;
-                    }
+                if (root.children.get(i).UCT() > maxUCT) {
+                    maxUCT = root.children.get(i).UCT();
+                    successorIter = i;
                 }
-                if (maxUCT <= root.winrate){
-                    return root;
-                } else {
-                    return selection(root.children.get(successorIter));
-                }
-            } else{
-                for (int i = 0; i < root.children.size(); i++) {
-                    if(maxUCT == Double.POSITIVE_INFINITY){
-                        break;
-                    }
-                    if (-root.children.get(i).UCT() < maxUCT){
-                        maxUCT = root.children.get(i).UCT();
-                        successorIter = i;
-                    }
-                }
-                if (maxUCT >= root.winrate){
-                    return root;
-                } else {
-                    return selection(root.children.get(successorIter));
-                }
+            }
+            if (maxUCT <= root.winrate){
+                theMove--;
+                return root;
+            } else {
+                return selection(root.children.get(successorIter));
             }
         } else {
             return root;
@@ -259,10 +266,13 @@ public class ISMCTSAdv {
         return determinized;
     }
     public int simulation(ISMCTSAdv.Node node, int player){
-        node.updateVisits();
+//        node.updateVisits();
         int win = 0;
         //random play simulation
-        if (AITest.simulateGame(node.state, player) == this.successfulOutcome){win = 1;}
+        if (AITest.simulateGame(node.state, player) == this.successfulOutcome){
+            win = 1;
+        }
+
         return win;
     }
 
