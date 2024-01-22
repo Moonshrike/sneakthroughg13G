@@ -28,8 +28,15 @@ public class AITest {
         while (!GameTerminate(board)) {
             wait(0);
             int[][] newBoardState;
+            if(playerOne){
+                System.out.println("YES");
+                for (int i = 0; i < board.length; i++) {
+                    System.out.println(Arrays.toString(board[i]));
+                }
+            }
             if (playerOne) {
                 List<int[][]> possibleMoves = LegalBoardGenerator.generatorForWhite(board);
+                System.out.println(possibleMoves.size());
                 newBoardState = chooseRandomMove(possibleMoves);
                 board = newBoardState;
             } else {
@@ -37,6 +44,13 @@ public class AITest {
                 List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(board);
                 newBoardState = chooseRandomMove(possibleMoves);
                 board = newBoardState;
+            }
+            if(playerOne){
+                System.out.println("YES");
+                for (int i = 0; i < board.length; i++) {
+                    System.out.println(Arrays.toString(board[i]));
+                }
+                System.out.println("____________-");
             }
 
             // Switch turn
@@ -65,21 +79,21 @@ public class AITest {
     }
 
     public static Boolean GameTerminate(int[][] board) {
+//        System.out.println(Arrays.deepToString(board));
+
         int numRows = board.length;
         int numCols = board[0].length;
 
-        // Check if any white pawn reached row 0
-//        for (int col = 0; col < numCols; col++) {
-//            if (board[0][col] == 1) {
-//                return true;
-//
-//            }
-//        }
+//         Check if any white pawn reached row 0
+        for (int col = 0; col < numCols; col++) {
+            if (board[0][col] == 1) {
+                return true;
+            }
+        }
 
         // Check if any black pawn reached row 7
         for (int col = 0; col < numCols; col++) {
             if (board[numRows - 1][col] == -1) {
-
                 return true;
             }
         }

@@ -77,8 +77,6 @@ public class ISMCTSAdv {
                 backpropagation(selected, this.successfulOutcome);
             }else{
                 ISMCTSAdv.Node expanded = expansion(selected);
-                System.out.println(theRoot.children.size());
-
                 int outcome = simulation(expanded, this.successfulOutcome);
                 backpropagation(expanded, outcome);
             }

@@ -53,14 +53,13 @@ public class LegalBoardGenerator {
     public static ArrayList<int[][]> generatorForWhite(int[][] initPos){
         ArrayList<int[][]> result = new ArrayList<>();
 
-
-
         for (int i = 0; i < initPos.length; i++) {
             for (int j = 0; j < initPos.length; j++) {
 //                System.out.print(initPos[i][j]);
 
                 if(initPos[i][j] == 1){
-                    if (i>0 && i<7) {
+                    System.out.println("trigger");
+
 //                    System.out.println(i + " " + j);
                         if ((j == 0)) {
                             int[][] boardToBeAdded = createCopy(initPos);
@@ -119,7 +118,6 @@ public class LegalBoardGenerator {
                                 result.add(boardToBeAdded);
                             }
                         }
-                    }
                 }
             }
 //            System.out.println();
