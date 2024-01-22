@@ -16,7 +16,7 @@ public class GameSimulation {
 
         Board gameBoard = new Board(State.totalBoard);
 
-        simulateGameISMCTSAdvVSISMCTSAdv(gameBoard, 100, Integer.MAX_VALUE, 0.4);
+        simulateGameISMCTSAdvVSISMCTSAdv(gameBoard, 1000, Integer.MAX_VALUE, 0.4);
     }
 
 

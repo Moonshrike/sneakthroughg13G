@@ -140,22 +140,42 @@ public class ISMCTSAdv {
             theMove++;
             int successorIter = 0;
             double maxUCT = 0;
-            for (int i = 0; i < root.children.size(); i++) {
-                if(maxUCT == Double.POSITIVE_INFINITY){
-                    break;
-                }
+            if(theMove%2 == 1){
+                for (int i = 0; i < root.children.size(); i++) {
+                    if(maxUCT == Double.POSITIVE_INFINITY){
+                        break;
+                    }
 
-                if (root.children.get(i).UCT() > maxUCT){
-                    maxUCT = root.children.get(i).UCT();
-                    successorIter = i;
+                    if (root.children.get(i).UCT() > maxUCT){
+                        maxUCT = root.children.get(i).UCT();
+                        successorIter = i;
+                    }
+                }
+                if (maxUCT <= root.winrate){
+                    return root;
+                } else {
+                    return selection(root.children.get(successorIter));
+                }
+            } else{
+                for (int i = 0; i < root.children.size(); i++) {
+                    if(maxUCT == Double.POSITIVE_INFINITY){
+                        break;
+                    }
+
+                    if (root.children.get(i).UCT() < maxUCT){
+                        maxUCT = root.children.get(i).UCT();
+                        successorIter = i;
+                    }
+                }
+                if (maxUCT >= root.winrate){
+                    return root;
+                } else {
+                    return selection(root.children.get(successorIter));
                 }
             }
+
 //            System.out.println(maxUCT + " " + root.winrate);
-            if (maxUCT <= root.winrate){
-                return root;
-            } else{
-                return selection(root.children.get(successorIter));
-            }
+
         } else {
             return root;
         }
@@ -201,15 +221,12 @@ public class ISMCTSAdv {
         }
 //        System.out.println("revealed: " + revealedPositions.size());
         for (int i = 0; i < moveCount-revealedMoveCountApprox; i++) {
-           
+            if(!(new ISMCTSAdv.Node(null, determinized).isTerminalW() || new ISMCTSAdv.Node(null, determinized).isTerminalB())) {
+//
                 List<int[][]> possibleMoves = LegalBoardGenerator.generatorForWhite(determinized);
-                for (int[][] move : possibleMoves) {
-                    if(!(new ISMCTSAdv.Node(null, move).isTerminalW())){
-                        int randomIndex = random.nextInt(possibleMoves.size());
-                        determinized = possibleMoves.get(randomIndex);
-                    }
-                }
-                
+                int randomIndex = random.nextInt(possibleMoves.size());
+                determinized = possibleMoves.get(randomIndex);
+            }
         }
         for (int i = 0; i < revealedPositions.size(); i++) {
             determinized[revealedPositions.get(i)[0]][revealedPositions.get(i)[1]] = 1;
@@ -232,11 +249,6 @@ public class ISMCTSAdv {
 //                }
 //            }
 //        }
-        for (int j = 0; j < 8; j++) {
-            if (determinized[0][j] == 1) {
-                determinized[0][j] = 0;                   
-            }
-        }
         return determinized;
     }
 
@@ -264,13 +276,11 @@ public class ISMCTSAdv {
         }
 //        System.out.println("revealed: " + revealedPositions.size());
         for (int i = 0; i < moveCount-revealedMoveCountApprox; i++) {
-            List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(determinized);
-                for (int[][] move : possibleMoves) {
-                    if(!(new ISMCTSAdv.Node(null, move).isTerminalB())){
-                        int randomIndex = random.nextInt(possibleMoves.size());
-                        determinized = possibleMoves.get(randomIndex);
-                    }
-                }
+            if(!(new ISMCTSAdv.Node(null, determinized).isTerminalW() || new ISMCTSAdv.Node(null, determinized).isTerminalB())) {
+                List<int[][]> possibleMoves = LegalBoardGenerator.generatorForBlack(determinized);
+                int randomIndex = random.nextInt(possibleMoves.size());
+                determinized = possibleMoves.get(randomIndex);
+            }
         }
         for (int i = 0; i < revealedPositions.size(); i++) {
             determinized[revealedPositions.get(i)[0]][revealedPositions.get(i)[1]] = -1;
@@ -283,11 +293,6 @@ public class ISMCTSAdv {
                 if(playersState[i][j] == -1){
                     determinized[i][j] = -1;
                 }
-            }
-        }
-        for (int j = 0; j < 8; j++) {
-            if (determinized[7][j] == -1) {
-                determinized[7][j] = 0;                   
             }
         }
         return determinized;
@@ -368,8 +373,9 @@ public class ISMCTSAdv {
         }
 
         public double UCT(){
+            Random randint = new Random();
             if (this.visits == 0){
-                return Double.POSITIVE_INFINITY;
+                return Double.POSITIVE_INFINITY - randint.nextDouble();
             }
             return winrate + UCT_CONSTANT * Math.sqrt(Math.log(parent.visits)/this.visits);
         }
